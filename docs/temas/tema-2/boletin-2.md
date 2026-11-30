@@ -283,5 +283,5 @@ public class Transferencias3Mal {
     Las soluciones están en [Boletín 2: soluciones](boletin-2-soluciones.md).
 <!-- fin -->
 <!-- si-oculto: temas/tema-2/boletin-2-soluciones.md -->
-    Las soluciones se publicarán cuando lo hayamos corregido en clase.
+    Las soluciones se publicarán después de la entrega del boletín 2 (2 de diciembre).
 <!-- fin -->

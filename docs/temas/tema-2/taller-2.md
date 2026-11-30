@@ -285,3 +285,7 @@ public class Transferencias {
 !!! success "Soluciones"
     Cuando termines, revisa tus programas con las [soluciones del taller 2](taller-2-soluciones.md).
 <!-- fin -->
+<!-- si-oculto: temas/tema-2/taller-2-soluciones.md -->
+!!! note "Soluciones"
+    Las soluciones del taller 2 se publicarán después de la entrega del boletín 2 (2 de diciembre).
+<!-- fin -->

@@ -20,14 +20,14 @@ Clase los **miércoles, 3 horas**. La prueba de la 1.ª evaluación es el **9 de
 | 4 nov | Tema 2 | Práctica guiada: gestor de descargas. Condición de carrera, sección crítica, `synchronized` y clases atómicas. |
 | 11 nov | — | Sin clase (huelga). |
 | 18 nov | Tema 2 | [Taller práctico](temas/tema-2/taller.md): condición de carrera, `synchronized` y clases atómicas. |
-| 25 nov | Tema 2 | `Lock`, productor-consumidor con `BlockingQueue` e interbloqueo ([taller 2](temas/tema-2/taller-2.md)). Ejecutores e hilos virtuales. |
-<!-- si-visible: temas/tema-2/practica.md -->
-| 2 dic | Tema 2 | Práctica evaluable del Tema 2 en clase (2 h) y repaso para la prueba (1 h). |
-<!-- fin -->
-<!-- si-oculto: temas/tema-2/practica.md -->
-| 2 dic | Tema 2 | Trabajo en clase del Tema 2 (2 h) y repaso para la prueba (1 h). |
-<!-- fin -->
-| 9 dic | — | Prueba de la 1.ª evaluación: Temas 1 y 2. |
+| 25 nov | Tema 2 | `Lock`, productor-consumidor con `BlockingQueue` e interbloqueo. Comienzo del [taller 2](temas/tema-2/taller-2.md) y del [boletín 2](temas/tema-2/boletin-2.md). |
+| 2 dic | Tema 2 | Repaso para la prueba: terminar el taller 2 y el boletín 2, dudas y preguntas tipo examen. **Entrega del boletín 2.** |
+| 9 dic | — | Prueba de la 1.ª evaluación: Temas 1 y 2. La parte práctica cuenta como práctica evaluable del Tema 2. |
+
+!!! info "Qué entra en la prueba"
+    - **Tema 1** completo.
+    - **Tema 2**, apartados 1 a 4 y 6 a 11: hilos, condición de carrera, `synchronized`, clases atómicas, `Lock`, productor-consumidor e interbloqueo.
+    - El apartado 5 (ejecutores e hilos virtuales) **no entra**: se verá en la 2.ª evaluación con el Tema 3.
 
 !!! note
     El Tema 3 completo (redes, sockets, servidor multihilo, UDP, servicios REST y cliente HTTP) y los semáforos se trabajan al comienzo de la 2.ª evaluación.
