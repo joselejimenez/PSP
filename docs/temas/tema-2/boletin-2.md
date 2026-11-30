@@ -2,6 +2,9 @@
 
 Nueve ejercicios: tres de cada bloque. En cada bloque, el primero (★) es sencillo y los otros dos (★★★) son más completos.
 
+!!! warning "Entrega"
+    El boletín 2 se entrega **completo** (los nueve ejercicios) **antes de la prueba del 9 de diciembre**.
+
 !!! info "Antes de empezar"
     - Haz primero el **ejercicio autoguiado** del final de cada apartado: [Lock](09-lock.md#ejercicio-autoguiado-el-cajero-con-lock), [productor-consumidor](10-productor-consumidor.md#ejercicio-autoguiado-la-impresora-compartida) e [interbloqueo](11-interbloqueo.md#ejercicio-autoguiado-los-dos-robots).
     - Ejecuta cada programa **varias veces**. Un programa con hilos que sale bien una vez no está bien: tiene que salir bien siempre.
@@ -283,5 +286,5 @@ public class Transferencias3Mal {
     Las soluciones están en [Boletín 2: soluciones](boletin-2-soluciones.md).
 <!-- fin -->
 <!-- si-oculto: temas/tema-2/boletin-2-soluciones.md -->
-    Las soluciones se publicarán después de la entrega del boletín 2 (2 de diciembre).
+    Las soluciones se publicarán después de la entrega del boletín 2.
 <!-- fin -->
