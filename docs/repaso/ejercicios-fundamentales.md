@@ -243,8 +243,8 @@ Para la prueba de sonido, el técnico de **sonido** coge primero la **mesa de me
     }
     ```
 
-    1. Para que el padre sepa si el hijo ha ido bien sin tener que leer nada. Por convenio, **0** significa que todo ha ido bien y cualquier otro número, un error.
-    2. Así el padre puede tratarlos por separado: lee el resultado con `inputReader()` y el error con `errorReader()`, sin mezclarlos.
+    **1.** Para que el padre sepa si el hijo ha ido bien sin tener que leer nada. Por convenio, **0** significa que todo ha ido bien y cualquier otro número, un error.
+    **2.** Así el padre puede tratarlos por separado: lee el resultado con `inputReader()` y el error con `errorReader()`, sin mezclarlos.
 
     **Partes B, C y D**
 
@@ -344,22 +344,22 @@ Para la prueba de sonido, el técnico de **sonido** coge primero la **mesa de me
 
     **Preguntas de la parte B**
 
-    1. Porque Java busca un programa con el nombre exacto del primer elemento. Con una sola cadena buscaría un programa llamado `java -cp . Media Cadiz…`, que no existe.
-    2. Porque la tubería entre padre e hijo tiene un tamaño limitado. Si el hijo escribe mucho y nadie lee, se bloquea; si a la vez el padre está en `waitFor()`, ninguno avanza.
-    3. Tarda más: cada hijo empieza cuando ha terminado el anterior, así que los tiempos se suman. Lanzándolos todos a la vez, trabajan de forma concurrente.
+    **1.** Porque Java busca un programa con el nombre exacto del primer elemento. Con una sola cadena buscaría un programa llamado `java -cp . Media Cadiz…`, que no existe.
+    **2.** Porque la tubería entre padre e hijo tiene un tamaño limitado. Si el hijo escribe mucho y nadie lee, se bloquea; si a la vez el padre está en `waitFor()`, ninguno avanza.
+    **3.** Tarda más: cada hijo empieza cuando ha terminado el anterior, así que los tiempos se suman. Lanzándolos todos a la vez, trabajan de forma concurrente.
 
     **Preguntas de la parte C**
 
-    1. `waitFor(3, TimeUnit.SECONDS)` devuelve un `boolean`: `true` si el hijo terminó a tiempo y `false` si no. `waitFor()` espera lo que haga falta y devuelve el **código de salida**.
-    2. Hace que el hijo use la misma consola que el padre: lo que escribe sale directamente en pantalla. No hay que leerlo porque no pasa por el padre.
+    **1.** `waitFor(3, TimeUnit.SECONDS)` devuelve un `boolean`: `true` si el hijo terminó a tiempo y `false` si no. `waitFor()` espera lo que haga falta y devuelve el **código de salida**.
+    **2.** Hace que el hijo use la misma consola que el padre: lo que escribe sale directamente en pantalla. No hay que leerlo porque no pasa por el padre.
 
     **Parte E**
 
-    1. En **paralelo** solo pueden ejecutarse 2 a la vez, uno por núcleo. Pero todos son **concurrentes**: el sistema los va turnando y todos avanzan.
-    2. Está **bloqueado** (en espera): no usa la CPU hasta que el hijo termina. Entonces pasa a **listo**.
-    3. **SJF no expropiativo:** Cádiz 0–4, Huelva 4–5, Sevilla 5–7, Jerez 7–13. Esperas: Cádiz 0, Jerez 6, Sevilla 3, Huelva 1. **Media: 2,5 ms.**
+    **1.** En **paralelo** solo pueden ejecutarse 2 a la vez, uno por núcleo. Pero todos son **concurrentes**: el sistema los va turnando y todos avanzan.
+    **2.** Está **bloqueado** (en espera): no usa la CPU hasta que el hijo termina. Entonces pasa a **listo**.
+    **3.** **SJF no expropiativo:** Cádiz 0–4, Huelva 4–5, Sevilla 5–7, Jerez 7–13. Esperas: Cádiz 0, Jerez 6, Sevilla 3, Huelva 1. **Media: 2,5 ms.**
 
-        **Round Robin (q = 2):** Cádiz 0–2, Jerez 2–4, Sevilla 4–6, Cádiz 6–8, Huelva 8–9, Jerez 9–13. Esperas: Cádiz 4, Jerez 6, Sevilla 2, Huelva 5. **Media: 4,25 ms.**
+    **Round Robin (q = 2):** Cádiz 0–2, Jerez 2–4, Sevilla 4–6, Cádiz 6–8, Huelva 8–9, Jerez 9–13. Esperas: Cádiz 4, Jerez 6, Sevilla 2, Huelva 5. **Media: 4,25 ms.**
 
 ??? quote "Ejercicio 2"
     **Parte 1 · La venta de entradas**
@@ -421,9 +421,9 @@ Para la prueba de sonido, el técnico de **sonido** coge primero la **mesa de me
     Suma: 500 · Vendidas: 500 · Aforo final: 0
     ```
 
-    3. Sin proteger se venden más de 500: dos taquillas ven `aforo > 0` a la vez cuando queda una entrada y las dos la venden. El `AtomicInteger` cuenta bien, pero no impide vender: el problema está en **comprobar y luego restar**, que son dos pasos.
-    4. Dentro de la sección crítica va **todo**: la comprobación, la resta y el recuento. Y un solo cerrojo compartido por las cuatro taquillas.
-    5. No: cada taquilla solo escribe en **su** posición del array, así que no hay dato compartido.
+    **3.** Sin proteger se venden más de 500: dos taquillas ven `aforo > 0` a la vez cuando queda una entrada y las dos la venden. El `AtomicInteger` cuenta bien, pero no impide vender: el problema está en **comprobar y luego restar**, que son dos pasos.
+    **4.** Dentro de la sección crítica va **todo**: la comprobación, la resta y el recuento. Y un solo cerrojo compartido por las cuatro taquillas.
+    **5.** No: cada taquilla solo escribe en **su** posición del array, así que no hay dato compartido.
 
     **Parte 2 · El marcador**
 
@@ -500,9 +500,9 @@ Para la prueba de sonido, el técnico de **sonido** coge primero la **mesa de me
     Estado después del join: TERMINATED
     ```
 
-    1. Porque `interrupt()` solo levanta una marca. Los métodos que esperan, como `sleep()`, comprueban esa marca y, si está levantada, se despiertan lanzando `InterruptedException`.
-    2. El marcador seguiría para siempre y el programa no terminaría nunca (no es demonio y el `join()` esperaría sin fin).
-    3. El bucle infinito se ejecutaría en el `main`: el programa se quedaría ahí y nunca llegaría a lanzar las taquillas.
+    **1.** Porque `interrupt()` solo levanta una marca. Los métodos que esperan, como `sleep()`, comprueban esa marca y, si está levantada, se despiertan lanzando `InterruptedException`.
+    **2.** El marcador seguiría para siempre y el programa no terminaría nunca (no es demonio y el `join()` esperaría sin fin).
+    **3.** El bucle infinito se ejecutaría en el `main`: el programa se quedaría ahí y nunca llegaría a lanzar las taquillas.
 
     **Parte 3 · El acceso al recinto**
 
@@ -566,8 +566,8 @@ Para la prueba de sonido, el técnico de **sonido** coge primero la **mesa de me
     }
     ```
 
-    2. Lo pone el `main`, **después** de hacer `join()` de los dos tornos, y pone **tres**, uno por vigilante.
-    5. Un `ArrayList` no es seguro con varios hilos y no espera: habría que sincronizarlo a mano. `put()` **espera** a que haya hueco cuando la zona está llena.
+    **2.** Lo pone el `main`, **después** de hacer `join()` de los dos tornos, y pone **tres**, uno por vigilante.
+    **5.** Un `ArrayList` no es seguro con varios hilos y no espera: habría que sincronizarlo a mano. `put()` **espera** a que haya hueco cuando la zona está llena.
 
     **Parte 4 · El camerino**
 
@@ -615,8 +615,8 @@ Para la prueba de sonido, el técnico de **sonido** coge primero la **mesa de me
     }
     ```
 
-    3. Caben **3**: el primero entra en 0 y sale en 200; el segundo, en 200; el tercero, en 400. El cuarto tendría que esperar hasta los 600 ms y se cansa a los 500.
-    4. Con `synchronized` no se puede esperar con un límite: el hilo espera para siempre. El `true` hace que el cerrojo respete el **orden de llegada**.
+    **3.** Caben **3**: el primero entra en 0 y sale en 200; el segundo, en 200; el tercero, en 400. El cuarto tendría que esperar hasta los 600 ms y se cansa a los 500.
+    **4.** Con `synchronized` no se puede esperar con un límite: el hilo espera para siempre. El `true` hace que el cerrojo respete el **orden de llegada**.
 
     **Parte 5 · El escenario**
 
@@ -673,121 +673,123 @@ Para la prueba de sonido, el técnico de **sonido** coge primero la **mesa de me
     ¡Interbloqueo! Sonido: BLOCKED · Luces: BLOCKED
     ```
 
-    3. | Paso | Sonido | Luces |
-        |---|---|---|
-        | 1 | Coge la mesa | Coge la consola |
-        | 2 | Espera la consola (la tiene Luces) | Espera la mesa (la tiene Sonido) |
-        | 3 | Sigue esperando | Sigue esperando |
+    **3.** Tabla de pasos:
 
-        Se cumplen las cuatro condiciones: exclusión mutua (cada equipo, uno a la vez), retener y esperar (cada uno tiene uno y espera el otro), no expropiación (nadie se lo quita) y espera circular.
+    | Paso | Sonido | Luces |
+    |---|---|---|
+    | 1 | Coge la mesa | Coge la consola |
+    | 2 | Espera la consola (la tiene Luces) | Espera la mesa (la tiene Sonido) |
+    | 3 | Sigue esperando | Sigue esperando |
 
-    4. Primera forma, el mismo orden:
+    Se cumplen las cuatro condiciones: exclusión mutua (cada equipo, uno a la vez), retener y esperar (cada uno tiene uno y espera el otro), no expropiación (nadie se lo quita) y espera circular.
 
-        ```java
-        public class Parte5Orden {
-            static final Object mesa = new Object();
-            static final Object consola = new Object();
+    **4.** Primera forma, el mismo orden:
 
-            static void pausa(int ms) {
-                try {
-                    Thread.sleep(ms);
-                } catch (InterruptedException e) {
-                    // nada
-                }
-            }
+    ```java
+    public class Parte5Orden {
+        static final Object mesa = new Object();
+        static final Object consola = new Object();
 
-            public static void main(String[] args) throws InterruptedException {
-                Thread sonido = new Thread(() -> {
-                    synchronized (mesa) {
-                        System.out.println("Sonido tiene la mesa");
-                        pausa(100);
-                        synchronized (consola) {
-                            System.out.println("Sonido hace la prueba");
-                        }
-                    }
-                });
-                Thread luces = new Thread(() -> {
-                    synchronized (mesa) {                       // también primero la mesa
-                        System.out.println("Luces tiene la mesa");
-                        pausa(100);
-                        synchronized (consola) {
-                            System.out.println("Luces hace la prueba");
-                        }
-                    }
-                });
-                sonido.setDaemon(true);
-                luces.setDaemon(true);
-                sonido.start();
-                luces.start();
-                sonido.join(2000);
-                luces.join(2000);
-                if (sonido.isAlive() && luces.isAlive()) {
-                    System.out.println("¡Interbloqueo! Sonido: " + sonido.getState() + " · Luces: " + luces.getState());
-                } else {
-                    System.out.println("Los dos han hecho la prueba");
-                }
+        static void pausa(int ms) {
+            try {
+                Thread.sleep(ms);
+            } catch (InterruptedException e) {
+                // nada
             }
         }
-        ```
 
-        Segunda forma, `tryLock()` y reintentar:
-
-        ```java
-        import java.util.concurrent.ThreadLocalRandom;
-        import java.util.concurrent.locks.ReentrantLock;
-
-        public class Parte5TryLock {
-            static final ReentrantLock mesa = new ReentrantLock();
-            static final ReentrantLock consola = new ReentrantLock();
-
-            static void pausa(int ms) {
-                try {
-                    Thread.sleep(ms);
-                } catch (InterruptedException e) {
-                    // nada
-                }
-            }
-
-            // Coge la primera; si no consigue la segunda, suelta la primera y lo reintenta
-            static void prueba(String tecnico, ReentrantLock primera, ReentrantLock segunda) {
-                int intentos = 0;
-                while (true) {
-                    intentos++;
-                    primera.lock();
-                    try {
-                        pausa(100);
-                        if (segunda.tryLock()) {
-                            try {
-                                System.out.println(tecnico + " hace la prueba (intento " + intentos + ")");
-                                return;
-                            } finally {
-                                segunda.unlock();
-                            }
-                        }
-                    } finally {
-                        primera.unlock();
+        public static void main(String[] args) throws InterruptedException {
+            Thread sonido = new Thread(() -> {
+                synchronized (mesa) {
+                    System.out.println("Sonido tiene la mesa");
+                    pausa(100);
+                    synchronized (consola) {
+                        System.out.println("Sonido hace la prueba");
                     }
-                    pausa(ThreadLocalRandom.current().nextInt(50, 200));
                 }
-            }
-
-            public static void main(String[] args) throws InterruptedException {
-                Thread sonido = new Thread(() -> prueba("Sonido", mesa, consola));
-                Thread luces = new Thread(() -> prueba("Luces", consola, mesa));   // orden cruzado
-                sonido.start();
-                luces.start();
-                sonido.join();
-                luces.join();
+            });
+            Thread luces = new Thread(() -> {
+                synchronized (mesa) {                       // también primero la mesa
+                    System.out.println("Luces tiene la mesa");
+                    pausa(100);
+                    synchronized (consola) {
+                        System.out.println("Luces hace la prueba");
+                    }
+                }
+            });
+            sonido.setDaemon(true);
+            luces.setDaemon(true);
+            sonido.start();
+            luces.start();
+            sonido.join(2000);
+            luces.join(2000);
+            if (sonido.isAlive() && luces.isAlive()) {
+                System.out.println("¡Interbloqueo! Sonido: " + sonido.getState() + " · Luces: " + luces.getState());
+            } else {
                 System.out.println("Los dos han hecho la prueba");
             }
         }
-        ```
+    }
+    ```
 
-    5. `BLOCKED` es el estado de un hilo esperando un cerrojo de `synchronized`. Un hilo parado en `lock()` de un `ReentrantLock` aparece como `WAITING`.
+    Segunda forma, `tryLock()` y reintentar:
+
+    ```java
+    import java.util.concurrent.ThreadLocalRandom;
+    import java.util.concurrent.locks.ReentrantLock;
+
+    public class Parte5TryLock {
+        static final ReentrantLock mesa = new ReentrantLock();
+        static final ReentrantLock consola = new ReentrantLock();
+
+        static void pausa(int ms) {
+            try {
+                Thread.sleep(ms);
+            } catch (InterruptedException e) {
+                // nada
+            }
+        }
+
+        // Coge la primera; si no consigue la segunda, suelta la primera y lo reintenta
+        static void prueba(String tecnico, ReentrantLock primera, ReentrantLock segunda) {
+            int intentos = 0;
+            while (true) {
+                intentos++;
+                primera.lock();
+                try {
+                    pausa(100);
+                    if (segunda.tryLock()) {
+                        try {
+                            System.out.println(tecnico + " hace la prueba (intento " + intentos + ")");
+                            return;
+                        } finally {
+                            segunda.unlock();
+                        }
+                    }
+                } finally {
+                    primera.unlock();
+                }
+                pausa(ThreadLocalRandom.current().nextInt(50, 200));
+            }
+        }
+
+        public static void main(String[] args) throws InterruptedException {
+            Thread sonido = new Thread(() -> prueba("Sonido", mesa, consola));
+            Thread luces = new Thread(() -> prueba("Luces", consola, mesa));   // orden cruzado
+            sonido.start();
+            luces.start();
+            sonido.join();
+            luces.join();
+            System.out.println("Los dos han hecho la prueba");
+        }
+    }
+    ```
+
+    **5.** `BLOCKED` es el estado de un hilo esperando un cerrojo de `synchronized`. Un hilo parado en `lock()` de un `ReentrantLock` aparece como `WAITING`.
 
     **Parte 6 · Teoría**
 
-    1. Comparten la memoria del proceso: `aforo`, el `AtomicInteger`, el cerrojo y el array. Cada una tiene su propia pila: sus variables locales, como `id`.
-    2. Porque el problema no es la resta, sino que entre la comprobación (`aforo > 0`) y la resta puede colarse otra taquilla. Hay que hacer las dos cosas juntas.
-    3. `AtomicInteger` para una sola variable con una operación sencilla; `synchronized` para varias operaciones que van juntas; `ReentrantLock` cuando necesitas no esperar, esperar con límite o respetar el orden de llegada.
-    4. En el interbloqueo los hilos esperan **para siempre** y ninguno avanza. En la inanición los demás sí avanzan, pero a un hilo nunca le llega el turno. En la parte 4, el `ReentrantLock(true)` evita la inanición porque reparte el cerrojo por orden de llegada.
+    **1.** Comparten la memoria del proceso: `aforo`, el `AtomicInteger`, el cerrojo y el array. Cada una tiene su propia pila: sus variables locales, como `id`.
+    **2.** Porque el problema no es la resta, sino que entre la comprobación (`aforo > 0`) y la resta puede colarse otra taquilla. Hay que hacer las dos cosas juntas.
+    **3.** `AtomicInteger` para una sola variable con una operación sencilla; `synchronized` para varias operaciones que van juntas; `ReentrantLock` cuando necesitas no esperar, esperar con límite o respetar el orden de llegada.
+    **4.** En el interbloqueo los hilos esperan **para siempre** y ninguno avanza. En la inanición los demás sí avanzan, pero a un hilo nunca le llega el turno. En la parte 4, el `ReentrantLock(true)` evita la inanición porque reparte el cerrojo por orden de llegada.
