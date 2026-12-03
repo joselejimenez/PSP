@@ -1,0 +1,2528 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="2.º DAM · IES Rafael Alberti · Curso 2026/27">
+      
+      
+      
+        <link rel="canonical" href="https://joselejimenez.github.io/PSP/ejercicios-integradores/">
+      
+      
+        <link rel="prev" href="../repaso/">
+      
+      
+        <link rel="next" href="../ra-ce/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Ejercicios integradores - PSP · Programación de Servicios y Procesos</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/psp.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ejercicios-integradores-temas-1-y-2" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href=".." title="PSP · Programación de Servicios y Procesos" class="md-header__button md-logo" aria-label="PSP · Programación de Servicios y Procesos" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PSP · Programación de Servicios y Procesos
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Ejercicios integradores
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-orange"  aria-label="Modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="deep-orange"  aria-label="Modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/joselejimenez/PSP" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Pestañas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Inicio
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../planificacion/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Planificación
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../repaso/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Repaso para la prueba
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Ejercicios integradores
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../ra-ce/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  RA y criterios
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../temas/tema-0/" class="md-tabs__link">
+          
+  
+  
+  Tema 0. Repaso de Java
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../temas/tema-1/" class="md-tabs__link">
+          
+  
+  
+  Tema 1. Multiprocesos
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../temas/tema-2/" class="md-tabs__link">
+          
+  
+  
+  Tema 2. Multihilos
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="PSP · Programación de Servicios y Procesos" class="md-nav__button md-logo" aria-label="PSP · Programación de Servicios y Procesos" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    PSP · Programación de Servicios y Procesos
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/joselejimenez/PSP" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../planificacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planificación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../repaso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repaso para la prueba
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejercicios integradores
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejercicios integradores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ejercicio-1-procesos-la-red-de-estaciones-meteorologicas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejercicio 1 · Procesos: la red de estaciones meteorológicas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ejercicio 1 · Procesos: la red de estaciones meteorológicas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parte-a-el-hijo-analizador" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte A · El hijo Analizador
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parte-b-la-central-lanza-las-estaciones-a-la-vez" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte B · La central lanza las estaciones a la vez
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parte-c-una-estacion-que-no-responde" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte C · Una estación que no responde
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parte-d-redirecciones-sin-pasar-por-java" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte D · Redirecciones: sin pasar por Java
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parte-e-teoria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte E · Teoría
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ejercicio-2-hilos-el-festival-de-musica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejercicio 2 · Hilos: el festival de música
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ejercicio 2 · Hilos: el festival de música">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parte-1-la-venta-de-entradas-condicion-de-carrera" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 1 · La venta de entradas: condición de carrera
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parte-2-el-marcador-hilos-demonio-e-interrupciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 2 · El marcador: hilos demonio e interrupciones
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parte-3-el-acceso-al-recinto-productor-consumidor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 3 · El acceso al recinto: productor-consumidor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parte-4-el-camerino-lock-con-tiempo-limite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 4 · El camerino: Lock con tiempo límite
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parte-5-el-escenario-interbloqueo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 5 · El escenario: interbloqueo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parte-6-teoria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 6 · Teoría
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ra-ce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RA y criterios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tema 0. Repaso de Java
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tema 0. Repaso de Java
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-0/01-fundamentos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Fundamentos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-0/02-metodos-arrays/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Métodos y arrays
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-0/03-cadenas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Cadenas de texto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-0/04-excepciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Excepciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-0/05-poo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Programación orientada a objetos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-0/06-colecciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Colecciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-0/07-java-moderno/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Java moderno
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-0/08-ficheros-es/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Ficheros y entrada/salida estándar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-0/boletin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boletín de repaso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-0/soluciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soluciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tema 1. Multiprocesos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tema 1. Multiprocesos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-1/01-conceptos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Programa, proceso, servicio e hilo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-1/02-tipos-programacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Concurrente, paralela y distribuida
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-1/03-estados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Estados de un proceso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-1/04-planificacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Planificación de la CPU
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-1/05-crear-procesos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Crear procesos en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-1/06-comunicar-controlar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Comunicar y controlar procesos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-1/boletin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boletín de ejercicios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tema 2. Multihilos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tema 2. Multihilos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-2/01-proceso-hilo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Proceso frente a hilo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-2/02-crear-hilos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Crear hilos en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-2/03-estados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Ciclo de vida de un hilo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-2/04-controlar-hilos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Controlar hilos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-2/practica-guiada/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Práctica guiada: gestor de descargas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-2/practica-guiada-solucion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Práctica guiada: solución
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-2/06-condicion-carrera/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Condición de carrera
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-2/07-synchronized/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. synchronized
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-2/08-atomicas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Clases atómicas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-2/boletin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boletín de ejercicios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-2/boletin-soluciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boletín: soluciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-2/taller/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Taller práctico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-2/taller-soluciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Taller práctico: soluciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-2/09-lock/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Lock
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-2/10-productor-consumidor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Productor-consumidor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-2/11-interbloqueo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Interbloqueo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-2/taller-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Taller 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temas/tema-2/boletin-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boletín 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ejercicio-1-procesos-la-red-de-estaciones-meteorologicas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejercicio 1 · Procesos: la red de estaciones meteorológicas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ejercicio 1 · Procesos: la red de estaciones meteorológicas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parte-a-el-hijo-analizador" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte A · El hijo Analizador
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parte-b-la-central-lanza-las-estaciones-a-la-vez" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte B · La central lanza las estaciones a la vez
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parte-c-una-estacion-que-no-responde" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte C · Una estación que no responde
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parte-d-redirecciones-sin-pasar-por-java" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte D · Redirecciones: sin pasar por Java
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parte-e-teoria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte E · Teoría
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ejercicio-2-hilos-el-festival-de-musica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejercicio 2 · Hilos: el festival de música
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ejercicio 2 · Hilos: el festival de música">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parte-1-la-venta-de-entradas-condicion-de-carrera" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 1 · La venta de entradas: condición de carrera
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parte-2-el-marcador-hilos-demonio-e-interrupciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 2 · El marcador: hilos demonio e interrupciones
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parte-3-el-acceso-al-recinto-productor-consumidor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 3 · El acceso al recinto: productor-consumidor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parte-4-el-camerino-lock-con-tiempo-limite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 4 · El camerino: Lock con tiempo límite
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parte-5-el-escenario-interbloqueo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 5 · El escenario: interbloqueo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parte-6-teoria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parte 6 · Teoría
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="ejercicios-integradores-temas-1-y-2">Ejercicios integradores · Temas 1 y 2<a class="headerlink" href="#ejercicios-integradores-temas-1-y-2" title="Permanent link">&para;</a></h1>
+<p>Dos ejercicios largos para preparar la prueba: uno de <strong>procesos</strong> y otro de <strong>hilos</strong>. Cada uno junta casi todo lo que hemos visto en su tema, por partes. Nivel: <strong>7 de 10</strong>.</p>
+<div class="admonition info">
+<p class="admonition-title">Cómo trabajarlos</p>
+<ul>
+<li>Haz las partes <strong>en orden</strong>: cada una se apoya en la anterior.</li>
+<li>Cada parte tiene una <strong>salida de ejemplo</strong>. Los números que dependen del azar o del ordenador (PID, tiempos, orden de las líneas) cambiarán en tu ejecución; lo demás debe coincidir.</li>
+<li>Ejecuta cada programa <strong>varias veces</strong>: un programa concurrente que sale bien una vez no está bien.</li>
+<li>Las soluciones se publicarán más adelante.</li>
+</ul>
+</div>
+<h2 id="ejercicio-1-procesos-la-red-de-estaciones-meteorologicas">Ejercicio 1 · Procesos: la red de estaciones meteorológicas<a class="headerlink" href="#ejercicio-1-procesos-la-red-de-estaciones-meteorologicas" title="Permanent link">&para;</a></h2>
+<p>Una central recoge las temperaturas de varias estaciones. Cada estación se analiza en un <strong>proceso hijo</strong> independiente, y la central (el padre) lanza los hijos, les envía los datos, recoge los resultados y controla que ninguno se quede colgado.</p>
+<p>Vas a escribir dos programas: <code>Analizador</code> (el hijo) y <code>Central</code> (el padre).</p>
+<h3 id="parte-a-el-hijo-analizador">Parte A · El hijo <code>Analizador</code><a class="headerlink" href="#parte-a-el-hijo-analizador" title="Permanent link">&para;</a></h3>
+<p><code>Analizador</code> recibe por argumento el <strong>nombre de la estación</strong> y lee temperaturas de la <strong>entrada estándar</strong>, una por línea, <strong>hasta que se cierre</strong>.</p>
+<ol>
+<li>Si no recibe ningún argumento, escribe <code>Uso: java Analizador &lt;estacion&gt; [lento]</code> en la <strong>salida de errores</strong> y termina con código <strong>2</strong>.</li>
+<li>Al empezar, escribe en la salida de errores su PID y el de su padre, con <code>ProcessHandle</code>:
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>[Cadiz] PID 208, padre 190
+</code></pre></div></li>
+<li>Por cada línea que no sea un número, escribe en la salida de errores un aviso como <code>[Jerez] linea 2 ignorada: abc</code> y sigue leyendo.</li>
+<li>Al terminar de leer, escribe en la <strong>salida estándar</strong> una sola línea con la estación, el número de datos válidos, la mínima, la máxima y la media con un decimal:
+    <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Jerez 4 22.0 25.5 23.8
+</code></pre></div>
+    Usa <code>System.out.printf(Locale.ROOT, "%s %d %.1f %.1f %.1f%n", ...)</code> para que el decimal salga con punto.</li>
+<li>Si no ha leído <strong>ningún dato válido</strong>, escribe <code>[Huelva] sin datos validos</code> en la salida de errores y termina con código <strong>1</strong>.</li>
+<li>Si recibe un segundo argumento <code>lento</code>, antes de hacer nada duerme <strong>10 segundos</strong> (simula una estación que no responde).</li>
+</ol>
+<p>Pruébalo desde la terminal antes de seguir. Escribe unos números y termina la entrada con <code>Ctrl+D</code> (Linux y macOS) o <code>Ctrl+Z</code> seguido de <code>Intro</code> (Windows):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>$ java Analizador Cadiz
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>[Cadiz] PID 5120, padre 4987
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>18.5
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>19
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>hola
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>[Cadiz] linea 3 ignorada: hola
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>21.5
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>Cadiz 3 18.5 21.5 19.7
+</code></pre></div>
+<p><strong>Preguntas de la parte A</strong></p>
+<ol>
+<li>Mientras <code>Analizador</code> espera a que escribas una línea, ¿en qué estado está el proceso? ¿Usa la CPU?</li>
+<li>¿Por qué los avisos van a la salida de errores y el resultado a la salida estándar? ¿Qué ventaja tiene para el padre?</li>
+<li>¿Quién es el padre del <code>Analizador</code> cuando lo lanzas desde la terminal?</li>
+</ol>
+<h3 id="parte-b-la-central-lanza-las-estaciones-a-la-vez">Parte B · La central lanza las estaciones a la vez<a class="headerlink" href="#parte-b-la-central-lanza-las-estaciones-a-la-vez" title="Permanent link">&para;</a></h3>
+<p><code>Central</code> tiene estos datos:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">estaciones</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">"Cadiz"</span><span class="p">,</span><span class="w"> </span><span class="s">"Jerez"</span><span class="p">,</span><span class="w"> </span><span class="s">"Sevilla"</span><span class="p">,</span><span class="w"> </span><span class="s">"Huelva"</span><span class="p">};</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">String</span><span class="o">[][]</span><span class="w"> </span><span class="n">datos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="p">{</span><span class="s">"18.5"</span><span class="p">,</span><span class="w"> </span><span class="s">"19.0"</span><span class="p">,</span><span class="w"> </span><span class="s">"21.5"</span><span class="p">,</span><span class="w"> </span><span class="s">"17.0"</span><span class="p">},</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="p">{</span><span class="s">"22.0"</span><span class="p">,</span><span class="w"> </span><span class="s">"abc"</span><span class="p">,</span><span class="w"> </span><span class="s">"25.5"</span><span class="p">,</span><span class="w"> </span><span class="s">"24.0"</span><span class="p">,</span><span class="w"> </span><span class="s">"23.5"</span><span class="p">},</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="p">{</span><span class="s">"27.0"</span><span class="p">,</span><span class="w"> </span><span class="s">"29.5"</span><span class="p">,</span><span class="w"> </span><span class="s">"31.0"</span><span class="p">},</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">    </span><span class="p">{</span><span class="s">"x"</span><span class="p">,</span><span class="w"> </span><span class="s">"y"</span><span class="p">}</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="p">};</span>
+</code></pre></div>
+<ol>
+<li>Lanza <strong>los cuatro</strong> <code>Analizador</code> <strong>a la vez</strong>, uno por estación, con <code>"java", "-cp", cp, "Analizador", estacion</code> (<code>cp</code> sale de <code>System.getProperty("java.class.path")</code>). Guarda los <code>Process</code> en un array.</li>
+<li>Nada más lanzar cada hijo, <strong>envíale sus datos</strong> por su entrada estándar con <code>outputWriter()</code>, una temperatura por línea, y <strong>cierra</strong> el flujo.</li>
+<li>Cuando estén todos lanzados, recorre el array y de cada hijo:<ul>
+<li>lee su resultado con <code>inputReader()</code>;</li>
+<li>lee todos sus avisos con <code>errorReader()</code>;</li>
+<li>espera a que termine con <code>waitFor()</code>.</li>
+</ul>
+</li>
+<li>Muestra los avisos y el resultado de cada estación. Si el código no es 0, muestra solo el código.</li>
+<li>Mide con <code>System.nanoTime()</code> cuánto tarda toda la parte B y muéstralo.</li>
+</ol>
+<p>Salida de ejemplo:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>   aviso: [Cadiz] PID 208, padre 190
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>Cadiz -&gt; código 0 · Cadiz 4 17.0 21.5 19.0
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>   aviso: [Jerez] PID 227, padre 190
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>   aviso: [Jerez] linea 2 ignorada: abc
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>Jerez -&gt; código 0 · Jerez 4 22.0 25.5 23.8
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>   aviso: [Sevilla] PID 229, padre 190
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>Sevilla -&gt; código 0 · Sevilla 3 27.0 31.0 29.2
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>   aviso: [Huelva] PID 233, padre 190
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>   aviso: [Huelva] linea 1 ignorada: x
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>   aviso: [Huelva] linea 2 ignorada: y
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>   aviso: [Huelva] sin datos validos
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>Huelva -&gt; código 1
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>Tiempo: 313 ms
+</code></pre></div>
+<p><strong>Preguntas de la parte B</strong></p>
+<ol>
+<li>¿Por qué el PID del padre es el mismo en los cuatro hijos? Compruébalo mostrando también <code>ProcessHandle.current().pid()</code> en la central.</li>
+<li>¿Qué pasa si <strong>no cierras</strong> el flujo de escritura de un hijo? Pruébalo con Cádiz y explica por qué el programa se queda parado.</li>
+<li>¿Por qué hay que leer la salida del hijo <strong>antes</strong> de <code>waitFor()</code>?</li>
+<li>Cambia el programa para que lance cada hijo y <strong>espere a que termine</strong> antes de lanzar el siguiente. Compara el tiempo con la versión anterior y explica la diferencia.</li>
+</ol>
+<h3 id="parte-c-una-estacion-que-no-responde">Parte C · Una estación que no responde<a class="headerlink" href="#parte-c-una-estacion-que-no-responde" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Lanza un <code>Analizador</code> para la estación <code>Almeria</code> con el argumento <code>lento</code>.</li>
+<li>Espéralo <strong>como mucho 3 segundos</strong> con <code>waitFor(3, TimeUnit.SECONDS)</code>.</li>
+<li>Si no ha terminado, pídele que termine con <code>destroy()</code>. Si 2 segundos después sigue vivo, termínalo con <code>destroyForcibly()</code>.</li>
+<li>Muestra si sigue vivo con <code>isAlive()</code>.</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Almeria: no responde, terminado. ¿Vivo? false
+</code></pre></div>
+<p><strong>Preguntas de la parte C</strong></p>
+<ol>
+<li>¿Qué devuelve <code>waitFor(3, TimeUnit.SECONDS)</code> y qué devuelve <code>waitFor()</code> sin argumentos?</li>
+<li>¿Qué diferencia hay entre <code>destroy()</code> y <code>destroyForcibly()</code>?</li>
+</ol>
+<h3 id="parte-d-redirecciones-sin-pasar-por-java">Parte D · Redirecciones: sin pasar por Java<a class="headerlink" href="#parte-d-redirecciones-sin-pasar-por-java" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Crea desde Java un fichero <code>malaga.txt</code> con dos temperaturas, <code>20.0</code> y <code>22.0</code>.</li>
+<li>Lanza un <code>Analizador</code> para <code>Malaga</code> que lea <strong>directamente</strong> de <code>malaga.txt</code> (<code>redirectInput</code>), escriba su resultado en <code>resultado.txt</code> (<code>redirectOutput</code>) y descarte los avisos (<code>redirectError(ProcessBuilder.Redirect.DISCARD)</code>).</li>
+<li>Espera a que termine, lee la primera línea de <code>resultado.txt</code> y muéstrala junto con el código de salida.</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Malaga código 0, fichero: Malaga 2 20.0 22.0 21.0
+</code></pre></div>
+<p><strong>Preguntas de la parte D</strong></p>
+<ol>
+<li>¿Qué orden de la terminal hace lo mismo que esta parte?</li>
+<li>¿Qué diferencia hay entre usar redirecciones y usar <code>outputWriter()</code> / <code>inputReader()</code> como en la parte B?</li>
+<li>¿Qué pasaría si usaras <code>inheritIO()</code> en lugar de las redirecciones?</li>
+</ol>
+<h3 id="parte-e-teoria">Parte E · Teoría<a class="headerlink" href="#parte-e-teoria" title="Permanent link">&para;</a></h3>
+<ol>
+<li>En la parte B, el ordenador tiene 2 núcleos y hay 4 hijos más el padre. ¿Se ejecutan todos en <strong>paralelo</strong>? ¿Son <strong>concurrentes</strong>?</li>
+<li>Mientras el padre está en <code>waitFor()</code>, ¿en qué estado está? ¿Y cuando el hijo termina?</li>
+<li>Cuatro hijos llegan a la cola de listos con estas ráfagas: Cádiz 4 ms (llega en 0), Jerez 6 ms (en 1), Sevilla 2 ms (en 2) y Huelva 1 ms (en 3). Dibuja el diagrama de Gantt con <strong>SJF no expropiativo</strong> y con <strong>Round Robin de quantum 2 ms</strong>, y calcula la espera media de cada uno.</li>
+</ol>
+<h2 id="ejercicio-2-hilos-el-festival-de-musica">Ejercicio 2 · Hilos: el festival de música<a class="headerlink" href="#ejercicio-2-hilos-el-festival-de-musica" title="Permanent link">&para;</a></h2>
+<p>Un festival vende sus entradas por internet, controla el acceso con tornos y vigilantes, tiene un único camerino para los artistas y dos técnicos que comparten el equipo del escenario. Cada parte es un problema distinto de concurrencia.</p>
+<p>Puedes hacer una clase por parte (<code>Parte1</code>, <code>Parte2</code>…) o un solo programa con un método por parte.</p>
+<h3 id="parte-1-la-venta-de-entradas-condicion-de-carrera">Parte 1 · La venta de entradas: condición de carrera<a class="headerlink" href="#parte-1-la-venta-de-entradas-condicion-de-carrera" title="Permanent link">&para;</a></h3>
+<p>Quedan <strong>500 entradas</strong> (<code>static int aforo = 500</code>). Cuatro taquillas online, cada una un hilo con nombre (<code>"Taquilla-1"</code>…), venden entradas <strong>mientras quede aforo</strong>. Vender una entrada es:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">aforo</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="n">Thread</span><span class="p">.</span><span class="na">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span><span class="w">         </span><span class="c1">// el sistema tarda un poco en emitir la entrada</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="n">aforo</span><span class="o">--</span><span class="p">;</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="c1">// contar la entrada vendida</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="p">}</span>
+</code></pre></div>
+<ol>
+<li>Cada taquilla cuenta las entradas que <strong>ella</strong> ha vendido en su posición de un <code>int[] porTaquilla</code>. Además, lleva un total global de vendidas con un <code>AtomicInteger</code>.</li>
+<li>El <code>main</code> arranca las cuatro taquillas, las espera con <code>join()</code> y muestra lo que ha vendido cada una, la suma, el total del <code>AtomicInteger</code> y el aforo final.</li>
+<li>
+<p><strong>Sin proteger nada</strong>, ejecútalo varias veces. ¿Se venden más entradas de las que hay? ¿Por qué el <code>AtomicInteger</code> no lo evita?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>Taquilla-1: 127 · Taquilla-2: 125 · Taquilla-3: 126 · Taquilla-4: 125
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>Vendidas: 503 · Aforo final: -3
+</code></pre></div>
+</li>
+<li>
+<p>Arréglalo con <code>synchronized</code>. Piensa <strong>qué</strong> tiene que ir dentro de la sección crítica y <strong>qué cerrojo</strong> usas.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Vendidas: 500 · Aforo final: 0
+</code></pre></div>
+</li>
+<li>
+<p>¿Hace falta proteger <code>porTaquilla[i]++</code>? ¿Por qué sí o por qué no?</p>
+</li>
+</ol>
+<h3 id="parte-2-el-marcador-hilos-demonio-e-interrupciones">Parte 2 · El marcador: hilos demonio e interrupciones<a class="headerlink" href="#parte-2-el-marcador-hilos-demonio-e-interrupciones" title="Permanent link">&para;</a></h3>
+<p>Mientras se venden las entradas, un hilo <strong>marcador</strong> muestra cada 20 ms cuántas se llevan vendidas.</p>
+<ol>
+<li>Crea el marcador con un bucle infinito que imprima <code>Marcador: N vendidas</code> y duerma 20 ms.</li>
+<li>Primera versión: márcalo como <strong>demonio</strong>. Comprueba que el programa termina aunque el marcador tenga un bucle infinito.</li>
+<li>Segunda versión: sin demonio. Cuando terminen las taquillas, el <code>main</code> lo para con <code>interrupt()</code>. El marcador, al recibir la interrupción, imprime <code>Marcador: cierro con N vendidas</code> y termina. Espéralo con <code>join()</code>.</li>
+<li>Muestra el <strong>estado</strong> del marcador (<code>getState()</code>) justo antes de arrancarlo, mientras duerme y después del <code>join()</code>.</li>
+</ol>
+<p><strong>Preguntas de la parte 2</strong></p>
+<ol>
+<li>¿Por qué la interrupción llega como una <code>InterruptedException</code> dentro de <code>sleep()</code>?</li>
+<li>¿Qué pasaría en la segunda versión si te olvidaras del <code>interrupt()</code>?</li>
+<li>¿Qué pasaría si llamaras a <code>marcador.run()</code> en lugar de <code>marcador.start()</code>?</li>
+</ol>
+<h3 id="parte-3-el-acceso-al-recinto-productor-consumidor">Parte 3 · El acceso al recinto: productor-consumidor<a class="headerlink" href="#parte-3-el-acceso-al-recinto-productor-consumidor" title="Permanent link">&para;</a></h3>
+<p>Dos tornos (productores) dejan pasar a <strong>10 asistentes cada uno</strong> (<code>"T1-1"</code>, <code>"T1-2"</code>…, <code>"T2-1"</code>…), uno cada 10 ms, a una zona de espera donde solo caben <strong>5 personas</strong>. Tres vigilantes de seguridad (consumidores) revisan a cada asistente, tardando 30 ms con cada uno.</p>
+<ol>
+<li>La zona de espera es una <code>ArrayBlockingQueue&lt;String&gt;</code> de capacidad 5.</li>
+<li>Los vigilantes no saben cuántos asistentes llegarán: usa el aviso <code>"FIN"</code>. ¿Quién lo pone, cuándo y cuántos?</li>
+<li>Los asistentes cuyo código termina en <code>7</code> llevan algo prohibido y son <strong>rechazados</strong>. Cuenta revisados y rechazados con <code>AtomicInteger</code>.</li>
+<li>
+<p>Al final muestra:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Acceso: revisados 18, rechazados 2
+</code></pre></div>
+</li>
+<li>
+<p>¿Por qué se usa una <code>BlockingQueue</code> y no un <code>ArrayList</code> compartido? ¿Qué hace <code>put()</code> cuando la zona está llena?</p>
+</li>
+</ol>
+<h3 id="parte-4-el-camerino-lock-con-tiempo-limite">Parte 4 · El camerino: <code>Lock</code> con tiempo límite<a class="headerlink" href="#parte-4-el-camerino-lock-con-tiempo-limite" title="Permanent link">&para;</a></h3>
+<p>Hay un único camerino y <strong>5 artistas</strong> quieren usarlo a la vez. Cada uno lo ocupa <strong>200 ms</strong>. Ningún artista espera más de <strong>500 ms</strong>: si no lo consigue en ese tiempo, se cambia en la furgoneta.</p>
+<ol>
+<li>El camerino es un <code>ReentrantLock(true)</code>. Usa <code>tryLock(500, TimeUnit.MILLISECONDS)</code>.</li>
+<li>Cada artista imprime si entra, si sale o si se va a la furgoneta. Cuenta los dos casos con <code>AtomicInteger</code>.</li>
+<li>
+<p><strong>Antes de ejecutar</strong>, calcula cuántos artistas usarán el camerino. Después compruébalo.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>Camerino: lo usan 3, se van a la furgoneta 2
+</code></pre></div>
+</li>
+<li>
+<p>¿Por qué aquí no sirve <code>synchronized</code>? ¿Qué aporta el <code>true</code> del constructor?</p>
+</li>
+</ol>
+<h3 id="parte-5-el-escenario-interbloqueo">Parte 5 · El escenario: interbloqueo<a class="headerlink" href="#parte-5-el-escenario-interbloqueo" title="Permanent link">&para;</a></h3>
+<p>Para la prueba de sonido, el técnico de <strong>sonido</strong> coge primero la <strong>mesa de mezclas</strong> y después la <strong>consola de luces</strong>. El técnico de <strong>luces</strong> coge primero la <strong>consola</strong> y después la <strong>mesa</strong>. Entre coger una y otra tardan 100 ms.</p>
+<ol>
+<li>Programa los dos técnicos con dos cerrojos (<code>synchronized</code> o <code>ReentrantLock</code>, el que prefieras).</li>
+<li>
+<p>Márcalos como demonio, espéralos con <code>join(2000)</code> y, si siguen vivos, muestra <code>¡Interbloqueo!</code> y el <strong>estado</strong> de cada uno.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>Sonido tiene la mesa
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>Luces tiene la consola
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>¡Interbloqueo! Sonido: BLOCKED · Luces: BLOCKED
+</code></pre></div>
+</li>
+<li>
+<p>Explica con una tabla de pasos por qué se quedan bloqueados y qué cuatro condiciones del interbloqueo se cumplen.</p>
+</li>
+<li>Arréglalo de <strong>dos</strong> formas:<ul>
+<li>cogiendo los cerrojos siempre en el mismo orden;</li>
+<li>con <code>tryLock()</code> sobre el segundo cerrojo: si no lo consigue, suelta el primero, espera un tiempo al azar y lo vuelve a intentar.</li>
+</ul>
+</li>
+<li>¿Por qué con <code>synchronized</code> el estado es <code>BLOCKED</code> y con <code>ReentrantLock</code> es <code>WAITING</code>?</li>
+</ol>
+<h3 id="parte-6-teoria">Parte 6 · Teoría<a class="headerlink" href="#parte-6-teoria" title="Permanent link">&para;</a></h3>
+<ol>
+<li>¿Qué comparten las cuatro taquillas de la parte 1 y qué tiene cada una para ella sola?</li>
+<li>En la parte 1, ¿por qué no basta con que <code>aforo</code> sea un <code>AtomicInteger</code> para no vender de más?</li>
+<li>Ordena de más sencilla a más completa las herramientas que has usado (<code>AtomicInteger</code>, <code>synchronized</code>, <code>ReentrantLock</code>) y di cuándo usarías cada una.</li>
+<li>¿Qué diferencia hay entre <strong>interbloqueo</strong> e <strong>inanición</strong>? ¿En qué parte del ejercicio se ve algo que la evite?</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie" >
+        
+          
+          <a href="../repaso/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Repaso para la prueba">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Repaso para la prueba
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../ra-ce/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: RA y criterios">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Siguiente
+              </span>
+              <div class="md-ellipsis">
+                RA y criterios
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
