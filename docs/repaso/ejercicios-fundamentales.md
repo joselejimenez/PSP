@@ -1,115 +1,149 @@
 # Ejercicios fundamentales de repaso · Temas 1 y 2
 
-Dos ejercicios largos para preparar la prueba: uno de **procesos** y otro de **hilos**. Cada uno junta casi todo lo que hemos visto en su tema, por partes.
+Dos ejercicios para preparar la prueba: uno de **procesos** y otro de **hilos**. Cada uno repasa, por partes, lo más importante de su tema.
 
 !!! info "Cómo trabajarlos"
     - Haz las partes **en orden**: cada una se apoya en la anterior.
     - Cada parte tiene una **salida de ejemplo**. Los números que dependen del azar o del ordenador (PID, tiempos, orden de las líneas) cambiarán en tu ejecución; lo demás debe coincidir.
     - Ejecuta cada programa **varias veces**: un programa concurrente que sale bien una vez no está bien.
 
-## Ejercicio 1 · Procesos: la liga de fútbol
+## Ejercicio 1 · Procesos: el explorador de carpetas
 
-La liga calcula la clasificación de cada equipo en un **proceso hijo**. El programa de la liga (el padre) lanza los hijos, recoge sus resultados y controla que ninguno se quede colgado.
+Vas a escribir un único programa, `Explorador`, que lanza **comandos del sistema** (listar carpetas, esperar) como **procesos hijos**: los arranca, lee lo que escriben, comprueba si han ido bien y los termina si tardan demasiado.
 
-Vas a escribir tres programas: `Equipo` y `PartidoLento` (los hijos) y `Liga` (el padre).
+!!! info "Antes de empezar"
+    1. Crea esta carpeta de prueba en la **carpeta desde la que se ejecuta tu programa** (en VS Code, la carpeta raíz del proyecto que tienes abierto):
+        ```text
+        prueba/
+        ├── a.txt
+        ├── b.txt
+        └── fotos/
+            └── c.jpg
+        ```
+    2. Copia en tu clase este método. Devuelve el comando que lista una carpeta: `dir` en Windows y `ls` en Linux y macOS.
+        ```java
+        static boolean windows = System.getProperty("os.name").toLowerCase().contains("win");
 
-### Parte A · El hijo `Equipo`
+        static List<String> listar(String carpeta) {
+            List<String> comando = new ArrayList<>();
+            if (windows) {
+                comando.add("cmd");
+                comando.add("/c");
+                comando.add("dir");
+                comando.add("/b");          // solo los nombres
+            } else {
+                comando.add("ls");
+            }
+            comando.add(carpeta);
+            return comando;
+        }
+        ```
+        Así, `new ProcessBuilder(listar("prueba"))` crea un proceso que lista la carpeta `prueba` en cualquier sistema.
 
-`Equipo` recibe por argumentos el **nombre del equipo** y sus **resultados**. Cada resultado se escribe `golesPropios-golesRival`:
+Haz cada parte en un método (`parteA()`, `parteB()`…) y llámalos desde el `main`.
+
+### Parte A · Lanzar un comando
+
+1. Muestra la carpeta de trabajo con `System.getProperty("user.dir")`.
+2. Lanza `listar(".")` (la carpeta actual) con `inheritIO()`, para que su salida aparezca en tu consola.
+3. Espera a que termine con `waitFor()` y muestra su código de salida.
 
 ```text
-java Equipo Cadiz 2-1 0-0 1-3 2-2
+Carpeta de trabajo: /Users/ana/EntornoJava
+bin
+prueba
+src
+El comando ha terminado con código 0
 ```
 
-1. Calcula los **puntos** (victoria 3, empate 1, derrota 0), los **goles a favor** y los **goles en contra**, y escríbelos en la **salida estándar**:
-    ```text
-    Cadiz 5 puntos, 5 goles a favor, 6 en contra
-    ```
-    Pista: `"2-1".split("-")` devuelve `{"2", "1"}`.
-2. Si algún resultado está mal escrito (`3:1`, `x-1`…), escribe en la **salida de errores** `Betis: resultado no valido '3:1'` y termina con código **1**.
-3. Si no recibe al menos el equipo y un resultado, escribe en la salida de errores cómo se usa y termina con código **2**.
+**Preguntas**
 
-Pruébalo desde la terminal con los tres casos y comprueba el código de salida con `echo $?` (Linux y macOS) o `echo %errorlevel%` (Windows).
+1. ¿Qué es el **proceso padre** y qué es el **proceso hijo** en esta parte?
+2. ¿Qué pasaría si no llamaras a `waitFor()`?
 
-**Preguntas de la parte A**
+### Parte B · Leer lo que escribe el hijo
 
-1. ¿Para qué sirve el **código de salida**? ¿Qué significa, por convenio, el código 0?
-2. ¿Por qué el error va a la salida de errores y el resultado a la salida estándar?
+1. Lanza `listar("prueba")`, esta vez **sin** `inheritIO()`.
+2. Lee su salida línea a línea con `inputReader()`. Muestra cada línea con un guion delante y cuenta cuántas hay.
+3. **Después** de leer, espera con `waitFor()` y muestra el total.
 
-### Parte B · La liga calcula tres equipos a la vez
+```text
+  - a.txt
+  - b.txt
+  - fotos
+La carpeta prueba tiene 3 elementos (código 0)
+```
 
-`Liga` tiene estos datos (el primer elemento de cada fila es el equipo):
+**Preguntas**
+
+1. ¿Por qué ahora la salida del hijo no aparece sola en la consola?
+2. ¿Por qué se lee la salida **antes** de `waitFor()`?
+
+### Parte C · Cuando el hijo falla
+
+1. Lanza `listar("noexiste")`.
+2. Lee su **salida de errores** con `errorReader()` y espera a que termine.
+3. Si el código es 0, muestra «Todo bien»; si no, muestra el código y el mensaje de error.
+
+```text
+Ha fallado con código 2: ls: cannot access 'noexiste': No such file or directory
+```
+
+(El código y el mensaje cambian según el sistema; lo importante es que **no** es 0.)
+
+**Pregunta:** ¿cómo sabe el padre si el hijo ha ido bien o mal sin leer lo que ha escrito?
+
+### Parte D · Varios hijos a la vez
 
 ```java
-String[][] equipos = {
-    {"Cadiz", "2-1", "0-0", "1-3", "2-2"},
-    {"Betis", "1-0", "3:1", "2-2"},
-    {"Sevilla", "3-0", "1-1", "2-0"}
-};
+String[] carpetas = {"prueba", "prueba" + File.separator + "fotos", "noexiste"};
 ```
 
-1. Lanza **los tres** hijos **a la vez** y guarda los `Process` en un array. Para montar el comando de cada uno, usa una lista:
+1. Lanza **los tres** procesos **a la vez**, uno por carpeta, y guárdalos en un array `Process[]`.
+2. Cuando estén los tres lanzados, recorre el array y de cada uno cuenta las líneas que escribe y espera a que termine.
+3. Muestra cuántos elementos tiene cada carpeta o, si ha fallado, su código.
+4. Mide el tiempo total con `System.nanoTime()`.
+
+```text
+prueba: 3 elementos
+prueba/fotos: 1 elementos
+noexiste: error (código 2)
+Tiempo: 10 ms
+```
+
+**Preguntas**
+
+1. ¿Por qué se guardan los procesos en un array en vez de esperar a cada uno nada más lanzarlo?
+2. ¿Para qué sirve `File.separator`?
+
+### Parte E · Un hijo que tarda demasiado
+
+1. Lanza un proceso que espere 10 segundos:
     ```java
-    List<String> comando = new ArrayList<>(List.of("java", "-cp", cp, "Equipo"));
-    for (String dato : equipos[i]) {
-        comando.add(dato);
-    }
-    hijos[i] = new ProcessBuilder(comando).start();
+    ProcessBuilder pb = windows
+            ? new ProcessBuilder("powershell", "-Command", "Start-Sleep 10")
+            : new ProcessBuilder("sleep", "10");
     ```
-    `cp` sale de `System.getProperty("java.class.path")`.
-2. Cuando estén los tres lanzados, recorre el array y de cada hijo lee su resultado con `inputReader()`, su error con `errorReader()` y espera a que termine con `waitFor()`.
-3. Si el código es 0, muestra el resultado; si no, muestra el código y el error.
-4. Mide con `System.nanoTime()` cuánto tarda toda la parte B.
-
-Salida de ejemplo:
+2. Muestra su PID (`p.pid()`) y el tuyo (`ProcessHandle.current().pid()`).
+3. Espéralo **como mucho 3 segundos** con `waitFor(3, TimeUnit.SECONDS)`.
+4. Si no ha terminado, termínalo con `destroy()`, espera a que muera y comprueba con `isAlive()` que ya no está vivo.
 
 ```text
-Cadiz 5 puntos, 5 goles a favor, 6 en contra
-Error (código 1): Betis: resultado no valido '3:1'
-Sevilla 7 puntos, 6 goles a favor, 1 en contra
-Tiempo: 213 ms
-```
-
-**Preguntas de la parte B**
-
-1. ¿Por qué el comando va **troceado** (cada argumento en una cadena) y no en una sola cadena?
-2. ¿Por qué hay que leer la salida del hijo **antes** de `waitFor()`?
-3. Cambia el programa para que espere a cada hijo **justo después** de lanzarlo. ¿Tarda más o menos? ¿Por qué?
-
-### Parte C · Un partido que no responde
-
-1. Crea `PartidoLento`: escribe `Partido: conectando con el estadio...`, duerme **10 segundos** y escribe `Partido: datos recibidos`.
-2. Desde la liga, lánzalo con `inheritIO()` y espéralo **como mucho 3 segundos** con `waitFor(3, TimeUnit.SECONDS)`.
-3. Si no ha terminado, termínalo con `destroy()`, espera a que muera y muestra si sigue vivo con `isAlive()`.
-
-```text
-Partido: conectando con el estadio...
-El servidor del partido no responde: lo termino
+Lanzado el proceso 223 (mi PID es 197)
+Tarda demasiado: lo termino
 ¿Sigue vivo? false
 ```
 
-**Preguntas de la parte C**
+**Preguntas**
 
-1. ¿Qué devuelve `waitFor(3, TimeUnit.SECONDS)`? ¿Y `waitFor()` sin argumentos?
-2. ¿Qué hace `inheritIO()`? ¿Por qué aquí no hace falta `inputReader()`?
+1. ¿Qué devuelve `waitFor(3, TimeUnit.SECONDS)`? ¿Y `waitFor()` sin nada?
+2. Mientras el padre espera en `waitFor()`, ¿en qué **estado** está? ¿Usa la CPU?
 
-### Parte D · El PID del padre y del hijo
+### Parte F · Teoría
 
-1. Lanza `Equipo` para `Xerez` con los resultados `4-0` y `1-2`, con `inheritIO()`.
-2. Muestra el PID de la liga (`ProcessHandle.current().pid()`) y el del hijo (`hijo.pid()`).
-3. Espera a que termine y muestra su código de salida.
-
-```text
-Liga: mi PID es 194 y el del hijo es 288
-Xerez 3 puntos, 5 goles a favor, 2 en contra
-El hijo ha terminado con código 0
-```
-
-### Parte E · Teoría
-
-1. En la parte B, el ordenador tiene 2 núcleos y hay 3 hijos más el padre. ¿Se ejecutan todos en **paralelo**? ¿Son **concurrentes**?
-2. Mientras el padre está en `waitFor()`, ¿en qué estado está? ¿Usa la CPU?
-3. Cuatro procesos llegan a la cola de listos: Cádiz (llega en 0, ráfaga 4 ms), Betis (en 1, 6 ms), Sevilla (en 2, 2 ms) y Xerez (en 3, 1 ms). Dibuja el diagrama de Gantt con **SJF no expropiativo** y con **Round Robin de quantum 2 ms**, y calcula la espera media de cada uno.
+1. ¿Qué diferencia hay entre un **programa** y un **proceso**? Pon un ejemplo con este ejercicio.
+2. En la parte D hay tres hijos y el padre. Si el ordenador tiene 2 núcleos, ¿se ejecutan en **paralelo**? ¿Son **concurrentes**?
+3. Cuatro procesos llegan a la cola de listos: P1 (llega en 0, ráfaga 4 ms), P2 (en 1, 6 ms), P3 (en 2, 2 ms) y P4 (en 3, 1 ms). Dibuja el diagrama de Gantt con **SJF no expropiativo** y con **Round Robin de quantum 2 ms**, y calcula la espera media.
 
 ## Ejercicio 2 · Hilos: el festival de música
 
@@ -217,171 +251,170 @@ Para la prueba de sonido, el técnico de **sonido** coge primero la **mesa de me
 4. ¿Qué diferencia hay entre **interbloqueo** e **inanición**? ¿En qué parte del ejercicio se ve algo que la evite?
 
 ??? quote "Ejercicio 1"
-    **Parte A**
-
-    ```java
-    public class Equipo {
-        public static void main(String[] args) {
-            // A.3 Sin resultados: código 2
-            if (args.length < 2) {
-                System.err.println("Uso: java Equipo <equipo> <resultado1> <resultado2> ...");
-                System.exit(2);
-            }
-            String equipo = args[0];
-            int puntos = 0;
-            int aFavor = 0;
-            int enContra = 0;
-
-            for (int i = 1; i < args.length; i++) {
-                String[] partes = args[i].split("-");          // "3-1" -> {"3", "1"}
-                try {
-                    if (partes.length != 2) {
-                        throw new NumberFormatException();
-                    }
-                    int mios = Integer.parseInt(partes[0]);
-                    int suyos = Integer.parseInt(partes[1]);
-                    aFavor += mios;
-                    enContra += suyos;
-                    if (mios > suyos) {
-                        puntos += 3;                            // victoria
-                    } else if (mios == suyos) {
-                        puntos += 1;                            // empate
-                    }
-                } catch (NumberFormatException e) {
-                    // A.2 Resultado mal escrito: aviso por la salida de errores y código 1
-                    System.err.println(equipo + ": resultado no valido '" + args[i] + "'");
-                    System.exit(1);
-                }
-            }
-            // A.1 El resultado, por la salida estándar
-            System.out.println(equipo + " " + puntos + " puntos, " + aFavor + " goles a favor, " + enContra + " en contra");
-        }
-    }
-    ```
-
-    **1.** Para que el padre sepa si el hijo ha ido bien sin tener que leer nada. Por convenio, **0** significa que todo ha ido bien y cualquier otro número, un error.
-
-    **2.** Así el padre puede tratarlos por separado: lee el resultado con `inputReader()` y el error con `errorReader()`, sin mezclarlos.
-
-    **Partes B, C y D**
-
-    ```java
-    public class PartidoLento {
-        public static void main(String[] args) throws InterruptedException {
-            System.out.println("Partido: conectando con el estadio...");
-            Thread.sleep(10_000);
-            System.out.println("Partido: datos recibidos");
-        }
-    }
-    ```
-
     ```java
     import java.io.BufferedReader;
+    import java.io.File;
     import java.io.IOException;
     import java.util.ArrayList;
     import java.util.List;
     import java.util.concurrent.TimeUnit;
 
-    public class Liga {
-        static String cp = System.getProperty("java.class.path");
+    public class Explorador {
+        static boolean windows = System.getProperty("os.name").toLowerCase().contains("win");
+
+        // Devuelve el comando que lista una carpeta, según el sistema
+        static List<String> listar(String carpeta) {
+            List<String> comando = new ArrayList<>();
+            if (windows) {
+                comando.add("cmd");
+                comando.add("/c");
+                comando.add("dir");
+                comando.add("/b");                          // solo los nombres
+            } else {
+                comando.add("ls");
+            }
+            comando.add(carpeta);
+            return comando;
+        }
 
         public static void main(String[] args) throws IOException, InterruptedException {
+            parteA();
             parteB();
             parteC();
             parteD();
+            parteE();
         }
 
-        // ---------- Parte B: tres equipos a la vez ----------
+        // ---------- Parte A: lanzar un comando y ver su salida ----------
+        static void parteA() throws IOException, InterruptedException {
+            System.out.println("== Parte A");
+            System.out.println("Carpeta de trabajo: " + System.getProperty("user.dir"));
+            Process p = new ProcessBuilder(listar(".")).inheritIO().start();
+            int codigo = p.waitFor();
+            System.out.println("El comando ha terminado con código " + codigo);
+        }
+
+        // ---------- Parte B: leer la salida ----------
         static void parteB() throws IOException, InterruptedException {
-            String[][] equipos = {
-                {"Cadiz", "2-1", "0-0", "1-3", "2-2"},
-                {"Betis", "1-0", "3:1", "2-2"},
-                {"Sevilla", "3-0", "1-1", "2-0"}
-            };
+            System.out.println("== Parte B");
+            Process p = new ProcessBuilder(listar("prueba")).start();
+            int elementos = 0;
+            try (BufferedReader br = p.inputReader()) {
+                String linea;
+                while ((linea = br.readLine()) != null) {
+                    System.out.println("  - " + linea);
+                    elementos++;
+                }
+            }
+            int codigo = p.waitFor();                       // esperar DESPUÉS de leer
+            System.out.println("La carpeta prueba tiene " + elementos + " elementos (código " + codigo + ")");
+        }
+
+        // ---------- Parte C: cuando algo falla ----------
+        static void parteC() throws IOException, InterruptedException {
+            System.out.println("== Parte C");
+            Process p = new ProcessBuilder(listar("noexiste")).start();
+            String error;
+            try (BufferedReader br = p.errorReader()) {
+                error = br.readLine();
+            }
+            int codigo = p.waitFor();
+            if (codigo == 0) {
+                System.out.println("Todo bien");
+            } else {
+                System.out.println("Ha fallado con código " + codigo + ": " + error);
+            }
+        }
+
+        // ---------- Parte D: varios procesos a la vez ----------
+        static void parteD() throws IOException, InterruptedException {
+            System.out.println("== Parte D");
+            String[] carpetas = {"prueba", "prueba" + File.separator + "fotos", "noexiste"};
             long inicio = System.nanoTime();
 
-            // B.1 Lanzar los tres a la vez
-            Process[] hijos = new Process[equipos.length];
-            for (int i = 0; i < equipos.length; i++) {
-                List<String> comando = new ArrayList<>(List.of("java", "-cp", cp, "Equipo"));
-                for (String dato : equipos[i]) {
-                    comando.add(dato);                              // el equipo y sus resultados
-                }
-                hijos[i] = new ProcessBuilder(comando).start();
+            // Lanzar los tres a la vez
+            Process[] procesos = new Process[carpetas.length];
+            for (int i = 0; i < carpetas.length; i++) {
+                procesos[i] = new ProcessBuilder(listar(carpetas[i])).start();
             }
 
-            // B.2 y B.3 Recoger el resultado de cada uno
-            for (int i = 0; i < hijos.length; i++) {
-                String resultado;
-                try (BufferedReader r = hijos[i].inputReader()) {
-                    resultado = r.readLine();
+            // Recoger el resultado de cada uno
+            for (int i = 0; i < procesos.length; i++) {
+                int elementos = 0;
+                try (BufferedReader br = procesos[i].inputReader()) {
+                    while (br.readLine() != null) {
+                        elementos++;
+                    }
                 }
-                String error;
-                try (BufferedReader r = hijos[i].errorReader()) {
-                    error = r.readLine();
-                }
-                int codigo = hijos[i].waitFor();                    // después de leer
+                int codigo = procesos[i].waitFor();
                 if (codigo == 0) {
-                    System.out.println(resultado);
+                    System.out.println(carpetas[i] + ": " + elementos + " elementos");
                 } else {
-                    System.out.println("Error (código " + codigo + "): " + error);
+                    System.out.println(carpetas[i] + ": error (código " + codigo + ")");
                 }
             }
-
-            // B.4
             System.out.println("Tiempo: " + (System.nanoTime() - inicio) / 1_000_000 + " ms");
         }
 
-        // ---------- Parte C: un partido que no responde ----------
-        static void parteC() throws IOException, InterruptedException {
-            Process lento = new ProcessBuilder("java", "-cp", cp, "PartidoLento").inheritIO().start();
-            boolean terminado = lento.waitFor(3, TimeUnit.SECONDS);
-            if (terminado) {
-                System.out.println("El partido terminó con código " + lento.exitValue());
-            } else {
-                System.out.println("El servidor del partido no responde: lo termino");
-                lento.destroy();
-                lento.waitFor();
-                System.out.println("¿Sigue vivo? " + lento.isAlive());
-            }
-        }
+        // ---------- Parte E: un proceso que tarda demasiado ----------
+        static void parteE() throws IOException, InterruptedException {
+            System.out.println("== Parte E");
+            ProcessBuilder pb = windows
+                    ? new ProcessBuilder("powershell", "-Command", "Start-Sleep 10")
+                    : new ProcessBuilder("sleep", "10");
+            Process p = pb.start();
+            System.out.println("Lanzado el proceso " + p.pid() + " (mi PID es " + ProcessHandle.current().pid() + ")");
 
-        // ---------- Parte D: ver la salida del hijo en la consola ----------
-        static void parteD() throws IOException, InterruptedException {
-            Process hijo = new ProcessBuilder("java", "-cp", cp, "Equipo", "Xerez", "4-0", "1-2")
-                    .inheritIO()
-                    .start();
-            System.out.println("Liga: mi PID es " + ProcessHandle.current().pid()
-                    + " y el del hijo es " + hijo.pid());
-            int codigo = hijo.waitFor();
-            System.out.println("El hijo ha terminado con código " + codigo);
+            boolean terminado = p.waitFor(3, TimeUnit.SECONDS);   // espero como mucho 3 segundos
+            if (terminado) {
+                System.out.println("Ha terminado a tiempo con código " + p.exitValue());
+            } else {
+                System.out.println("Tarda demasiado: lo termino");
+                p.destroy();
+                p.waitFor();
+                System.out.println("¿Sigue vivo? " + p.isAlive());
+            }
         }
     }
     ```
 
-    **Preguntas de la parte B**
+    **Parte A**
 
-    **1.** Porque Java busca un programa con el nombre exacto del primer elemento. Con una sola cadena buscaría un programa llamado `java -cp . Equipo Cadiz…`, que no existe.
+    **1.** El padre es nuestro programa `Explorador`, que se ejecuta en la JVM. El hijo es el comando `ls` (o `dir`), que es otro programa y se ejecuta como un proceso distinto, con su propio PID.
 
-    **2.** Porque la tubería entre padre e hijo tiene un tamaño limitado. Si el hijo escribe mucho y nadie lee, se bloquea; si a la vez el padre está en `waitFor()`, ninguno avanza.
+    **2.** El padre seguiría sin esperar: podría mostrar sus siguientes mensajes antes de que el hijo terminase de listar, y no sabría su código de salida.
 
-    **3.** Tarda más: cada hijo empieza cuando ha terminado el anterior, así que los tiempos se suman. Lanzándolos todos a la vez, trabajan de forma concurrente.
+    **Parte B**
 
-    **Preguntas de la parte C**
+    **1.** Porque sin `inheritIO()` la salida del hijo va por una **tubería** hacia el padre, no a la consola. Solo aparece si el padre la lee y la imprime.
 
-    **1.** `waitFor(3, TimeUnit.SECONDS)` devuelve un `boolean`: `true` si el hijo terminó a tiempo y `false` si no. `waitFor()` espera lo que haga falta y devuelve el **código de salida**.
+    **2.** Porque la tubería tiene un tamaño limitado. Si el hijo escribe mucho y nadie lee, se queda bloqueado esperando; si a la vez el padre está en `waitFor()`, ninguno avanza nunca.
 
-    **2.** Hace que el hijo use la misma consola que el padre: lo que escribe sale directamente en pantalla. No hay que leerlo porque no pasa por el padre.
+    **Parte C**
+
+    Por el **código de salida**: por convenio, 0 significa que todo ha ido bien y cualquier otro número, un error.
+
+    **Parte D**
+
+    **1.** Para que los tres trabajen **a la vez**. Si esperases a cada uno nada más lanzarlo, se ejecutarían uno detrás de otro y los tiempos se sumarían.
+
+    **2.** Es el separador de carpetas del sistema: `\` en Windows y `/` en Linux y macOS. Así la ruta funciona en todos.
 
     **Parte E**
 
-    **1.** En **paralelo** solo pueden ejecutarse 2 a la vez, uno por núcleo. Pero todos son **concurrentes**: el sistema los va turnando y todos avanzan.
+    **1.** `waitFor(3, TimeUnit.SECONDS)` devuelve un `boolean`: `true` si el hijo terminó a tiempo y `false` si no. `waitFor()` espera lo que haga falta y devuelve el **código de salida**.
 
-    **2.** Está **bloqueado** (en espera): no usa la CPU hasta que el hijo termina. Entonces pasa a **listo**.
+    **2.** Está **bloqueado** (en espera): no usa la CPU. Cuando el hijo termina, pasa a **listo**.
 
-    **3.** **SJF no expropiativo:** Cádiz 0–4, Xerez 4–5, Sevilla 5–7, Betis 7–13. Esperas: Cádiz 0, Betis 6, Sevilla 3, Xerez 1. **Media: 2,5 ms.**
+    **Parte F**
 
-    **Round Robin (q = 2):** Cádiz 0–2, Betis 2–4, Sevilla 4–6, Cádiz 6–8, Xerez 8–9, Betis 9–13. Esperas: Cádiz 4, Betis 6, Sevilla 2, Xerez 5. **Media: 4,25 ms.**
+    **1.** El programa es el fichero con las instrucciones, guardado en disco (por ejemplo, `ls`). El proceso es ese programa en ejecución, con su PID y su memoria. En la parte D, el mismo programa `ls` da lugar a **tres procesos** distintos.
+
+    **2.** En **paralelo** solo pueden ejecutarse 2 a la vez, uno por núcleo. Pero todos son **concurrentes**: el sistema los va turnando y todos avanzan.
+
+    **3.** **SJF no expropiativo:** P1 0–4, P4 4–5, P3 5–7, P2 7–13. Esperas: P1 0, P2 6, P3 3, P4 1. **Media: 2,5 ms.**
+
+    **Round Robin (q = 2):** P1 0–2, P2 2–4, P3 4–6, P1 6–8, P4 8–9, P2 9–13. Esperas: P1 4, P2 6, P3 2, P4 5. **Media: 4,25 ms.**
 
 ??? quote "Ejercicio 2"
     **Parte 1 · La venta de entradas**
