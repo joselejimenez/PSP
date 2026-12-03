@@ -382,8 +382,11 @@ Vigilante: ¿sigue vivo? false
 | Condición de carrera | Varios hilos usan el mismo dato a la vez y el resultado depende de quién llegue antes. `cuenta++` son tres pasos: leer, sumar y escribir. |
 | Sección crítica | El trozo de código que toca el dato compartido. Solo debe ejecutarlo **un hilo a la vez** (exclusión mutua). |
 | Cerrojo | Lo que garantiza la exclusión mutua. Todos los hilos tienen que usar **el mismo**. |
-| Productor-consumidor | Unos hilos producen datos y otros los consumen, a través de una cola compartida que hace esperar al que va demasiado rápido. |
-| Interbloqueo | Dos o más hilos se esperan entre sí para siempre: cada uno tiene un cerrojo y espera el que tiene el otro. |
+| Productor-consumidor | Unos hilos **producen** datos y otros los **consumen**, a través de una **cola compartida de tamaño limitado**. Si la cola está llena, el productor espera; si está vacía, espera el consumidor. |
+| Aviso de fin | Como los consumidores no saben cuántos datos llegarán, al terminar se mete en la cola un valor especial (`"FIN"`). Lo pone quien sabe que **todos** los productores han acabado (el `main`, tras sus `join()`), y se pone **uno por consumidor**. |
+| Interbloqueo | Dos o más hilos se esperan entre sí **para siempre**: cada uno tiene un cerrojo y espera el que tiene el otro. El programa se queda colgado sin dar error. |
+| Condiciones del interbloqueo | Solo ocurre si se cumplen las cuatro a la vez: **exclusión mutua** (el recurso es de uno en uno), **retener y esperar** (tengo uno y espero otro), **no expropiación** (nadie me lo quita) y **espera circular** (A espera a B y B espera a A). |
+| Cómo evitarlo | Romper una condición. Lo más sencillo: que **todos** los hilos cojan los cerrojos **en el mismo orden**. Otra opción: pedir el segundo con `tryLock()` y, si no se consigue, soltar el primero y reintentar. |
 | Inanición | Un hilo nunca consigue el recurso porque siempre se lo llevan otros. Los demás sí avanzan. |
 
 **Lo que hay que saber de Java**
@@ -403,6 +406,7 @@ Vigilante: ¿sigue vivo? false
 | No esperar si está ocupado | `tryLock()`, o con límite `tryLock(1, TimeUnit.SECONDS)` |
 | Respetar el orden de llegada | `new ReentrantLock(true)` |
 | Cola entre productores y consumidores | `new ArrayBlockingQueue<>(n)`: `put()` espera si está llena, `take()` espera si está vacía |
+| Detectar un interbloqueo sin colgarse | Hilos demonio + `join(2000)` + `isAlive()`; el estado sale `BLOCKED` (con `synchronized`) o `WAITING` (con `lock()`) |
 
 !!! warning "Los errores más típicos"
     - Llamar a `run()` en lugar de `start()`: no hay concurrencia.
