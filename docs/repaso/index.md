@@ -9,8 +9,8 @@ Material para preparar la prueba del **9 de diciembre**: preguntas rápidas de t
 
 !!! tip "Cómo usar esta página"
     - En cada tema: **preguntas rápidas** (respuestas plegadas), **ejercicios en la pizarra** (resueltos) y **ejercicios por tu cuenta** (solución plegada: ábrela solo cuando lo hayas intentado).
-    - Después, sigue practicando con los boletines: [boletín del Tema 1](temas/tema-1/boletin.md), [boletín del Tema 2](temas/tema-2/boletin.md) y [boletín 2](temas/tema-2/boletin-2.md).
-    - Para practicar con algo más largo: los [ejercicios integradores](ejercicios-integradores.md), uno de procesos y otro de hilos.
+    - Después, sigue practicando con los boletines: [boletín del Tema 1](../temas/tema-1/boletin.md), [boletín del Tema 2](../temas/tema-2/boletin.md) y [boletín 2](../temas/tema-2/boletin-2.md).
+    - Para practicar con algo más largo: los [ejercicios fundamentales de repaso](ejercicios-fundamentales.md), uno de procesos y otro de hilos.
 
 ## Tema 1 · Procesos
 

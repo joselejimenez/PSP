@@ -21,7 +21,7 @@ Clase los **miércoles, 3 horas**. La prueba de la 1.ª evaluación es el **9 de
 | 11 nov | — | Sin clase (huelga). |
 | 18 nov | Tema 2 | [Taller práctico](temas/tema-2/taller.md): condición de carrera, `synchronized` y clases atómicas. |
 | 25 nov | Tema 2 | `Lock`, productor-consumidor con `BlockingQueue` e interbloqueo. Comienzo del [taller 2](temas/tema-2/taller-2.md) y del [boletín 2](temas/tema-2/boletin-2.md). |
-| 2 dic | Temas 1 y 2 | Clase de repaso (2 h). Primera hora: Tema 2, patrones clave y trabajo en el boletín 2. Segunda hora: Tema 1, planificación y `ProcessBuilder`. Material: [repaso para la prueba](repaso.md). |
+| 2 dic | Temas 1 y 2 | Clase de repaso (2 h). Primera hora: Tema 2, patrones clave y trabajo en el boletín 2. Segunda hora: Tema 1, planificación y `ProcessBuilder`. Material: [repaso para la prueba](repaso/index.md). |
 | 9 dic | — | Prueba de la 1.ª evaluación: Temas 1 y 2. La parte práctica cuenta como práctica evaluable del Tema 2. **Entrega del boletín 2 completo antes de la prueba.** |
 
 !!! info "Qué entra en la prueba"

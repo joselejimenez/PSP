@@ -67,8 +67,9 @@ markdown_extensions:
 nav:
   - Inicio: index.md
   - Planificación: planificacion.md
-  - Repaso para la prueba: repaso.md
-  - Ejercicios integradores: ejercicios-integradores.md
+  - Repaso para la prueba:
+      - Preguntas y ejercicios: repaso/index.md
+      - Ejercicios fundamentales de repaso: repaso/ejercicios-fundamentales.md
   - RA y criterios: ra-ce.md
   - Tema 0. Repaso de Java:
     - Presentación: temas/tema-0/index.md

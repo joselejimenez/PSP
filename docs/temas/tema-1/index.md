@@ -28,7 +28,7 @@ Cada vez que abres el navegador, el IDE o un videojuego, el sistema operativo cr
 2. Copia y ejecuta los ejemplos de código. Todos funcionan con **JDK 21 o superior** en Windows, Linux y macOS (cuando hay diferencias entre sistemas, se indica).
 3. Al final de cada apartado tienes unas **preguntas de repaso**. Si no sabes responder alguna, vuelve a leer la sección.
 4. Practica con el [boletín de ejercicios](boletin.md).
-5. Antes de la prueba, haz el [repaso para la prueba](../../repaso.md).
+5. Antes de la prueba, haz el [repaso para la prueba](../../repaso/index.md).
 
 !!! tip "Antes de empezar"
     Comprueba tu versión de Java con `java -version`. Debe ser la 21 o superior. Para compilar y ejecutar los ejemplos desde la terminal:

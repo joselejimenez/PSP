@@ -1,4 +1,4 @@
-# Ejercicios integradores · Temas 1 y 2
+# Ejercicios fundamentales de repaso · Temas 1 y 2
 
 Dos ejercicios largos para preparar la prueba: uno de **procesos** y otro de **hilos**. Cada uno junta casi todo lo que hemos visto en su tema, por partes. Nivel: **7 de 10**.
 
