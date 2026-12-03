@@ -2399,7 +2399,6 @@
 <ol>
 <li>¿Qué diferencia hay entre un <strong>programa</strong> y un <strong>proceso</strong>? Pon un ejemplo con este ejercicio.</li>
 <li>En la parte D hay tres hijos y el padre. Si el ordenador tiene 2 núcleos, ¿se ejecutan en <strong>paralelo</strong>? ¿Son <strong>concurrentes</strong>?</li>
-<li>Cuatro procesos llegan a la cola de listos: P1 (llega en 0, ráfaga 4 ms), P2 (en 1, 6 ms), P3 (en 2, 2 ms) y P4 (en 3, 1 ms). Dibuja el diagrama de Gantt con <strong>SJF no expropiativo</strong> y con <strong>Round Robin de quantum 2 ms</strong>, y calcula la espera media.</li>
 </ol>
 <h2 id="ejercicio-2-hilos-el-festival-de-musica">Ejercicio 2 · Hilos: el festival de música<a class="headerlink" href="#ejercicio-2-hilos-el-festival-de-musica" title="Permanent link">&para;</a></h2>
 <p>Un festival vende sus entradas por internet, controla el acceso con tornos y vigilantes, tiene un único camerino para los artistas y dos técnicos que comparten el equipo del escenario. Cada parte es un problema distinto de concurrencia.</p>
@@ -2645,8 +2644,6 @@
 <p><strong>Parte F</strong></p>
 <p><strong>1.</strong> El programa es el fichero con las instrucciones, guardado en disco (por ejemplo, <code>ls</code>). El proceso es ese programa en ejecución, con su PID y su memoria. En la parte D, el mismo programa <code>ls</code> da lugar a <strong>tres procesos</strong> distintos.</p>
 <p><strong>2.</strong> En <strong>paralelo</strong> solo pueden ejecutarse 2 a la vez, uno por núcleo. Pero todos son <strong>concurrentes</strong>: el sistema los va turnando y todos avanzan.</p>
-<p><strong>3.</strong> <strong>SJF no expropiativo:</strong> P1 0–4, P4 4–5, P3 5–7, P2 7–13. Esperas: P1 0, P2 6, P3 3, P4 1. <strong>Media: 2,5 ms.</strong></p>
-<p><strong>Round Robin (q = 2):</strong> P1 0–2, P2 2–4, P3 4–6, P1 6–8, P4 8–9, P2 9–13. Esperas: P1 4, P2 6, P3 2, P4 5. <strong>Media: 4,25 ms.</strong></p>
 </details>
 <details class="quote">
 <summary>Ejercicio 2</summary>
