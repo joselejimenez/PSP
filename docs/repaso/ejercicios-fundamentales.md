@@ -143,7 +143,6 @@ Tarda demasiado: lo termino
 
 1. ¿Qué diferencia hay entre un **programa** y un **proceso**? Pon un ejemplo con este ejercicio.
 2. En la parte D hay tres hijos y el padre. Si el ordenador tiene 2 núcleos, ¿se ejecutan en **paralelo**? ¿Son **concurrentes**?
-3. Cuatro procesos llegan a la cola de listos: P1 (llega en 0, ráfaga 4 ms), P2 (en 1, 6 ms), P3 (en 2, 2 ms) y P4 (en 3, 1 ms). Dibuja el diagrama de Gantt con **SJF no expropiativo** y con **Round Robin de quantum 2 ms**, y calcula la espera media.
 
 ## Ejercicio 2 · Hilos: el festival de música
 
@@ -411,10 +410,6 @@ Para la prueba de sonido, el técnico de **sonido** coge primero la **mesa de me
     **1.** El programa es el fichero con las instrucciones, guardado en disco (por ejemplo, `ls`). El proceso es ese programa en ejecución, con su PID y su memoria. En la parte D, el mismo programa `ls` da lugar a **tres procesos** distintos.
 
     **2.** En **paralelo** solo pueden ejecutarse 2 a la vez, uno por núcleo. Pero todos son **concurrentes**: el sistema los va turnando y todos avanzan.
-
-    **3.** **SJF no expropiativo:** P1 0–4, P4 4–5, P3 5–7, P2 7–13. Esperas: P1 0, P2 6, P3 3, P4 1. **Media: 2,5 ms.**
-
-    **Round Robin (q = 2):** P1 0–2, P2 2–4, P3 4–6, P1 6–8, P4 8–9, P2 9–13. Esperas: P1 4, P2 6, P3 2, P4 5. **Media: 4,25 ms.**
 
 ??? quote "Ejercicio 2"
     **Parte 1 · La venta de entradas**

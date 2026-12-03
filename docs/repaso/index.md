@@ -1,6 +1,6 @@
 # Repaso para la prueba · Temas 1 y 2
 
-Material para preparar la prueba del **9 de diciembre**: preguntas rápidas de teoría, ejercicios resueltos para la pizarra y ejercicios para hacer por tu cuenta de los dos temas. Son el tipo de ejercicio que puede salir en la prueba.
+Material para preparar la prueba del **9 de diciembre**: preguntas rápidas de teoría, un resumen de cada tema con los ejercicios tipo que pueden caer, y ejercicios para hacer por tu cuenta.
 
 !!! info "Qué entra en la prueba"
     - **Tema 1** completo: conceptos, estados, planificación de la CPU y procesos en Java con `ProcessBuilder`.
@@ -8,7 +8,7 @@ Material para preparar la prueba del **9 de diciembre**: preguntas rápidas de t
     - La **parte práctica** de la prueba cuenta como práctica evaluable del Tema 2.
 
 !!! tip "Cómo usar esta página"
-    - En cada tema: **preguntas rápidas** (respuestas plegadas), **ejercicios en la pizarra** (resueltos) y **ejercicios por tu cuenta** (solución plegada: ábrela solo cuando lo hayas intentado).
+    - En cada tema: **preguntas rápidas** (respuestas plegadas), un **resumen** con los patrones que hay que saber y **ejercicios por tu cuenta** (solución plegada: ábrela solo cuando lo hayas intentado).
     - Después, sigue practicando con los boletines: [boletín del Tema 1](../temas/tema-1/boletin.md), [boletín del Tema 2](../temas/tema-2/boletin.md) y [boletín 2](../temas/tema-2/boletin-2.md).
     - Para practicar con algo más largo: los [ejercicios fundamentales de repaso](ejercicios-fundamentales.md), uno de procesos y otro de hilos.
 
@@ -21,131 +21,107 @@ Contesta en una o dos frases. Las respuestas están plegadas.
 1. ¿Qué diferencia hay entre un **programa** y un **proceso**?
 2. ¿Qué diferencia hay entre programación **concurrente** y **paralela**? ¿Se puede tener concurrencia con un solo núcleo?
 3. Un proceso está **en ejecución** y pide leer un fichero. ¿A qué estado pasa? Cuando el disco termina, ¿vuelve directamente a ejecución?
-4. ¿Qué significa que un algoritmo de planificación sea **expropiativo**? Pon un ejemplo de uno que lo sea y otro que no.
-5. ¿Por qué hay que leer la salida del hijo **antes** de llamar a `waitFor()`?
-6. Al construir `new ProcessBuilder("ping -c 3 localhost")`, ¿qué falla?
+4. ¿Por qué hay que leer la salida del hijo **antes** de llamar a `waitFor()`?
+5. Al construir `new ProcessBuilder("ping -c 3 localhost")`, ¿qué falla?
 
 ??? success "Respuestas"
     1. Un **programa** es el fichero con las instrucciones, guardado en disco. Un **proceso** es ese programa **en ejecución**, con su memoria, su PID y su estado. Un mismo programa puede dar lugar a varios procesos.
     2. **Concurrente**: varias tareas avanzan a la vez, aunque se turnen en el mismo núcleo. **Paralela**: se ejecutan realmente al mismo tiempo, en núcleos distintos. Sí: con un núcleo hay concurrencia (el sistema reparte turnos), pero no paralelismo.
     3. Pasa a **bloqueado** (en espera). Cuando el disco termina, pasa a **listo**, no a ejecución: tiene que esperar a que el planificador le vuelva a dar la CPU.
-    4. Que el sistema puede **quitarle la CPU** a un proceso antes de que termine. Expropiativos: Round Robin, SRTF. No expropiativos: FCFS, SJF.
-    5. Porque la tubería entre los dos tiene un tamaño limitado. Si el hijo escribe mucho y nadie lee, se queda bloqueado esperando; si a la vez el padre está en `waitFor()`, ninguno avanza nunca.
-    6. Java busca un programa que se llame literalmente «ping -c 3 localhost». El comando va **troceado**: `new ProcessBuilder("ping", "-c", "3", "localhost")`.
+    4. Porque la tubería entre los dos tiene un tamaño limitado. Si el hijo escribe mucho y nadie lee, se queda bloqueado esperando; si a la vez el padre está en `waitFor()`, ninguno avanza nunca.
+    5. Java busca un programa que se llame literalmente «ping -c 3 localhost». El comando va **troceado**: `new ProcessBuilder("ping", "-c", "3", "localhost")`.
 
-### 1.2 En la pizarra
+### 1.2 Resumen del tema
 
-#### P1 · Planificación con llegadas
+**Conceptos**
 
-| Proceso | Llegada | Ráfaga |
-|---|---|---|
-| P1 | 0 ms | 5 ms |
-| P2 | 1 ms | 3 ms |
-| P3 | 2 ms | 1 ms |
-| P4 | 4 ms | 2 ms |
+| Concepto | Qué es |
+|---|---|
+| Programa | El fichero con las instrucciones, guardado en disco. No hace nada hasta que se ejecuta. |
+| Proceso | Un programa **en ejecución**: tiene su PID, su memoria y su estado. Un mismo programa puede dar lugar a varios procesos. |
+| Servicio | Un proceso que funciona en segundo plano, sin interfaz, esperando peticiones (un servidor web, la impresora). |
+| Hilo | Una línea de ejecución **dentro** de un proceso. Los hilos de un proceso comparten su memoria. |
+| Concurrente | Varias tareas avanzan a la vez, aunque se turnen en el mismo núcleo. |
+| Paralela | Varias tareas se ejecutan **realmente** al mismo tiempo, en núcleos distintos. |
+| Distribuida | Las tareas se reparten entre **varios ordenadores** conectados por red. |
+| Estados | Nuevo → **listo** → **en ejecución** → (si espera algo) **bloqueado** → listo… → terminado. |
+| Padre e hijo | El proceso que lanza a otro es su padre. Cada uno tiene su propia memoria: solo se comunican por la entrada y salida estándar, ficheros o el código de salida. |
 
-Dibuja el diagrama de Gantt con **FCFS**, **SJF no expropiativo** y **Round Robin con quantum de 2 ms**, y calcula el tiempo de retorno y de espera de cada proceso.
+**Lo que hay que saber de Java**
 
-Las dos fórmulas que hay que saber:
+| Para… | Se usa |
+|---|---|
+| Preparar el comando, **troceado** | `new ProcessBuilder("ping", "-c", "3", "localhost")` |
+| Arrancar el hijo | `Process p = pb.start();` |
+| Que su salida salga en mi consola | `pb.inheritIO()` |
+| Leer lo que escribe | `p.inputReader()` (salida) y `p.errorReader()` (errores) |
+| Mandarle datos | `p.outputWriter()`, y **cerrarlo** al terminar |
+| Llevar su entrada o su salida a un fichero | `pb.redirectInput(...)`, `pb.redirectOutput(...)` |
+| Esperar a que termine | `p.waitFor()` → devuelve el **código de salida** (0 = bien) |
+| Esperar como mucho un tiempo | `p.waitFor(3, TimeUnit.SECONDS)` → devuelve `true` o `false` |
+| Terminarlo | `p.destroy()` y, si no basta, `p.destroyForcibly()` |
+| Saber si sigue vivo, y su PID | `p.isAlive()`, `p.pid()` |
+| Mi PID y el de mi padre | `ProcessHandle.current().pid()`, `ProcessHandle.current().parent()` |
+| Saber el sistema operativo | `System.getProperty("os.name")` |
+| Lanzar otra clase Java mía | `"java", "-cp", System.getProperty("java.class.path"), "Clase"` |
 
-- **Retorno** = instante en que termina − instante en que llega.
-- **Espera** = retorno − ráfaga (el tiempo que ha pasado en la cola sin usar la CPU).
+!!! warning "Los tres errores más típicos"
+    - Escribir el comando en **una sola cadena**: `new ProcessBuilder("ping -c 3 localhost")` busca un programa que se llame así entero.
+    - Llamar a `waitFor()` **antes** de leer la salida: si el hijo escribe mucho, los dos se quedan bloqueados.
+    - Lanzar varios hijos y esperar a cada uno **nada más lanzarlo**: así no trabajan a la vez.
 
-**FCFS**
+### 1.3 Ejercicios tipo de examen
 
-Se atienden por orden de llegada, cada uno hasta que termina.
+Estos son los tipos de ejercicio de procesos que hemos trabajado en el tema. En la prueba puede caer cualquiera de ellos, o una mezcla. Para cada uno tienes qué suelen pedir, el esqueleto de la solución y dónde practicarlo.
 
-<div class="gantt">
-<div class="g-fila"><span class="g-etq">CPU</span><div class="g-pista">
-<div class="g-barra c1" style="left:0.000%;width:45.455%">P1</div>
-<div class="g-barra c2" style="left:45.455%;width:27.273%">P2</div>
-<div class="g-barra c3" style="left:72.727%;width:9.091%">P3</div>
-<div class="g-barra c4" style="left:81.818%;width:18.182%">P4</div>
-</div></div>
-<div class="g-eje"><span style="left:0.000%">0</span><span style="left:45.455%">5</span><span style="left:72.727%">8</span><span style="left:81.818%">9</span><span style="left:100.000%">11</span></div>
-</div>
+#### Tipo 1 · Lanzar un comando del sistema
 
-| Proceso | Fin | Retorno (fin − llegada) | Espera (retorno − ráfaga) |
-|---|---|---|---|
-| P1 | 5 | 5 | 0 |
-| P2 | 8 | 7 | 4 |
-| P3 | 9 | 7 | 6 |
-| P4 | 11 | 7 | 5 |
-| **Media** | | **6,5 ms** | **3,75 ms** |
-
-**SJF no expropiativo**
-
-Cuando la CPU queda libre, entra el que **menos ráfaga** tenga **de los que ya han llegado**. En el instante 0 solo ha llegado P1, así que entra él aunque sea el más largo. En el 5 ya están todos: va primero P3 (1), luego P4 (2) y por último P2 (3).
-
-<div class="gantt">
-<div class="g-fila"><span class="g-etq">CPU</span><div class="g-pista">
-<div class="g-barra c1" style="left:0.000%;width:45.455%">P1</div>
-<div class="g-barra c3" style="left:45.455%;width:9.091%">P3</div>
-<div class="g-barra c4" style="left:54.545%;width:18.182%">P4</div>
-<div class="g-barra c2" style="left:72.727%;width:27.273%">P2</div>
-</div></div>
-<div class="g-eje"><span style="left:0.000%">0</span><span style="left:45.455%">5</span><span style="left:54.545%">6</span><span style="left:72.727%">8</span><span style="left:100.000%">11</span></div>
-</div>
-
-| Proceso | Fin | Retorno (fin − llegada) | Espera (retorno − ráfaga) |
-|---|---|---|---|
-| P1 | 5 | 5 | 0 |
-| P2 | 11 | 10 | 7 |
-| P3 | 6 | 4 | 3 |
-| P4 | 8 | 4 | 2 |
-| **Media** | | **5,75 ms** | **3 ms** |
-
-**Round Robin, quantum 2 ms**
-
-Cada proceso usa la CPU **como mucho 2 ms** y, si no ha terminado, vuelve al final de la cola. Si alguien llega justo cuando otro agota el quantum, el que llega entra antes en la cola.
-
-| Instante | Qué pasa | Cola después |
-|---|---|---|
-| 0 | Entra P1 | — |
-| 2 | P1 agota su quantum (le quedan 3). Han llegado P2 y P3, que entran antes que P1 | P2, P3, P1 |
-| 4 | P2 agota su quantum (le queda 1). Llega P4, que entra antes que P2 | P3, P1, P4, P2 |
-| 5 | P3 termina (solo necesitaba 1 ms) | P1, P4, P2 |
-| 7 | P1 agota su quantum (le queda 1) | P4, P2, P1 |
-| 9 | P4 termina | P2, P1 |
-| 10 | P2 termina | P1 |
-| 11 | P1 termina | — |
-
-<div class="gantt">
-<div class="g-fila"><span class="g-etq">CPU</span><div class="g-pista">
-<div class="g-barra c1" style="left:0.000%;width:18.182%">P1</div>
-<div class="g-barra c2" style="left:18.182%;width:18.182%">P2</div>
-<div class="g-barra c3" style="left:36.364%;width:9.091%">P3</div>
-<div class="g-barra c1" style="left:45.455%;width:18.182%">P1</div>
-<div class="g-barra c4" style="left:63.636%;width:18.182%">P4</div>
-<div class="g-barra c2" style="left:81.818%;width:9.091%">P2</div>
-<div class="g-barra c1" style="left:90.909%;width:9.091%">P1</div>
-</div></div>
-<div class="g-eje"><span style="left:0.000%">0</span><span style="left:18.182%">2</span><span style="left:36.364%">4</span><span style="left:45.455%">5</span><span style="left:63.636%">7</span><span style="left:81.818%">9</span><span style="left:90.909%">10</span><span style="left:100.000%">11</span></div>
-</div>
-
-| Proceso | Fin | Retorno (fin − llegada) | Espera (retorno − ráfaga) |
-|---|---|---|---|
-| P1 | 11 | 11 | 6 |
-| P2 | 10 | 9 | 6 |
-| P3 | 5 | 3 | 2 |
-| P4 | 9 | 5 | 3 |
-| **Media** | | **7 ms** | **4,25 ms** |
-
-**Conclusión:** SJF da la menor espera media, pero al proceso largo (P2) le toca esperar más. Round Robin es el más equitativo: P3 termina en el instante 5 en vez del 9 de FCFS, a cambio de más cambios de contexto.
-
-#### P2 · El patrón de `ProcessBuilder`
-
-Casi todos los ejercicios de procesos siguen los mismos cuatro pasos. El hijo calcula el cuadrado de un número y el padre recoge el resultado:
+**Suelen pedir:** ejecutar un comando (`ping`, `ls`/`dir`, `ipconfig`…) que funcione en Windows y en Linux, ver su salida y decir si ha ido bien.
 
 ```java
-public class Cuadrado {
+String so = System.getProperty("os.name").toLowerCase();
+ProcessBuilder pb = so.contains("win")
+        ? new ProcessBuilder("ping", "-n", "3", "localhost")
+        : new ProcessBuilder("ping", "-c", "3", "localhost");
+pb.inheritIO();                              // la salida del hijo, en mi consola
+Process p = pb.start();
+int codigo = p.waitFor();
+System.out.println("Código de salida: " + codigo);
+```
+
+**Practica con:** apartado 5 del tema y ejercicio 6 del boletín (lanzador con cronómetro).
+
+#### Tipo 2 · Leer la salida del hijo y usarla
+
+**Suelen pedir:** lanzar un comando y **procesar** lo que escribe: contar líneas, buscar una palabra, quedarse con un dato.
+
+```java
+Process p = new ProcessBuilder("ls", "-l").start();
+int lineas = 0;
+try (BufferedReader br = p.inputReader()) {
+    String linea;
+    while ((linea = br.readLine()) != null) {    // null = el hijo ha terminado de escribir
+        lineas++;
+    }
+}
+int codigo = p.waitFor();                        // SIEMPRE después de leer
+```
+
+**Practica con:** apartado 6.2 del tema y partes B y C del [ejercicio de procesos](ejercicios-fundamentales.md).
+
+#### Tipo 3 · Un padre y un hijo Java
+
+**Suelen pedir:** dos programas. El hijo recibe datos por **argumentos**, calcula algo, escribe el resultado y termina con un **código de salida** (0 si todo va bien, otro número si hay error). El padre lo lanza, lee el resultado y actúa según el código. Es el caso del cocinero y el pinche.
+
+```java
+// Hijo
+public class Doble {
     public static void main(String[] args) {
         try {
             int n = Integer.parseInt(args[0]);
-            System.out.println(n * n);                  // el resultado va a la salida estándar
-            System.exit(0);
+            System.out.println(n * 2);            // el resultado, por la salida estándar
         } catch (NumberFormatException e) {
-            System.err.println("'" + args[0] + "' no vale: tiene que ser un entero");   // el error, a la salida de errores
+            System.err.println("No es un número"); // el error, por la salida de errores
             System.exit(1);
         }
     }
@@ -153,133 +129,77 @@ public class Cuadrado {
 ```
 
 ```java
-import java.io.BufferedReader;
-import java.io.IOException;
+// Padre
+String cp = System.getProperty("java.class.path");
+Process hijo = new ProcessBuilder("java", "-cp", cp, "Doble", "21").start();
+String resultado;
+try (BufferedReader br = hijo.inputReader()) {
+    resultado = br.readLine();
+}
+int codigo = hijo.waitFor();
+System.out.println(codigo == 0 ? "Resultado: " + resultado : "Error, código " + codigo);
+```
 
-public class PadreCuadrado {
-    public static void main(String[] args) throws IOException, InterruptedException {
-        String cp = System.getProperty("java.class.path");
+!!! tip "Si tus clases están en un paquete"
+    El nombre del hijo tiene que ser el **completo**, con el paquete: `"tema1.Doble"`, no `"Doble"`. Y no ejecutes el padre con `java Padre.java`: compila antes las dos clases (en VS Code, botón Run).
 
-        // 1. Preparar el comando troceado y arrancar el hijo
-        ProcessBuilder pb = new ProcessBuilder("java", "-cp", cp, "Cuadrado", "7");
-        Process hijo = pb.start();
+**Practica con:** apartado 5 (el cocinero y el pinche), ejercicio 7 del boletín (calculadora) y R1 de esta página.
 
-        // 2. Leer lo que escribe el hijo (ANTES de waitFor)
-        String resultado;
-        try (BufferedReader br = hijo.inputReader()) {
-            resultado = br.readLine();
-        }
+#### Tipo 4 · Varios hijos a la vez
 
-        // 3. Esperar a que termine y recoger el código de salida
-        int codigo = hijo.waitFor();
+**Suelen pedir:** lanzar N procesos que trabajen a la vez y, al final, juntar sus resultados (sumarlos, mostrarlos, comparar tiempos).
 
-        // 4. Usar el resultado
-        if (codigo == 0) {
-            System.out.println("El hijo " + hijo.pid() + " dice que 7 al cuadrado es " + resultado);
-        } else {
-            System.out.println("El hijo ha fallado con código " + codigo);
-        }
+```java
+Process[] hijos = new Process[3];
+for (int i = 0; i < 3; i++) {
+    hijos[i] = new ProcessBuilder(/* comando del hijo i */).start();   // primero lanzar todos...
+}
+for (int i = 0; i < 3; i++) {
+    // ...después leer la salida de cada uno y hacer su waitFor()
+}
+```
+
+**Practica con:** ejercicios 5 (un padre y tres hijos) y 9 (π con dardos) del boletín, R1 de esta página y parte D del [ejercicio de procesos](ejercicios-fundamentales.md).
+
+#### Tipo 5 · Esperar con límite y terminar
+
+**Suelen pedir:** que el padre no se quede colgado si el hijo tarda demasiado.
+
+```java
+if (p.waitFor(3, TimeUnit.SECONDS)) {
+    System.out.println("Terminó con código " + p.exitValue());
+} else {
+    p.destroy();                                  // le pide que termine
+    if (!p.waitFor(2, TimeUnit.SECONDS)) {
+        p.destroyForcibly();                      // si no hace caso, a la fuerza
     }
 }
 ```
 
-```text
-El hijo 261 dice que 7 al cuadrado es 49
+**Practica con:** apartado 6 del tema, ejercicio 10 del boletín (el vigilante) y R2 de esta página.
+
+#### Tipo 6 · Mandar datos al hijo y redirecciones
+
+**Suelen pedir:** que el padre le **escriba** datos al hijo por su entrada estándar, o conectar su entrada y su salida con ficheros.
+
+```java
+// Mandar datos: escribir y CERRAR (si no, el hijo espera más datos para siempre)
+try (BufferedWriter w = p.outputWriter()) {
+    w.write("hola");
+    w.newLine();
+}
+
+// Redirecciones: los datos van de fichero a fichero sin pasar por el padre
+ProcessBuilder pb = new ProcessBuilder("sort");
+pb.redirectInput(new File("entrada.txt"));
+pb.redirectOutput(new File("salida.txt"));
 ```
 
-| Paso | Qué se hace | Con qué |
-|---|---|---|
-| 1 | Preparar el comando **troceado** y arrancar el hijo | `new ProcessBuilder(...)`, `start()` |
-| 2 | Leer lo que escribe el hijo | `inputReader()` (salida) y `errorReader()` (errores) |
-| 3 | Esperar a que termine | `waitFor()`, que devuelve el código de salida |
-| 4 | Usar el resultado | 0 = todo bien; otro número = error |
+**Practica con:** apartado 6 del tema y ejercicio 8 del boletín (filtro de mayúsculas).
 
-!!! tip "Para no olvidarlo"
-    - El hijo **devuelve datos** escribiéndolos con `println`, y **avisa de si ha ido bien** con `System.exit(código)`.
-    - `"java", "-cp", cp, "Clase"` lanza otra clase Java nuestra; `cp` sale de `System.getProperty("java.class.path")`.
-    - Si solo quieres ver la salida del hijo en tu consola, sin leerla, usa `inheritIO()`.
+### 1.4 Por tu cuenta
 
-### 1.3 Por tu cuenta
-
-#### R1 · Planificación ★★
-
-| Proceso | Llegada | Ráfaga |
-|---|---|---|
-| P1 | 0 ms | 4 ms |
-| P2 | 1 ms | 5 ms |
-| P3 | 2 ms | 2 ms |
-| P4 | 3 ms | 1 ms |
-
-1. Dibuja el Gantt con FCFS, SJF no expropiativo y Round Robin (quantum 2 ms).
-2. Calcula el retorno y la espera de cada proceso y las medias.
-3. ¿Qué algoritmo da menor espera media? ¿A qué proceso perjudica?
-
-??? success "Solución de R1"
-    **FCFS**
-
-    <div class="gantt">
-    <div class="g-fila"><span class="g-etq">CPU</span><div class="g-pista">
-    <div class="g-barra c1" style="left:0.000%;width:33.333%">P1</div>
-    <div class="g-barra c2" style="left:33.333%;width:41.667%">P2</div>
-    <div class="g-barra c3" style="left:75.000%;width:16.667%">P3</div>
-    <div class="g-barra c4" style="left:91.667%;width:8.333%">P4</div>
-    </div></div>
-    <div class="g-eje"><span style="left:0.000%">0</span><span style="left:33.333%">4</span><span style="left:75.000%">9</span><span style="left:91.667%">11</span><span style="left:100.000%">12</span></div>
-    </div>
-
-    | Proceso | Fin | Retorno (fin − llegada) | Espera (retorno − ráfaga) |
-    |---|---|---|---|
-    | P1 | 4 | 4 | 0 |
-    | P2 | 9 | 8 | 3 |
-    | P3 | 11 | 9 | 7 |
-    | P4 | 12 | 9 | 8 |
-    | **Media** | | **7,5 ms** | **4,5 ms** |
-
-    **SJF no expropiativo.** En el instante 4 termina P1 y ya han llegado los demás: entra P4 (1), luego P3 (2) y por último P2 (5).
-
-    <div class="gantt">
-    <div class="g-fila"><span class="g-etq">CPU</span><div class="g-pista">
-    <div class="g-barra c1" style="left:0.000%;width:33.333%">P1</div>
-    <div class="g-barra c4" style="left:33.333%;width:8.333%">P4</div>
-    <div class="g-barra c3" style="left:41.667%;width:16.667%">P3</div>
-    <div class="g-barra c2" style="left:58.333%;width:41.667%">P2</div>
-    </div></div>
-    <div class="g-eje"><span style="left:0.000%">0</span><span style="left:33.333%">4</span><span style="left:41.667%">5</span><span style="left:58.333%">7</span><span style="left:100.000%">12</span></div>
-    </div>
-
-    | Proceso | Fin | Retorno (fin − llegada) | Espera (retorno − ráfaga) |
-    |---|---|---|---|
-    | P1 | 4 | 4 | 0 |
-    | P2 | 12 | 11 | 6 |
-    | P3 | 7 | 5 | 3 |
-    | P4 | 5 | 2 | 1 |
-    | **Media** | | **5,5 ms** | **2,5 ms** |
-
-    **Round Robin, quantum 2.** En el instante 2, P1 agota su quantum y la cola queda P2, P3, P1. En el 4, P2 agota el suyo; P4 ya había llegado (en el 3), así que la cola queda P3, P1, P4, P2. P3 termina en el 6, P1 en el 8, P4 en el 9 y P2, ya solo, en el 12.
-
-    <div class="gantt">
-    <div class="g-fila"><span class="g-etq">CPU</span><div class="g-pista">
-    <div class="g-barra c1" style="left:0.000%;width:16.667%">P1</div>
-    <div class="g-barra c2" style="left:16.667%;width:16.667%">P2</div>
-    <div class="g-barra c3" style="left:33.333%;width:16.667%">P3</div>
-    <div class="g-barra c1" style="left:50.000%;width:16.667%">P1</div>
-    <div class="g-barra c4" style="left:66.667%;width:8.333%">P4</div>
-    <div class="g-barra c2" style="left:75.000%;width:25.000%">P2</div>
-    </div></div>
-    <div class="g-eje"><span style="left:0.000%">0</span><span style="left:16.667%">2</span><span style="left:33.333%">4</span><span style="left:50.000%">6</span><span style="left:66.667%">8</span><span style="left:75.000%">9</span><span style="left:100.000%">12</span></div>
-    </div>
-
-    | Proceso | Fin | Retorno (fin − llegada) | Espera (retorno − ráfaga) |
-    |---|---|---|---|
-    | P1 | 8 | 8 | 4 |
-    | P2 | 12 | 11 | 6 |
-    | P3 | 6 | 4 | 2 |
-    | P4 | 9 | 6 | 5 |
-    | **Media** | | **7,25 ms** | **4,25 ms** |
-
-    **3.** SJF, con 2,5 ms de espera media. Perjudica a P2, el más largo: es el último en terminar y espera 6 ms.
-
-#### R2 · Tres tablas de multiplicar a la vez ★★
+#### R1 · Tres tablas de multiplicar a la vez ★★
 
 1. Crea `Tabla`: recibe un número por argumento y escribe su tabla de multiplicar del 1 al 10 (`3 x 1 = 3`…). Si el argumento no es un número, escribe el motivo en la **salida de errores** y termina con código **1**.
 2. Crea `PadreTablas`: lanza **a la vez** tres hijos con los argumentos `3`, `7` y `hola`. Primero arranca los tres y después recoge los resultados.
@@ -295,7 +215,7 @@ Tabla del hola: error (código 1): 'hola' no vale: tiene que ser un entero
 
 4. ¿Por qué se guardan los `Process` en un array en lugar de esperar a cada hijo nada más arrancarlo?
 
-??? success "Solución de R2"
+??? success "Solución de R1"
     ```java
     public class Tabla {
         public static void main(String[] args) {
@@ -361,7 +281,7 @@ Tabla del hola: error (código 1): 'hola' no vale: tiene que ser un entero
 
     **4.** Si esperases a cada hijo justo después de arrancarlo, se ejecutarían uno detrás de otro. Guardándolos en un array, los tres trabajan a la vez y el padre los recoge después.
 
-#### R3 · El vigilante ★★★
+#### R2 · El vigilante ★★★
 
 1. Crea `Dormilon`: recibe un número de segundos, escribe «Me duermo N s», duerme ese tiempo y escribe «Me despierto».
 2. Crea `Vigilante` con un método `vigilar(int segundos)` que lance un `Dormilon` con `inheritIO()` y lo espere **como mucho 2 segundos** con `waitFor(2, TimeUnit.SECONDS)`.
@@ -382,7 +302,7 @@ Vigilante: ¿sigue vivo? false
 
 4. ¿Qué devuelve `waitFor(2, TimeUnit.SECONDS)`? ¿En qué se diferencia de `waitFor()` sin argumentos?
 
-??? success "Solución de R3"
+??? success "Solución de R2"
     ```java
     public class Dormilon {
         public static void main(String[] args) throws InterruptedException {
@@ -450,9 +370,9 @@ Vigilante: ¿sigue vivo? false
     8. `put()` espera si la cola está llena y `take()` espera si está vacía. Hacen falta **tres** `"FIN"`, uno por consumidor, y los pone quien sabe que todos los productores han terminado (normalmente el `main`, tras sus `join()`).
     9. Dos o más hilos se esperan entre sí para siempre: cada uno tiene un cerrojo y espera el que tiene el otro. Se evita cogiendo los cerrojos **siempre en el mismo orden**.
 
-### 2.2 En la pizarra
+### 2.2 Resueltos y patrones
 
-#### P3 · Condición de carrera y sus dos soluciones
+#### P1 · Condición de carrera y sus dos soluciones
 
 Cuatro taquillas venden 10 000 entradas cada una a 5 € y suman en el mismo `total`:
 
@@ -541,7 +461,7 @@ Sale menos de lo esperado, y distinto en cada ejecución: `total += 5` es leer, 
 Recaudado: 200000 € (esperado 200000 €)
 ```
 
-#### P4 · La chuleta de patrones
+#### P2 · La chuleta de patrones
 
 Si en la prueba te piden… escribe esto:
 
@@ -610,7 +530,7 @@ synchronized (a) {
 
 ### 2.3 Por tu cuenta
 
-#### R4 · Predice la salida ★
+#### R3 · Predice la salida ★
 
 Sin ejecutarlo, escribe qué imprime este programa. Después compruébalo.
 
@@ -630,7 +550,7 @@ public class Predice {
 }
 ```
 
-??? success "Solución de R4"
+??? success "Solución de R3"
     ```text
     A: NEW
     B: soy main
@@ -645,7 +565,7 @@ public class Predice {
     - **B (segunda vez):** `start()` sí crea el hilo, que se llama `Ayudante`.
     - **D:** después del `join()`, el hilo ha terminado: `TERMINATED`.
 
-#### R5 · La hamburguesería ★★
+#### R4 · La hamburguesería ★★
 
 Dos cocineros preparan **4 hamburguesas cada uno** (tardan 100 ms en cada una) y las dejan en un mostrador donde caben **3**. Un repartidor las va cogiendo y tarda **150 ms** en entregar cada una.
 
@@ -655,7 +575,7 @@ Dos cocineros preparan **4 hamburguesas cada uno** (tardan 100 ms en cada una) y
 4. Cuenta las entregas con un `AtomicInteger` e imprime al final `Pedidos repartidos: 8 (esperados 8)`.
 5. Si hubiera **dos** repartidores, ¿qué cambiaría?
 
-??? success "Solución de R5"
+??? success "Solución de R4"
     ```java
     import java.util.concurrent.ArrayBlockingQueue;
     import java.util.concurrent.BlockingQueue;
@@ -714,7 +634,7 @@ Dos cocineros preparan **4 hamburguesas cada uno** (tardan 100 ms en cada una) y
 
     **5.** Habría que poner **dos** `"FIN"`, uno por repartidor. Con uno solo, el segundo repartidor se quedaría esperando en `take()` para siempre.
 
-#### R6 · La impresora y el escáner ★★
+#### R5 · La impresora y el escáner ★★
 
 Para fotocopiar hacen falta la impresora y el escáner. Ana coge primero la impresora y Luis primero el escáner:
 
@@ -765,7 +685,7 @@ public class Oficina {
 2. ¿Por qué se usan `setDaemon(true)` y `join(2000)`?
 3. Arréglalo para que no pueda haber interbloqueo.
 
-??? success "Solución de R6"
+??? success "Solución de R5"
     **1.** Se quedan colgados: Ana coge la impresora y Luis el escáner; después Ana espera el escáner (lo tiene Luis) y Luis espera la impresora (la tiene Ana). Ninguno suelta lo suyo, así que esperan para siempre.
 
     ```text
