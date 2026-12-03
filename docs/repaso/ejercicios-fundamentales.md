@@ -1,141 +1,111 @@
 # Ejercicios fundamentales de repaso · Temas 1 y 2
 
-Dos ejercicios largos para preparar la prueba: uno de **procesos** y otro de **hilos**. Cada uno junta casi todo lo que hemos visto en su tema, por partes. Nivel: **7 de 10**.
+Dos ejercicios largos para preparar la prueba: uno de **procesos** y otro de **hilos**. Cada uno junta casi todo lo que hemos visto en su tema, por partes.
 
 !!! info "Cómo trabajarlos"
     - Haz las partes **en orden**: cada una se apoya en la anterior.
     - Cada parte tiene una **salida de ejemplo**. Los números que dependen del azar o del ordenador (PID, tiempos, orden de las líneas) cambiarán en tu ejecución; lo demás debe coincidir.
     - Ejecuta cada programa **varias veces**: un programa concurrente que sale bien una vez no está bien.
-    - Las soluciones se publicarán más adelante.
 
 ## Ejercicio 1 · Procesos: la red de estaciones meteorológicas
 
-Una central recoge las temperaturas de varias estaciones. Cada estación se analiza en un **proceso hijo** independiente, y la central (el padre) lanza los hijos, les envía los datos, recoge los resultados y controla que ninguno se quede colgado.
+Una central recoge las temperaturas de varias estaciones. Cada estación se calcula en un **proceso hijo**, y la central (el padre) lanza los hijos, recoge sus resultados y controla que ninguno se quede colgado.
 
-Vas a escribir dos programas: `Analizador` (el hijo) y `Central` (el padre).
+Vas a escribir tres programas: `Media` y `Lenta` (los hijos) y `Central` (el padre).
 
-### Parte A · El hijo `Analizador`
+### Parte A · El hijo `Media`
 
-`Analizador` recibe por argumento el **nombre de la estación** y lee temperaturas de la **entrada estándar**, una por línea, **hasta que se cierre**.
-
-1. Si no recibe ningún argumento, escribe `Uso: java Analizador <estacion> [lento]` en la **salida de errores** y termina con código **2**.
-2. Al empezar, escribe en la salida de errores su PID y el de su padre, con `ProcessHandle`:
-    ```text
-    [Cadiz] PID 208, padre 190
-    ```
-3. Por cada línea que no sea un número, escribe en la salida de errores un aviso como `[Jerez] linea 2 ignorada: abc` y sigue leyendo.
-4. Al terminar de leer, escribe en la **salida estándar** una sola línea con la estación, el número de datos válidos, la mínima, la máxima y la media con un decimal:
-    ```text
-    Jerez 4 22.0 25.5 23.8
-    ```
-    Usa `System.out.printf(Locale.ROOT, "%s %d %.1f %.1f %.1f%n", ...)` para que el decimal salga con punto.
-5. Si no ha leído **ningún dato válido**, escribe `[Huelva] sin datos validos` en la salida de errores y termina con código **1**.
-6. Si recibe un segundo argumento `lento`, antes de hacer nada duerme **10 segundos** (simula una estación que no responde).
-
-Pruébalo desde la terminal antes de seguir. Escribe unos números y termina la entrada con `Ctrl+D` (Linux y macOS) o `Ctrl+Z` seguido de `Intro` (Windows):
+`Media` recibe por argumentos el **nombre de la estación** y sus **temperaturas**, y calcula la media:
 
 ```text
-$ java Analizador Cadiz
-[Cadiz] PID 5120, padre 4987
-18.5
-19
-hola
-[Cadiz] linea 3 ignorada: hola
-21.5
-Cadiz 3 18.5 21.5 19.7
+java Media Cadiz 18.5 19.0 21.5 17.0
 ```
+
+1. Escribe en la **salida estándar** la estación y la media con un decimal: `Cadiz 19.0`. Usa `System.out.printf(Locale.ROOT, "%s %.1f%n", estacion, media)` para que el decimal salga con punto.
+2. Si alguna temperatura no es un número, escribe en la **salida de errores** `Jerez: dato no valido 'abc'` y termina con código **1**.
+3. Si no recibe al menos la estación y una temperatura, escribe en la salida de errores cómo se usa y termina con código **2**.
+
+Pruébalo desde la terminal con los tres casos y comprueba el código de salida con `echo $?` (Linux y macOS) o `echo %errorlevel%` (Windows).
 
 **Preguntas de la parte A**
 
-1. Mientras `Analizador` espera a que escribas una línea, ¿en qué estado está el proceso? ¿Usa la CPU?
-2. ¿Por qué los avisos van a la salida de errores y el resultado a la salida estándar? ¿Qué ventaja tiene para el padre?
-3. ¿Quién es el padre del `Analizador` cuando lo lanzas desde la terminal?
+1. ¿Para qué sirve el **código de salida**? ¿Qué significa, por convenio, el código 0?
+2. ¿Por qué el error va a la salida de errores y el resultado a la salida estándar?
 
-### Parte B · La central lanza las estaciones a la vez
+### Parte B · La central lanza tres estaciones a la vez
 
-`Central` tiene estos datos:
+`Central` tiene estos datos (el primer elemento de cada fila es la estación):
 
 ```java
-String[] estaciones = {"Cadiz", "Jerez", "Sevilla", "Huelva"};
-String[][] datos = {
-    {"18.5", "19.0", "21.5", "17.0"},
-    {"22.0", "abc", "25.5", "24.0", "23.5"},
-    {"27.0", "29.5", "31.0"},
-    {"x", "y"}
+String[][] estaciones = {
+    {"Cadiz", "18.5", "19.0", "21.5", "17.0"},
+    {"Jerez", "22.0", "abc", "25.5"},
+    {"Sevilla", "27.0", "29.5", "31.0"}
 };
 ```
 
-1. Lanza **los cuatro** `Analizador` **a la vez**, uno por estación, con `"java", "-cp", cp, "Analizador", estacion` (`cp` sale de `System.getProperty("java.class.path")`). Guarda los `Process` en un array.
-2. Nada más lanzar cada hijo, **envíale sus datos** por su entrada estándar con `outputWriter()`, una temperatura por línea, y **cierra** el flujo.
-3. Cuando estén todos lanzados, recorre el array y de cada hijo:
-    - lee su resultado con `inputReader()`;
-    - lee todos sus avisos con `errorReader()`;
-    - espera a que termine con `waitFor()`.
-4. Muestra los avisos y el resultado de cada estación. Si el código no es 0, muestra solo el código.
-5. Mide con `System.nanoTime()` cuánto tarda toda la parte B y muéstralo.
+1. Lanza **los tres** hijos **a la vez** y guarda los `Process` en un array. Para montar el comando de cada uno, usa una lista:
+    ```java
+    List<String> comando = new ArrayList<>(List.of("java", "-cp", cp, "Media"));
+    for (String dato : estaciones[i]) {
+        comando.add(dato);
+    }
+    hijos[i] = new ProcessBuilder(comando).start();
+    ```
+    `cp` sale de `System.getProperty("java.class.path")`.
+2. Cuando estén los tres lanzados, recorre el array y de cada hijo lee su resultado con `inputReader()`, su error con `errorReader()` y espera a que termine con `waitFor()`.
+3. Si el código es 0, muestra el resultado; si no, muestra el código y el error.
+4. Mide con `System.nanoTime()` cuánto tarda toda la parte B.
 
 Salida de ejemplo:
 
 ```text
-   aviso: [Cadiz] PID 208, padre 190
-Cadiz -> código 0 · Cadiz 4 17.0 21.5 19.0
-   aviso: [Jerez] PID 227, padre 190
-   aviso: [Jerez] linea 2 ignorada: abc
-Jerez -> código 0 · Jerez 4 22.0 25.5 23.8
-   aviso: [Sevilla] PID 229, padre 190
-Sevilla -> código 0 · Sevilla 3 27.0 31.0 29.2
-   aviso: [Huelva] PID 233, padre 190
-   aviso: [Huelva] linea 1 ignorada: x
-   aviso: [Huelva] linea 2 ignorada: y
-   aviso: [Huelva] sin datos validos
-Huelva -> código 1
-Tiempo: 313 ms
+Media de Cadiz 19.0
+Error (código 1): Jerez: dato no valido 'abc'
+Media de Sevilla 29.2
+Tiempo: 186 ms
 ```
 
 **Preguntas de la parte B**
 
-1. ¿Por qué el PID del padre es el mismo en los cuatro hijos? Compruébalo mostrando también `ProcessHandle.current().pid()` en la central.
-2. ¿Qué pasa si **no cierras** el flujo de escritura de un hijo? Pruébalo con Cádiz y explica por qué el programa se queda parado.
-3. ¿Por qué hay que leer la salida del hijo **antes** de `waitFor()`?
-4. Cambia el programa para que lance cada hijo y **espere a que termine** antes de lanzar el siguiente. Compara el tiempo con la versión anterior y explica la diferencia.
+1. ¿Por qué el comando va **troceado** (cada argumento en una cadena) y no en una sola cadena?
+2. ¿Por qué hay que leer la salida del hijo **antes** de `waitFor()`?
+3. Cambia el programa para que espere a cada hijo **justo después** de lanzarlo. ¿Tarda más o menos? ¿Por qué?
 
 ### Parte C · Una estación que no responde
 
-1. Lanza un `Analizador` para la estación `Almeria` con el argumento `lento`.
-2. Espéralo **como mucho 3 segundos** con `waitFor(3, TimeUnit.SECONDS)`.
-3. Si no ha terminado, pídele que termine con `destroy()`. Si 2 segundos después sigue vivo, termínalo con `destroyForcibly()`.
-4. Muestra si sigue vivo con `isAlive()`.
+1. Crea `Lenta`: escribe `Lenta: empiezo a medir...`, duerme **10 segundos** y escribe `Lenta: he terminado`.
+2. Desde la central, lánzala con `inheritIO()` y espérala **como mucho 3 segundos** con `waitFor(3, TimeUnit.SECONDS)`.
+3. Si no ha terminado, termínala con `destroy()`, espera a que muera y muestra si sigue viva con `isAlive()`.
 
 ```text
-Almeria: no responde, terminado. ¿Vivo? false
+Lenta: empiezo a medir...
+La estación lenta no responde: la termino
+¿Sigue viva? false
 ```
 
 **Preguntas de la parte C**
 
-1. ¿Qué devuelve `waitFor(3, TimeUnit.SECONDS)` y qué devuelve `waitFor()` sin argumentos?
-2. ¿Qué diferencia hay entre `destroy()` y `destroyForcibly()`?
+1. ¿Qué devuelve `waitFor(3, TimeUnit.SECONDS)`? ¿Y `waitFor()` sin argumentos?
+2. ¿Qué hace `inheritIO()`? ¿Por qué aquí no hace falta `inputReader()`?
 
-### Parte D · Redirecciones: sin pasar por Java
+### Parte D · El PID del padre y del hijo
 
-1. Crea desde Java un fichero `malaga.txt` con dos temperaturas, `20.0` y `22.0`.
-2. Lanza un `Analizador` para `Malaga` que lea **directamente** de `malaga.txt` (`redirectInput`), escriba su resultado en `resultado.txt` (`redirectOutput`) y descarte los avisos (`redirectError(ProcessBuilder.Redirect.DISCARD)`).
-3. Espera a que termine, lee la primera línea de `resultado.txt` y muéstrala junto con el código de salida.
+1. Lanza `Media` para `Huelva` con las temperaturas `20` y `24`, con `inheritIO()`.
+2. Muestra el PID de la central (`ProcessHandle.current().pid()`) y el del hijo (`hijo.pid()`).
+3. Espera a que termine y muestra su código de salida.
 
 ```text
-Malaga código 0, fichero: Malaga 2 20.0 22.0 21.0
+Central: mi PID es 845 y el del hijo es 939
+Huelva 22.0
+El hijo ha terminado con código 0
 ```
-
-**Preguntas de la parte D**
-
-1. ¿Qué orden de la terminal hace lo mismo que esta parte?
-2. ¿Qué diferencia hay entre usar redirecciones y usar `outputWriter()` / `inputReader()` como en la parte B?
-3. ¿Qué pasaría si usaras `inheritIO()` en lugar de las redirecciones?
 
 ### Parte E · Teoría
 
-1. En la parte B, el ordenador tiene 2 núcleos y hay 4 hijos más el padre. ¿Se ejecutan todos en **paralelo**? ¿Son **concurrentes**?
-2. Mientras el padre está en `waitFor()`, ¿en qué estado está? ¿Y cuando el hijo termina?
-3. Cuatro hijos llegan a la cola de listos con estas ráfagas: Cádiz 4 ms (llega en 0), Jerez 6 ms (en 1), Sevilla 2 ms (en 2) y Huelva 1 ms (en 3). Dibuja el diagrama de Gantt con **SJF no expropiativo** y con **Round Robin de quantum 2 ms**, y calcula la espera media de cada uno.
+1. En la parte B, el ordenador tiene 2 núcleos y hay 3 hijos más el padre. ¿Se ejecutan todos en **paralelo**? ¿Son **concurrentes**?
+2. Mientras el padre está en `waitFor()`, ¿en qué estado está? ¿Usa la CPU?
+3. Cuatro procesos llegan a la cola de listos: Cádiz (llega en 0, ráfaga 4 ms), Jerez (en 1, 6 ms), Sevilla (en 2, 2 ms) y Huelva (en 3, 1 ms). Dibuja el diagrama de Gantt con **SJF no expropiativo** y con **Round Robin de quantum 2 ms**, y calcula la espera media de cada uno.
 
 ## Ejercicio 2 · Hilos: el festival de música
 
@@ -241,3 +211,583 @@ Para la prueba de sonido, el técnico de **sonido** coge primero la **mesa de me
 2. En la parte 1, ¿por qué no basta con que `aforo` sea un `AtomicInteger` para no vender de más?
 3. Ordena de más sencilla a más completa las herramientas que has usado (`AtomicInteger`, `synchronized`, `ReentrantLock`) y di cuándo usarías cada una.
 4. ¿Qué diferencia hay entre **interbloqueo** e **inanición**? ¿En qué parte del ejercicio se ve algo que la evite?
+
+??? quote "Ejercicio 1"
+    **Parte A**
+
+    ```java
+    import java.util.Locale;
+
+    public class Media {
+        public static void main(String[] args) {
+            // A.3 Sin temperaturas: código 2
+            if (args.length < 2) {
+                System.err.println("Uso: java Media <estacion> <temp1> <temp2> ...");
+                System.exit(2);
+            }
+            String estacion = args[0];
+            double suma = 0;
+            for (int i = 1; i < args.length; i++) {
+                try {
+                    suma += Double.parseDouble(args[i]);
+                } catch (NumberFormatException e) {
+                    // A.2 Dato no válido: aviso por la salida de errores y código 1
+                    System.err.println(estacion + ": dato no valido '" + args[i] + "'");
+                    System.exit(1);
+                }
+            }
+            // A.1 El resultado, por la salida estándar
+            double media = suma / (args.length - 1);
+            System.out.printf(Locale.ROOT, "%s %.1f%n", estacion, media);
+        }
+    }
+    ```
+
+    1. Para que el padre sepa si el hijo ha ido bien sin tener que leer nada. Por convenio, **0** significa que todo ha ido bien y cualquier otro número, un error.
+    2. Así el padre puede tratarlos por separado: lee el resultado con `inputReader()` y el error con `errorReader()`, sin mezclarlos.
+
+    **Partes B, C y D**
+
+    ```java
+    public class Lenta {
+        public static void main(String[] args) throws InterruptedException {
+            System.out.println("Lenta: empiezo a medir...");
+            Thread.sleep(10_000);
+            System.out.println("Lenta: he terminado");
+        }
+    }
+    ```
+
+    ```java
+    import java.io.BufferedReader;
+    import java.io.IOException;
+    import java.util.ArrayList;
+    import java.util.List;
+    import java.util.concurrent.TimeUnit;
+
+    public class Central {
+        static String cp = System.getProperty("java.class.path");
+
+        public static void main(String[] args) throws IOException, InterruptedException {
+            parteB();
+            parteC();
+            parteD();
+        }
+
+        // ---------- Parte B: tres estaciones a la vez ----------
+        static void parteB() throws IOException, InterruptedException {
+            String[][] estaciones = {
+                {"Cadiz", "18.5", "19.0", "21.5", "17.0"},
+                {"Jerez", "22.0", "abc", "25.5"},
+                {"Sevilla", "27.0", "29.5", "31.0"}
+            };
+            long inicio = System.nanoTime();
+
+            // B.1 Lanzar los tres a la vez
+            Process[] hijos = new Process[estaciones.length];
+            for (int i = 0; i < estaciones.length; i++) {
+                List<String> comando = new ArrayList<>(List.of("java", "-cp", cp, "Media"));
+                for (String dato : estaciones[i]) {
+                    comando.add(dato);                              // la estación y sus temperaturas
+                }
+                hijos[i] = new ProcessBuilder(comando).start();
+            }
+
+            // B.2 y B.3 Recoger el resultado de cada uno
+            for (int i = 0; i < hijos.length; i++) {
+                String resultado;
+                try (BufferedReader r = hijos[i].inputReader()) {
+                    resultado = r.readLine();
+                }
+                String error;
+                try (BufferedReader r = hijos[i].errorReader()) {
+                    error = r.readLine();
+                }
+                int codigo = hijos[i].waitFor();                    // después de leer
+                if (codigo == 0) {
+                    System.out.println("Media de " + resultado);
+                } else {
+                    System.out.println("Error (código " + codigo + "): " + error);
+                }
+            }
+
+            // B.4
+            System.out.println("Tiempo: " + (System.nanoTime() - inicio) / 1_000_000 + " ms");
+        }
+
+        // ---------- Parte C: una estación que no responde ----------
+        static void parteC() throws IOException, InterruptedException {
+            Process lenta = new ProcessBuilder("java", "-cp", cp, "Lenta").inheritIO().start();
+            boolean terminada = lenta.waitFor(3, TimeUnit.SECONDS);
+            if (terminada) {
+                System.out.println("La estación lenta terminó con código " + lenta.exitValue());
+            } else {
+                System.out.println("La estación lenta no responde: la termino");
+                lenta.destroy();
+                lenta.waitFor();
+                System.out.println("¿Sigue viva? " + lenta.isAlive());
+            }
+        }
+
+        // ---------- Parte D: ver la salida del hijo en la consola ----------
+        static void parteD() throws IOException, InterruptedException {
+            Process hijo = new ProcessBuilder("java", "-cp", cp, "Media", "Huelva", "20", "24")
+                    .inheritIO()
+                    .start();
+            System.out.println("Central: mi PID es " + ProcessHandle.current().pid()
+                    + " y el del hijo es " + hijo.pid());
+            int codigo = hijo.waitFor();
+            System.out.println("El hijo ha terminado con código " + codigo);
+        }
+    }
+    ```
+
+    **Preguntas de la parte B**
+
+    1. Porque Java busca un programa con el nombre exacto del primer elemento. Con una sola cadena buscaría un programa llamado `java -cp . Media Cadiz…`, que no existe.
+    2. Porque la tubería entre padre e hijo tiene un tamaño limitado. Si el hijo escribe mucho y nadie lee, se bloquea; si a la vez el padre está en `waitFor()`, ninguno avanza.
+    3. Tarda más: cada hijo empieza cuando ha terminado el anterior, así que los tiempos se suman. Lanzándolos todos a la vez, trabajan de forma concurrente.
+
+    **Preguntas de la parte C**
+
+    1. `waitFor(3, TimeUnit.SECONDS)` devuelve un `boolean`: `true` si el hijo terminó a tiempo y `false` si no. `waitFor()` espera lo que haga falta y devuelve el **código de salida**.
+    2. Hace que el hijo use la misma consola que el padre: lo que escribe sale directamente en pantalla. No hay que leerlo porque no pasa por el padre.
+
+    **Parte E**
+
+    1. En **paralelo** solo pueden ejecutarse 2 a la vez, uno por núcleo. Pero todos son **concurrentes**: el sistema los va turnando y todos avanzan.
+    2. Está **bloqueado** (en espera): no usa la CPU hasta que el hijo termina. Entonces pasa a **listo**.
+    3. **SJF no expropiativo:** Cádiz 0–4, Huelva 4–5, Sevilla 5–7, Jerez 7–13. Esperas: Cádiz 0, Jerez 6, Sevilla 3, Huelva 1. **Media: 2,5 ms.**
+
+        **Round Robin (q = 2):** Cádiz 0–2, Jerez 2–4, Sevilla 4–6, Cádiz 6–8, Huelva 8–9, Jerez 9–13. Esperas: Cádiz 4, Jerez 6, Sevilla 2, Huelva 5. **Media: 4,25 ms.**
+
+??? quote "Ejercicio 2"
+    **Parte 1 · La venta de entradas**
+
+    ```java
+    import java.util.concurrent.atomic.AtomicInteger;
+
+    public class Parte1Taquillas {
+        static int aforo = 500;
+        static final AtomicInteger vendidas = new AtomicInteger();
+        static final Object cerrojo = new Object();         // UN cerrojo para las cuatro taquillas
+
+        // Devuelve true si ha podido vender una entrada
+        static boolean vender() {
+            synchronized (cerrojo) {                        // comprobar Y restar, juntos
+                if (aforo > 0) {
+                    try {
+                        Thread.sleep(1);
+                    } catch (InterruptedException e) {
+                        return false;
+                    }
+                    aforo--;
+                    vendidas.incrementAndGet();
+                    return true;
+                }
+                return false;
+            }
+        }
+
+        public static void main(String[] args) throws InterruptedException {
+            int[] porTaquilla = new int[4];
+            Thread[] taquillas = new Thread[4];
+            for (int i = 0; i < 4; i++) {
+                int id = i;                                 // cada hilo, su posición
+                taquillas[i] = new Thread(() -> {
+                    while (vender()) {
+                        porTaquilla[id]++;                  // solo lo toca este hilo
+                    }
+                }, "Taquilla-" + (i + 1));
+                taquillas[i].start();
+            }
+            for (Thread t : taquillas) {
+                t.join();
+            }
+            int suma = 0;
+            StringBuilder linea = new StringBuilder();
+            for (int i = 0; i < 4; i++) {
+                linea.append("Taquilla-").append(i + 1).append(": ").append(porTaquilla[i]).append(i < 3 ? " · " : "");
+                suma += porTaquilla[i];
+            }
+            System.out.println(linea);
+            System.out.println("Suma: " + suma + " · Vendidas: " + vendidas.get() + " · Aforo final: " + aforo);
+        }
+    }
+    ```
+
+    ```text
+    Taquilla-1: 195 · Taquilla-2: 1 · Taquilla-3: 247 · Taquilla-4: 57
+    Suma: 500 · Vendidas: 500 · Aforo final: 0
+    ```
+
+    3. Sin proteger se venden más de 500: dos taquillas ven `aforo > 0` a la vez cuando queda una entrada y las dos la venden. El `AtomicInteger` cuenta bien, pero no impide vender: el problema está en **comprobar y luego restar**, que son dos pasos.
+    4. Dentro de la sección crítica va **todo**: la comprobación, la resta y el recuento. Y un solo cerrojo compartido por las cuatro taquillas.
+    5. No: cada taquilla solo escribe en **su** posición del array, así que no hay dato compartido.
+
+    **Parte 2 · El marcador**
+
+    ```java
+    import java.util.concurrent.atomic.AtomicInteger;
+
+    public class Parte2Marcador {
+        static int aforo = 500;
+        static final AtomicInteger vendidas = new AtomicInteger();
+        static final Object cerrojo = new Object();
+
+        static boolean vender() {
+            synchronized (cerrojo) {
+                if (aforo > 0) {
+                    try {
+                        Thread.sleep(1);
+                    } catch (InterruptedException e) {
+                        return false;
+                    }
+                    aforo--;
+                    vendidas.incrementAndGet();
+                    return true;
+                }
+                return false;
+            }
+        }
+
+        public static void main(String[] args) throws InterruptedException {
+            // Segunda versión: sin demonio, se para con interrupt()
+            // (primera versión: marcador.setDaemon(true) y no hace falta interrupt ni join)
+            Thread marcador = new Thread(() -> {
+                try {
+                    while (true) {
+                        System.out.println("Marcador: " + vendidas.get() + " vendidas");
+                        Thread.sleep(20);
+                    }
+                } catch (InterruptedException e) {
+                    System.out.println("Marcador: cierro con " + vendidas.get() + " vendidas");
+                }
+            }, "Marcador");
+
+            System.out.println("Estado antes de arrancar: " + marcador.getState());
+            marcador.start();
+
+            Thread[] taquillas = new Thread[4];
+            for (int i = 0; i < 4; i++) {
+                taquillas[i] = new Thread(() -> {
+                    while (vender()) {
+                        // vender hasta que no quede aforo
+                    }
+                });
+                taquillas[i].start();
+            }
+            Thread.sleep(50);
+            System.out.println("Estado mientras duerme: " + marcador.getState());
+
+            for (Thread t : taquillas) {
+                t.join();
+            }
+            marcador.interrupt();                           // avisar al marcador de que pare
+            marcador.join();
+            System.out.println("Estado después del join: " + marcador.getState());
+        }
+    }
+    ```
+
+    ```text
+    Estado antes de arrancar: NEW
+    Marcador: 0 vendidas
+    Marcador: 24 vendidas
+    Estado mientras duerme: TIMED_WAITING
+    ...
+    Marcador: cierro con 500 vendidas
+    Estado después del join: TERMINATED
+    ```
+
+    1. Porque `interrupt()` solo levanta una marca. Los métodos que esperan, como `sleep()`, comprueban esa marca y, si está levantada, se despiertan lanzando `InterruptedException`.
+    2. El marcador seguiría para siempre y el programa no terminaría nunca (no es demonio y el `join()` esperaría sin fin).
+    3. El bucle infinito se ejecutaría en el `main`: el programa se quedaría ahí y nunca llegaría a lanzar las taquillas.
+
+    **Parte 3 · El acceso al recinto**
+
+    ```java
+    import java.util.concurrent.ArrayBlockingQueue;
+    import java.util.concurrent.BlockingQueue;
+    import java.util.concurrent.atomic.AtomicInteger;
+
+    public class Parte3Acceso {
+        public static void main(String[] args) throws InterruptedException {
+            BlockingQueue<String> zona = new ArrayBlockingQueue<>(5);
+            AtomicInteger revisados = new AtomicInteger();
+            AtomicInteger rechazados = new AtomicInteger();
+
+            Thread[] tornos = new Thread[2];
+            for (int i = 0; i < 2; i++) {
+                int id = i + 1;
+                tornos[i] = new Thread(() -> {
+                    try {
+                        for (int j = 1; j <= 10; j++) {
+                            zona.put("T" + id + "-" + j);   // espera si la zona está llena
+                            Thread.sleep(10);
+                        }
+                    } catch (InterruptedException e) {
+                        return;
+                    }
+                });
+            }
+
+            Thread[] vigilantes = new Thread[3];
+            for (int i = 0; i < 3; i++) {
+                vigilantes[i] = new Thread(() -> {
+                    try {
+                        while (true) {
+                            String asistente = zona.take(); // espera si la zona está vacía
+                            if (asistente.equals("FIN")) {
+                                break;
+                            }
+                            Thread.sleep(30);
+                            if (asistente.endsWith("7")) {
+                                rechazados.incrementAndGet();
+                            } else {
+                                revisados.incrementAndGet();
+                            }
+                        }
+                    } catch (InterruptedException e) {
+                        return;
+                    }
+                });
+            }
+
+            for (Thread t : tornos) t.start();
+            for (Thread v : vigilantes) v.start();
+            for (Thread t : tornos) t.join();               // los tornos han terminado...
+            for (int i = 0; i < 3; i++) {
+                zona.put("FIN");                            // ...un FIN por cada vigilante
+            }
+            for (Thread v : vigilantes) v.join();
+            System.out.println("Acceso: revisados " + revisados.get() + ", rechazados " + rechazados.get());
+        }
+    }
+    ```
+
+    2. Lo pone el `main`, **después** de hacer `join()` de los dos tornos, y pone **tres**, uno por vigilante.
+    5. Un `ArrayList` no es seguro con varios hilos y no espera: habría que sincronizarlo a mano. `put()` **espera** a que haya hueco cuando la zona está llena.
+
+    **Parte 4 · El camerino**
+
+    ```java
+    import java.util.concurrent.TimeUnit;
+    import java.util.concurrent.atomic.AtomicInteger;
+    import java.util.concurrent.locks.ReentrantLock;
+
+    public class Parte4Camerino {
+        static final ReentrantLock camerino = new ReentrantLock(true);   // respeta el orden de llegada
+        static final AtomicInteger loUsan = new AtomicInteger();
+        static final AtomicInteger furgoneta = new AtomicInteger();
+
+        public static void main(String[] args) throws InterruptedException {
+            String[] artistas = {"Marea Baja", "Los Levante", "Duna", "La Caleta", "Kiko Vela"};
+            Thread[] hilos = new Thread[artistas.length];
+            for (int i = 0; i < artistas.length; i++) {
+                String nombre = artistas[i];
+                hilos[i] = new Thread(() -> {
+                    try {
+                        if (camerino.tryLock(500, TimeUnit.MILLISECONDS)) {
+                            try {
+                                System.out.println(nombre + " entra en el camerino");
+                                Thread.sleep(200);
+                                loUsan.incrementAndGet();
+                                System.out.println(nombre + " sale del camerino");
+                            } finally {
+                                camerino.unlock();
+                            }
+                        } else {
+                            furgoneta.incrementAndGet();
+                            System.out.println(nombre + " se cambia en la furgoneta");
+                        }
+                    } catch (InterruptedException e) {
+                        return;
+                    }
+                });
+                hilos[i].start();
+            }
+            for (Thread h : hilos) {
+                h.join();
+            }
+            System.out.println("Camerino: lo usan " + loUsan.get() + ", se van a la furgoneta " + furgoneta.get());
+        }
+    }
+    ```
+
+    3. Caben **3**: el primero entra en 0 y sale en 200; el segundo, en 200; el tercero, en 400. El cuarto tendría que esperar hasta los 600 ms y se cansa a los 500.
+    4. Con `synchronized` no se puede esperar con un límite: el hilo espera para siempre. El `true` hace que el cerrojo respete el **orden de llegada**.
+
+    **Parte 5 · El escenario**
+
+    ```java
+    public class Parte5Escenario {
+        static final Object mesa = new Object();
+        static final Object consola = new Object();
+
+        static void pausa(int ms) {
+            try {
+                Thread.sleep(ms);
+            } catch (InterruptedException e) {
+                // nada
+            }
+        }
+
+        public static void main(String[] args) throws InterruptedException {
+            Thread sonido = new Thread(() -> {
+                synchronized (mesa) {
+                    System.out.println("Sonido tiene la mesa");
+                    pausa(100);
+                    synchronized (consola) {
+                        System.out.println("Sonido hace la prueba");
+                    }
+                }
+            });
+            Thread luces = new Thread(() -> {
+                synchronized (consola) {
+                    System.out.println("Luces tiene la consola");
+                    pausa(100);
+                    synchronized (mesa) {
+                        System.out.println("Luces hace la prueba");
+                    }
+                }
+            });
+            sonido.setDaemon(true);
+            luces.setDaemon(true);
+            sonido.start();
+            luces.start();
+            sonido.join(2000);
+            luces.join(2000);
+            if (sonido.isAlive() && luces.isAlive()) {
+                System.out.println("¡Interbloqueo! Sonido: " + sonido.getState() + " · Luces: " + luces.getState());
+            } else {
+                System.out.println("Los dos han hecho la prueba");
+            }
+        }
+    }
+    ```
+
+    ```text
+    Sonido tiene la mesa
+    Luces tiene la consola
+    ¡Interbloqueo! Sonido: BLOCKED · Luces: BLOCKED
+    ```
+
+    3. | Paso | Sonido | Luces |
+        |---|---|---|
+        | 1 | Coge la mesa | Coge la consola |
+        | 2 | Espera la consola (la tiene Luces) | Espera la mesa (la tiene Sonido) |
+        | 3 | Sigue esperando | Sigue esperando |
+
+        Se cumplen las cuatro condiciones: exclusión mutua (cada equipo, uno a la vez), retener y esperar (cada uno tiene uno y espera el otro), no expropiación (nadie se lo quita) y espera circular.
+
+    4. Primera forma, el mismo orden:
+
+        ```java
+        public class Parte5Orden {
+            static final Object mesa = new Object();
+            static final Object consola = new Object();
+
+            static void pausa(int ms) {
+                try {
+                    Thread.sleep(ms);
+                } catch (InterruptedException e) {
+                    // nada
+                }
+            }
+
+            public static void main(String[] args) throws InterruptedException {
+                Thread sonido = new Thread(() -> {
+                    synchronized (mesa) {
+                        System.out.println("Sonido tiene la mesa");
+                        pausa(100);
+                        synchronized (consola) {
+                            System.out.println("Sonido hace la prueba");
+                        }
+                    }
+                });
+                Thread luces = new Thread(() -> {
+                    synchronized (mesa) {                       // también primero la mesa
+                        System.out.println("Luces tiene la mesa");
+                        pausa(100);
+                        synchronized (consola) {
+                            System.out.println("Luces hace la prueba");
+                        }
+                    }
+                });
+                sonido.setDaemon(true);
+                luces.setDaemon(true);
+                sonido.start();
+                luces.start();
+                sonido.join(2000);
+                luces.join(2000);
+                if (sonido.isAlive() && luces.isAlive()) {
+                    System.out.println("¡Interbloqueo! Sonido: " + sonido.getState() + " · Luces: " + luces.getState());
+                } else {
+                    System.out.println("Los dos han hecho la prueba");
+                }
+            }
+        }
+        ```
+
+        Segunda forma, `tryLock()` y reintentar:
+
+        ```java
+        import java.util.concurrent.ThreadLocalRandom;
+        import java.util.concurrent.locks.ReentrantLock;
+
+        public class Parte5TryLock {
+            static final ReentrantLock mesa = new ReentrantLock();
+            static final ReentrantLock consola = new ReentrantLock();
+
+            static void pausa(int ms) {
+                try {
+                    Thread.sleep(ms);
+                } catch (InterruptedException e) {
+                    // nada
+                }
+            }
+
+            // Coge la primera; si no consigue la segunda, suelta la primera y lo reintenta
+            static void prueba(String tecnico, ReentrantLock primera, ReentrantLock segunda) {
+                int intentos = 0;
+                while (true) {
+                    intentos++;
+                    primera.lock();
+                    try {
+                        pausa(100);
+                        if (segunda.tryLock()) {
+                            try {
+                                System.out.println(tecnico + " hace la prueba (intento " + intentos + ")");
+                                return;
+                            } finally {
+                                segunda.unlock();
+                            }
+                        }
+                    } finally {
+                        primera.unlock();
+                    }
+                    pausa(ThreadLocalRandom.current().nextInt(50, 200));
+                }
+            }
+
+            public static void main(String[] args) throws InterruptedException {
+                Thread sonido = new Thread(() -> prueba("Sonido", mesa, consola));
+                Thread luces = new Thread(() -> prueba("Luces", consola, mesa));   // orden cruzado
+                sonido.start();
+                luces.start();
+                sonido.join();
+                luces.join();
+                System.out.println("Los dos han hecho la prueba");
+            }
+        }
+        ```
+
+    5. `BLOCKED` es el estado de un hilo esperando un cerrojo de `synchronized`. Un hilo parado en `lock()` de un `ReentrantLock` aparece como `WAITING`.
+
+    **Parte 6 · Teoría**
+
+    1. Comparten la memoria del proceso: `aforo`, el `AtomicInteger`, el cerrojo y el array. Cada una tiene su propia pila: sus variables locales, como `id`.
+    2. Porque el problema no es la resta, sino que entre la comprobación (`aforo > 0`) y la resta puede colarse otra taquilla. Hay que hacer las dos cosas juntas.
+    3. `AtomicInteger` para una sola variable con una operación sencilla; `synchronized` para varias operaciones que van juntas; `ReentrantLock` cuando necesitas no esperar, esperar con límite o respetar el orden de llegada.
+    4. En el interbloqueo los hilos esperan **para siempre** y ninguno avanza. En la inanición los demás sí avanzan, pero a un hilo nunca le llega el turno. En la parte 4, el `ReentrantLock(true)` evita la inanición porque reparte el cerrojo por orden de llegada.
