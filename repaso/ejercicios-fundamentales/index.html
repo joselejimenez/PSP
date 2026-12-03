@@ -2469,10 +2469,8 @@
 <a id="__codelineno-12-24" name="__codelineno-12-24" href="#__codelineno-12-24"></a><span class="w">    </span><span class="p">}</span>
 <a id="__codelineno-12-25" name="__codelineno-12-25" href="#__codelineno-12-25"></a><span class="p">}</span>
 </code></pre></div>
-<ol>
-<li>Para que el padre sepa si el hijo ha ido bien sin tener que leer nada. Por convenio, <strong>0</strong> significa que todo ha ido bien y cualquier otro número, un error.</li>
-<li>Así el padre puede tratarlos por separado: lee el resultado con <code>inputReader()</code> y el error con <code>errorReader()</code>, sin mezclarlos.</li>
-</ol>
+<p><strong>1.</strong> Para que el padre sepa si el hijo ha ido bien sin tener que leer nada. Por convenio, <strong>0</strong> significa que todo ha ido bien y cualquier otro número, un error.
+<strong>2.</strong> Así el padre puede tratarlos por separado: lee el resultado con <code>inputReader()</code> y el error con <code>errorReader()</code>, sin mezclarlos.</p>
 <p><strong>Partes B, C y D</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Lenta</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">InterruptedException</span><span class="w"> </span><span class="p">{</span>
@@ -2565,25 +2563,17 @@
 <a id="__codelineno-14-81" name="__codelineno-14-81" href="#__codelineno-14-81"></a><span class="p">}</span>
 </code></pre></div>
 <p><strong>Preguntas de la parte B</strong></p>
-<ol>
-<li>Porque Java busca un programa con el nombre exacto del primer elemento. Con una sola cadena buscaría un programa llamado <code>java -cp . Media Cadiz…</code>, que no existe.</li>
-<li>Porque la tubería entre padre e hijo tiene un tamaño limitado. Si el hijo escribe mucho y nadie lee, se bloquea; si a la vez el padre está en <code>waitFor()</code>, ninguno avanza.</li>
-<li>Tarda más: cada hijo empieza cuando ha terminado el anterior, así que los tiempos se suman. Lanzándolos todos a la vez, trabajan de forma concurrente.</li>
-</ol>
+<p><strong>1.</strong> Porque Java busca un programa con el nombre exacto del primer elemento. Con una sola cadena buscaría un programa llamado <code>java -cp . Media Cadiz…</code>, que no existe.
+<strong>2.</strong> Porque la tubería entre padre e hijo tiene un tamaño limitado. Si el hijo escribe mucho y nadie lee, se bloquea; si a la vez el padre está en <code>waitFor()</code>, ninguno avanza.
+<strong>3.</strong> Tarda más: cada hijo empieza cuando ha terminado el anterior, así que los tiempos se suman. Lanzándolos todos a la vez, trabajan de forma concurrente.</p>
 <p><strong>Preguntas de la parte C</strong></p>
-<ol>
-<li><code>waitFor(3, TimeUnit.SECONDS)</code> devuelve un <code>boolean</code>: <code>true</code> si el hijo terminó a tiempo y <code>false</code> si no. <code>waitFor()</code> espera lo que haga falta y devuelve el <strong>código de salida</strong>.</li>
-<li>Hace que el hijo use la misma consola que el padre: lo que escribe sale directamente en pantalla. No hay que leerlo porque no pasa por el padre.</li>
-</ol>
+<p><strong>1.</strong> <code>waitFor(3, TimeUnit.SECONDS)</code> devuelve un <code>boolean</code>: <code>true</code> si el hijo terminó a tiempo y <code>false</code> si no. <code>waitFor()</code> espera lo que haga falta y devuelve el <strong>código de salida</strong>.
+<strong>2.</strong> Hace que el hijo use la misma consola que el padre: lo que escribe sale directamente en pantalla. No hay que leerlo porque no pasa por el padre.</p>
 <p><strong>Parte E</strong></p>
-<ol>
-<li>En <strong>paralelo</strong> solo pueden ejecutarse 2 a la vez, uno por núcleo. Pero todos son <strong>concurrentes</strong>: el sistema los va turnando y todos avanzan.</li>
-<li>Está <strong>bloqueado</strong> (en espera): no usa la CPU hasta que el hijo termina. Entonces pasa a <strong>listo</strong>.</li>
-<li>
-<p><strong>SJF no expropiativo:</strong> Cádiz 0–4, Huelva 4–5, Sevilla 5–7, Jerez 7–13. Esperas: Cádiz 0, Jerez 6, Sevilla 3, Huelva 1. <strong>Media: 2,5 ms.</strong></p>
+<p><strong>1.</strong> En <strong>paralelo</strong> solo pueden ejecutarse 2 a la vez, uno por núcleo. Pero todos son <strong>concurrentes</strong>: el sistema los va turnando y todos avanzan.
+<strong>2.</strong> Está <strong>bloqueado</strong> (en espera): no usa la CPU hasta que el hijo termina. Entonces pasa a <strong>listo</strong>.
+<strong>3.</strong> <strong>SJF no expropiativo:</strong> Cádiz 0–4, Huelva 4–5, Sevilla 5–7, Jerez 7–13. Esperas: Cádiz 0, Jerez 6, Sevilla 3, Huelva 1. <strong>Media: 2,5 ms.</strong></p>
 <p><strong>Round Robin (q = 2):</strong> Cádiz 0–2, Jerez 2–4, Sevilla 4–6, Cádiz 6–8, Huelva 8–9, Jerez 9–13. Esperas: Cádiz 4, Jerez 6, Sevilla 2, Huelva 5. <strong>Media: 4,25 ms.</strong></p>
-</li>
-</ol>
 </details>
 <details class="quote">
 <summary>Ejercicio 2</summary>
@@ -2641,11 +2631,9 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>Taquilla-1: 195 · Taquilla-2: 1 · Taquilla-3: 247 · Taquilla-4: 57
 <a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>Suma: 500 · Vendidas: 500 · Aforo final: 0
 </code></pre></div>
-<ol>
-<li>Sin proteger se venden más de 500: dos taquillas ven <code>aforo &gt; 0</code> a la vez cuando queda una entrada y las dos la venden. El <code>AtomicInteger</code> cuenta bien, pero no impide vender: el problema está en <strong>comprobar y luego restar</strong>, que son dos pasos.</li>
-<li>Dentro de la sección crítica va <strong>todo</strong>: la comprobación, la resta y el recuento. Y un solo cerrojo compartido por las cuatro taquillas.</li>
-<li>No: cada taquilla solo escribe en <strong>su</strong> posición del array, así que no hay dato compartido.</li>
-</ol>
+<p><strong>3.</strong> Sin proteger se venden más de 500: dos taquillas ven <code>aforo &gt; 0</code> a la vez cuando queda una entrada y las dos la venden. El <code>AtomicInteger</code> cuenta bien, pero no impide vender: el problema está en <strong>comprobar y luego restar</strong>, que son dos pasos.
+<strong>4.</strong> Dentro de la sección crítica va <strong>todo</strong>: la comprobación, la resta y el recuento. Y un solo cerrojo compartido por las cuatro taquillas.
+<strong>5.</strong> No: cada taquilla solo escribe en <strong>su</strong> posición del array, así que no hay dato compartido.</p>
 <p><strong>Parte 2 · El marcador</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.concurrent.atomic.AtomicInteger</span><span class="p">;</span>
 <a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>
@@ -2716,11 +2704,9 @@
 <a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>Marcador: cierro con 500 vendidas
 <a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>Estado después del join: TERMINATED
 </code></pre></div>
-<ol>
-<li>Porque <code>interrupt()</code> solo levanta una marca. Los métodos que esperan, como <code>sleep()</code>, comprueban esa marca y, si está levantada, se despiertan lanzando <code>InterruptedException</code>.</li>
-<li>El marcador seguiría para siempre y el programa no terminaría nunca (no es demonio y el <code>join()</code> esperaría sin fin).</li>
-<li>El bucle infinito se ejecutaría en el <code>main</code>: el programa se quedaría ahí y nunca llegaría a lanzar las taquillas.</li>
-</ol>
+<p><strong>1.</strong> Porque <code>interrupt()</code> solo levanta una marca. Los métodos que esperan, como <code>sleep()</code>, comprueban esa marca y, si está levantada, se despiertan lanzando <code>InterruptedException</code>.
+<strong>2.</strong> El marcador seguiría para siempre y el programa no terminaría nunca (no es demonio y el <code>join()</code> esperaría sin fin).
+<strong>3.</strong> El bucle infinito se ejecutaría en el <code>main</code>: el programa se quedaría ahí y nunca llegaría a lanzar las taquillas.</p>
 <p><strong>Parte 3 · El acceso al recinto</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.concurrent.ArrayBlockingQueue</span><span class="p">;</span>
 <a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.concurrent.BlockingQueue</span><span class="p">;</span>
@@ -2780,10 +2766,8 @@
 <a id="__codelineno-19-56" name="__codelineno-19-56" href="#__codelineno-19-56"></a><span class="w">    </span><span class="p">}</span>
 <a id="__codelineno-19-57" name="__codelineno-19-57" href="#__codelineno-19-57"></a><span class="p">}</span>
 </code></pre></div>
-<ol>
-<li>Lo pone el <code>main</code>, <strong>después</strong> de hacer <code>join()</code> de los dos tornos, y pone <strong>tres</strong>, uno por vigilante.</li>
-<li>Un <code>ArrayList</code> no es seguro con varios hilos y no espera: habría que sincronizarlo a mano. <code>put()</code> <strong>espera</strong> a que haya hueco cuando la zona está llena.</li>
-</ol>
+<p><strong>2.</strong> Lo pone el <code>main</code>, <strong>después</strong> de hacer <code>join()</code> de los dos tornos, y pone <strong>tres</strong>, uno por vigilante.
+<strong>5.</strong> Un <code>ArrayList</code> no es seguro con varios hilos y no espera: habría que sincronizarlo a mano. <code>put()</code> <strong>espera</strong> a que haya hueco cuando la zona está llena.</p>
 <p><strong>Parte 4 · El camerino</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.concurrent.TimeUnit</span><span class="p">;</span>
 <a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.concurrent.atomic.AtomicInteger</span><span class="p">;</span>
@@ -2827,10 +2811,8 @@
 <a id="__codelineno-20-40" name="__codelineno-20-40" href="#__codelineno-20-40"></a><span class="w">    </span><span class="p">}</span>
 <a id="__codelineno-20-41" name="__codelineno-20-41" href="#__codelineno-20-41"></a><span class="p">}</span>
 </code></pre></div>
-<ol>
-<li>Caben <strong>3</strong>: el primero entra en 0 y sale en 200; el segundo, en 200; el tercero, en 400. El cuarto tendría que esperar hasta los 600 ms y se cansa a los 500.</li>
-<li>Con <code>synchronized</code> no se puede esperar con un límite: el hilo espera para siempre. El <code>true</code> hace que el cerrojo respete el <strong>orden de llegada</strong>.</li>
-</ol>
+<p><strong>3.</strong> Caben <strong>3</strong>: el primero entra en 0 y sale en 200; el segundo, en 200; el tercero, en 400. El cuarto tendría que esperar hasta los 600 ms y se cansa a los 500.
+<strong>4.</strong> Con <code>synchronized</code> no se puede esperar con un límite: el hilo espera para siempre. El <code>true</code> hace que el cerrojo respete el <strong>orden de llegada</strong>.</p>
 <p><strong>Parte 5 · El escenario</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Parte5Escenario</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">Object</span><span class="w"> </span><span class="n">mesa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Object</span><span class="p">();</span>
@@ -2881,8 +2863,7 @@
 <a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>Luces tiene la consola
 <a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>¡Interbloqueo! Sonido: BLOCKED · Luces: BLOCKED
 </code></pre></div>
-<ol>
-<li>
+<p><strong>3.</strong> Tabla de pasos:</p>
 <table>
 <thead>
 <tr>
@@ -2910,9 +2891,7 @@
 </tbody>
 </table>
 <p>Se cumplen las cuatro condiciones: exclusión mutua (cada equipo, uno a la vez), retener y esperar (cada uno tiene uno y espera el otro), no expropiación (nadie se lo quita) y espera circular.</p>
-</li>
-<li>
-<p>Primera forma, el mismo orden:</p>
+<p><strong>4.</strong> Primera forma, el mismo orden:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Parte5Orden</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">Object</span><span class="w"> </span><span class="n">mesa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Object</span><span class="p">();</span>
 <a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">Object</span><span class="w"> </span><span class="n">consola</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Object</span><span class="p">();</span>
@@ -3008,18 +2987,12 @@
 <a id="__codelineno-24-47" name="__codelineno-24-47" href="#__codelineno-24-47"></a><span class="w">    </span><span class="p">}</span>
 <a id="__codelineno-24-48" name="__codelineno-24-48" href="#__codelineno-24-48"></a><span class="p">}</span>
 </code></pre></div>
-</li>
-<li>
-<p><code>BLOCKED</code> es el estado de un hilo esperando un cerrojo de <code>synchronized</code>. Un hilo parado en <code>lock()</code> de un <code>ReentrantLock</code> aparece como <code>WAITING</code>.</p>
-</li>
-</ol>
+<p><strong>5.</strong> <code>BLOCKED</code> es el estado de un hilo esperando un cerrojo de <code>synchronized</code>. Un hilo parado en <code>lock()</code> de un <code>ReentrantLock</code> aparece como <code>WAITING</code>.</p>
 <p><strong>Parte 6 · Teoría</strong></p>
-<ol>
-<li>Comparten la memoria del proceso: <code>aforo</code>, el <code>AtomicInteger</code>, el cerrojo y el array. Cada una tiene su propia pila: sus variables locales, como <code>id</code>.</li>
-<li>Porque el problema no es la resta, sino que entre la comprobación (<code>aforo &gt; 0</code>) y la resta puede colarse otra taquilla. Hay que hacer las dos cosas juntas.</li>
-<li><code>AtomicInteger</code> para una sola variable con una operación sencilla; <code>synchronized</code> para varias operaciones que van juntas; <code>ReentrantLock</code> cuando necesitas no esperar, esperar con límite o respetar el orden de llegada.</li>
-<li>En el interbloqueo los hilos esperan <strong>para siempre</strong> y ninguno avanza. En la inanición los demás sí avanzan, pero a un hilo nunca le llega el turno. En la parte 4, el <code>ReentrantLock(true)</code> evita la inanición porque reparte el cerrojo por orden de llegada.</li>
-</ol>
+<p><strong>1.</strong> Comparten la memoria del proceso: <code>aforo</code>, el <code>AtomicInteger</code>, el cerrojo y el array. Cada una tiene su propia pila: sus variables locales, como <code>id</code>.
+<strong>2.</strong> Porque el problema no es la resta, sino que entre la comprobación (<code>aforo &gt; 0</code>) y la resta puede colarse otra taquilla. Hay que hacer las dos cosas juntas.
+<strong>3.</strong> <code>AtomicInteger</code> para una sola variable con una operación sencilla; <code>synchronized</code> para varias operaciones que van juntas; <code>ReentrantLock</code> cuando necesitas no esperar, esperar con límite o respetar el orden de llegada.
+<strong>4.</strong> En el interbloqueo los hilos esperan <strong>para siempre</strong> y ninguno avanza. En la inanición los demás sí avanzan, pero a un hilo nunca le llega el turno. En la parte 4, el <code>ReentrantLock(true)</code> evita la inanición porque reparte el cerrojo por orden de llegada.</p>
 </details>
 
 
