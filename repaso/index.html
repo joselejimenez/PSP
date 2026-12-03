@@ -3057,11 +3057,23 @@
 </tr>
 <tr>
 <td>Productor-consumidor</td>
-<td>Unos hilos producen datos y otros los consumen, a través de una cola compartida que hace esperar al que va demasiado rápido.</td>
+<td>Unos hilos <strong>producen</strong> datos y otros los <strong>consumen</strong>, a través de una <strong>cola compartida de tamaño limitado</strong>. Si la cola está llena, el productor espera; si está vacía, espera el consumidor.</td>
+</tr>
+<tr>
+<td>Aviso de fin</td>
+<td>Como los consumidores no saben cuántos datos llegarán, al terminar se mete en la cola un valor especial (<code>"FIN"</code>). Lo pone quien sabe que <strong>todos</strong> los productores han acabado (el <code>main</code>, tras sus <code>join()</code>), y se pone <strong>uno por consumidor</strong>.</td>
 </tr>
 <tr>
 <td>Interbloqueo</td>
-<td>Dos o más hilos se esperan entre sí para siempre: cada uno tiene un cerrojo y espera el que tiene el otro.</td>
+<td>Dos o más hilos se esperan entre sí <strong>para siempre</strong>: cada uno tiene un cerrojo y espera el que tiene el otro. El programa se queda colgado sin dar error.</td>
+</tr>
+<tr>
+<td>Condiciones del interbloqueo</td>
+<td>Solo ocurre si se cumplen las cuatro a la vez: <strong>exclusión mutua</strong> (el recurso es de uno en uno), <strong>retener y esperar</strong> (tengo uno y espero otro), <strong>no expropiación</strong> (nadie me lo quita) y <strong>espera circular</strong> (A espera a B y B espera a A).</td>
+</tr>
+<tr>
+<td>Cómo evitarlo</td>
+<td>Romper una condición. Lo más sencillo: que <strong>todos</strong> los hilos cojan los cerrojos <strong>en el mismo orden</strong>. Otra opción: pedir el segundo con <code>tryLock()</code> y, si no se consigue, soltar el primero y reintentar.</td>
 </tr>
 <tr>
 <td>Inanición</td>
@@ -3129,6 +3141,10 @@
 <tr>
 <td>Cola entre productores y consumidores</td>
 <td><code>new ArrayBlockingQueue&lt;&gt;(n)</code>: <code>put()</code> espera si está llena, <code>take()</code> espera si está vacía</td>
+</tr>
+<tr>
+<td>Detectar un interbloqueo sin colgarse</td>
+<td>Hilos demonio + <code>join(2000)</code> + <code>isAlive()</code>; el estado sale <code>BLOCKED</code> (con <code>synchronized</code>) o <code>WAITING</code> (con <code>lock()</code>)</td>
 </tr>
 </tbody>
 </table>
