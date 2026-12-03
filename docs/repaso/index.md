@@ -370,165 +370,184 @@ Vigilante: ¿sigue vivo? false
     8. `put()` espera si la cola está llena y `take()` espera si está vacía. Hacen falta **tres** `"FIN"`, uno por consumidor, y los pone quien sabe que todos los productores han terminado (normalmente el `main`, tras sus `join()`).
     9. Dos o más hilos se esperan entre sí para siempre: cada uno tiene un cerrojo y espera el que tiene el otro. Se evita cogiendo los cerrojos **siempre en el mismo orden**.
 
-### 2.2 Resueltos y patrones
+### 2.2 Resumen del tema
 
-#### P1 · Condición de carrera y sus dos soluciones
+**Conceptos**
 
-Cuatro taquillas venden 10 000 entradas cada una a 5 € y suman en el mismo `total`:
+| Concepto | Qué es |
+|---|---|
+| Hilo | Una línea de ejecución dentro de un proceso. Los hilos de un proceso **comparten su memoria** (objetos y campos `static`); cada uno tiene su propia **pila** (variables locales). |
+| Estados de un hilo | `NEW` (creado) → `RUNNABLE` (en marcha) → `BLOCKED` / `WAITING` / `TIMED_WAITING` (esperando un cerrojo, un `join` o un `sleep`) → `TERMINATED`. |
+| Hilo demonio | Un hilo de apoyo: la JVM termina aunque siga vivo. |
+| Condición de carrera | Varios hilos usan el mismo dato a la vez y el resultado depende de quién llegue antes. `cuenta++` son tres pasos: leer, sumar y escribir. |
+| Sección crítica | El trozo de código que toca el dato compartido. Solo debe ejecutarlo **un hilo a la vez** (exclusión mutua). |
+| Cerrojo | Lo que garantiza la exclusión mutua. Todos los hilos tienen que usar **el mismo**. |
+| Productor-consumidor | Unos hilos producen datos y otros los consumen, a través de una cola compartida que hace esperar al que va demasiado rápido. |
+| Interbloqueo | Dos o más hilos se esperan entre sí para siempre: cada uno tiene un cerrojo y espera el que tiene el otro. |
+| Inanición | Un hilo nunca consigue el recurso porque siempre se lo llevan otros. Los demás sí avanzan. |
 
-```java
-public class Recaudacion {
-    static int total = 0;
+**Lo que hay que saber de Java**
 
-    public static void main(String[] args) throws InterruptedException {
-        Thread[] taquillas = new Thread[4];
-        for (int i = 0; i < 4; i++) {
-            taquillas[i] = new Thread(() -> {
-                for (int j = 0; j < 10_000; j++) {
-                    total += 5;                         // cada entrada cuesta 5 €
-                }
-            });
-            taquillas[i].start();
-        }
-        for (Thread t : taquillas) {
-            t.join();
-        }
-        System.out.println("Recaudado: " + total + " € (esperado 200000 €)");
-    }
-}
-```
+| Para… | Se usa |
+|---|---|
+| Crear un hilo | `new Thread(() -> { ... })` o `new Thread(runnable, "nombre")` |
+| Arrancarlo | `hilo.start()` (no `run()`: eso no crea ningún hilo) |
+| Esperar a que termine | `hilo.join()` o, con límite, `hilo.join(2000)` |
+| Dormir | `Thread.sleep(ms)` (lanza `InterruptedException`) |
+| Pedirle que pare | `hilo.interrupt()` |
+| Hilo demonio | `hilo.setDaemon(true)`, **antes** de `start()` |
+| Nombre y estado | `Thread.currentThread().getName()`, `hilo.getState()`, `hilo.isAlive()` |
+| Proteger una sección crítica | `synchronized (cerrojo) { ... }` o un método `synchronized` |
+| Un contador seguro, sin cerrojos | `AtomicInteger`: `incrementAndGet()`, `addAndGet(n)`, `get()` |
+| Cerrojo a mano | `ReentrantLock`: `lock()` + `try` + `unlock()` en el `finally` |
+| No esperar si está ocupado | `tryLock()`, o con límite `tryLock(1, TimeUnit.SECONDS)` |
+| Respetar el orden de llegada | `new ReentrantLock(true)` |
+| Cola entre productores y consumidores | `new ArrayBlockingQueue<>(n)`: `put()` espera si está llena, `take()` espera si está vacía |
 
-```text
-Recaudado: 169740 € (esperado 200000 €)
-```
+!!! warning "Los errores más típicos"
+    - Llamar a `run()` en lugar de `start()`: no hay concurrencia.
+    - Imprimir el resultado sin hacer antes `join()` de los hilos.
+    - Que cada hilo tenga **su propio** cerrojo: no se excluyen entre sí.
+    - Proteger solo la resta y no la comprobación (`if (saldo >= cantidad)`): hay que proteger las dos juntas.
+    - Poner el `unlock()` fuera del `finally`.
+    - Mandar un solo `"FIN"` cuando hay varios consumidores.
+    - Coger dos cerrojos en orden distinto en cada hilo.
 
-Sale menos de lo esperado, y distinto en cada ejecución: `total += 5` es leer, sumar y escribir, y dos taquillas pueden leer el mismo valor.
+### 2.3 Ejercicios tipo de examen
 
-=== "Solución 1: synchronized"
+Estos son los tipos de ejercicio de hilos que hemos trabajado en el tema. En la prueba puede caer cualquiera de ellos, o una mezcla. Para cada uno tienes qué suelen pedir, el esqueleto de la solución y dónde practicarlo.
 
-    ```java
-    public class RecaudacionSync {
-        static int total = 0;
-        static final Object cerrojo = new Object();
+#### Tipo 1 · Lanzar varios hilos y esperarlos
 
-        public static void main(String[] args) throws InterruptedException {
-            Thread[] taquillas = new Thread[4];
-            for (int i = 0; i < 4; i++) {
-                taquillas[i] = new Thread(() -> {
-                    for (int j = 0; j < 10_000; j++) {
-                        synchronized (cerrojo) {            // un solo cerrojo para las cuatro taquillas
-                            total += 5;
-                        }
-                    }
-                });
-                taquillas[i].start();
-            }
-            for (Thread t : taquillas) {
-                t.join();
-            }
-            System.out.println("Recaudado: " + total + " € (esperado 200000 €)");
-        }
-    }
-    ```
-
-=== "Solución 2: AtomicInteger"
-
-    ```java
-    import java.util.concurrent.atomic.AtomicInteger;
-
-    public class RecaudacionAtomica {
-        static final AtomicInteger total = new AtomicInteger();
-
-        public static void main(String[] args) throws InterruptedException {
-            Thread[] taquillas = new Thread[4];
-            for (int i = 0; i < 4; i++) {
-                taquillas[i] = new Thread(() -> {
-                    for (int j = 0; j < 10_000; j++) {
-                        total.addAndGet(5);                 // sumar 5 en un solo paso
-                    }
-                });
-                taquillas[i].start();
-            }
-            for (Thread t : taquillas) {
-                t.join();
-            }
-            System.out.println("Recaudado: " + total.get() + " € (esperado 200000 €)");
-        }
-    }
-    ```
-
-```text
-Recaudado: 200000 € (esperado 200000 €)
-```
-
-#### P2 · La chuleta de patrones
-
-Si en la prueba te piden… escribe esto:
-
-**Lanzar varios hilos y esperarlos**
+**Suelen pedir:** repartir un trabajo entre varios hilos (descargas, corredores, cálculos), con nombre, y mostrar algo cuando **todos** han terminado.
 
 ```java
 Thread[] hilos = new Thread[4];
 for (int i = 0; i < 4; i++) {
-    hilos[i] = new Thread(() -> { /* trabajo */ });
-    hilos[i].start();                   // primero arrancar todos...
+    int id = i + 1;                                   // copia para usarla en la lambda
+    hilos[i] = new Thread(() -> {
+        // trabajo del hilo id
+    }, "Hilo-" + id);
+    hilos[i].start();                                 // primero arrancar todos...
 }
 for (Thread h : hilos) {
-    h.join();                           // ...y después esperarlos
+    h.join();                                         // ...y después esperarlos
 }
+System.out.println("Todos han terminado");
 ```
 
-**Proteger una sección crítica**
+**Practica con:** apartados 2 a 4, la [práctica guiada](../temas/tema-2/practica-guiada.md) y los primeros ejercicios del [boletín](../temas/tema-2/boletin.md).
+
+#### Tipo 2 · Predecir la salida
+
+**Suelen pedir:** un trozo de código y preguntar qué imprime y por qué: `start()` frente a `run()`, estados con `getState()`, qué pasa sin `join()`, hilos demonio, `interrupt()`.
 
 ```java
-static final Object cerrojo = new Object();       // UNO para todos los hilos
-
-synchronized (cerrojo) {
-    // comprobar y modificar el dato compartido
-}
+Thread h = new Thread(() -> System.out.println("hola"));
+System.out.println(h.getState());   // NEW
+h.start();
+h.join();
+System.out.println(h.getState());   // TERMINATED
 ```
 
-**Lock y tryLock**
+**Practica con:** apartados 3 y 4 y R3 de esta página.
+
+#### Tipo 3 · Detectar y arreglar una condición de carrera
+
+**Suelen pedir:** varios hilos que suman en un contador o modifican un saldo. Explicar por qué el resultado sale mal y arreglarlo **de dos formas**.
+
+```java
+// Forma 1: synchronized, con UN cerrojo para todos
+static final Object cerrojo = new Object();
+
+synchronized (cerrojo) {
+    total += 5;
+}
+
+// Forma 2: AtomicInteger (solo para una variable)
+static final AtomicInteger total = new AtomicInteger();
+
+total.addAndGet(5);
+```
+
+Si hay que **comprobar y luego modificar** (`if (aforo > 0) aforo--;`), las dos cosas van **juntas** dentro del `synchronized`: ahí `AtomicInteger` no basta.
+
+**Practica con:** apartados 6 a 8, el [taller práctico](../temas/tema-2/taller.md) y la parte 1 del [ejercicio de hilos](ejercicios-fundamentales.md).
+
+#### Tipo 4 · Lock y tryLock
+
+**Suelen pedir:** un recurso compartido (una sala, un cajero, una fotocopiadora) donde el hilo **no quiere esperar**, o solo quiere esperar un tiempo.
 
 ```java
 static final ReentrantLock cerrojo = new ReentrantLock();
 
-cerrojo.lock();                         // o: if (cerrojo.tryLock()) { ... } else { ... }
-try {
-    // sección crítica
-} finally {
-    cerrojo.unlock();                   // SIEMPRE en el finally
+if (cerrojo.tryLock(1, TimeUnit.SECONDS)) {          // o tryLock() para no esperar nada
+    try {
+        // usar el recurso
+    } finally {
+        cerrojo.unlock();                            // SIEMPRE en el finally
+    }
+} else {
+    // no lo ha conseguido: se va
 }
 ```
 
-**Productor-consumidor**
+**Practica con:** apartado 9 y su [ejercicio autoguiado](../temas/tema-2/09-lock.md#ejercicio-autoguiado-el-cajero-con-lock), y el bloque A del [boletín 2](../temas/tema-2/boletin-2.md).
+
+#### Tipo 5 · Productor-consumidor
+
+**Suelen pedir:** unos hilos que generan cosas (pedidos, documentos, lecturas) y otros que las procesan, con una cola de tamaño limitado. Los consumidores no saben cuántas llegarán.
 
 ```java
 BlockingQueue<String> cola = new ArrayBlockingQueue<>(3);
 
-// productor                            // consumidor
-cola.put(dato);                         while (true) {
-                                            String d = cola.take();
-                                            if (d.equals("FIN")) break;
-                                            // procesar d
-                                        }
+// Productor
+cola.put(dato);                                      // espera si la cola está llena
 
-// main: después de hacer join() de los productores
-cola.put("FIN");                        // un FIN por cada consumidor
+// Consumidor
+while (true) {
+    String d = cola.take();                          // espera si la cola está vacía
+    if (d.equals("FIN")) {
+        break;
+    }
+    // procesar d
+}
+
+// main: cuando han terminado TODOS los productores (después de sus join)
+cola.put("FIN");                                     // un "FIN" por cada consumidor
 ```
 
-**Evitar el interbloqueo**
+**Practica con:** apartado 10 y su [ejercicio autoguiado](../temas/tema-2/10-productor-consumidor.md#ejercicio-autoguiado-la-impresora-compartida), el bloque B del [boletín 2](../temas/tema-2/boletin-2.md) y R4 de esta página.
+
+#### Tipo 6 · Detectar y arreglar un interbloqueo
+
+**Suelen pedir:** un código con dos hilos y dos cerrojos que se queda colgado. Explicar quién tiene qué y quién espera a quién, y arreglarlo.
 
 ```java
-// TODOS los hilos cogen los cerrojos en el mismo orden: primero a, después b
+// Detectarlo sin que el programa se quede colgado
+hilo1.setDaemon(true);
+hilo2.setDaemon(true);
+hilo1.start();
+hilo2.start();
+hilo1.join(2000);
+hilo2.join(2000);
+if (hilo1.isAlive() && hilo2.isAlive()) {
+    System.out.println("¡Interbloqueo! " + hilo1.getState() + " " + hilo2.getState());
+}
+
+// Arreglarlo: TODOS los hilos cogen los cerrojos en el mismo orden
 synchronized (a) {
     synchronized (b) {
-        ...
+        // ...
     }
 }
 ```
 
-### 2.3 Por tu cuenta
+La otra solución es pedir el segundo cerrojo con `tryLock()` y, si no se consigue, soltar el primero y volver a intentarlo.
+
+**Practica con:** apartado 11 y su [ejercicio autoguiado](../temas/tema-2/11-interbloqueo.md#ejercicio-autoguiado-los-dos-robots), el bloque C del [boletín 2](../temas/tema-2/boletin-2.md) y R5 de esta página.
+
+### 2.4 Por tu cuenta
 
 #### R3 · Predice la salida ★
 
