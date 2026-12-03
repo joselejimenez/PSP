@@ -7,23 +7,27 @@ Dos ejercicios largos para preparar la prueba: uno de **procesos** y otro de **h
     - Cada parte tiene una **salida de ejemplo**. Los números que dependen del azar o del ordenador (PID, tiempos, orden de las líneas) cambiarán en tu ejecución; lo demás debe coincidir.
     - Ejecuta cada programa **varias veces**: un programa concurrente que sale bien una vez no está bien.
 
-## Ejercicio 1 · Procesos: la red de estaciones meteorológicas
+## Ejercicio 1 · Procesos: la liga de fútbol
 
-Una central recoge las temperaturas de varias estaciones. Cada estación se calcula en un **proceso hijo**, y la central (el padre) lanza los hijos, recoge sus resultados y controla que ninguno se quede colgado.
+La liga calcula la clasificación de cada equipo en un **proceso hijo**. El programa de la liga (el padre) lanza los hijos, recoge sus resultados y controla que ninguno se quede colgado.
 
-Vas a escribir tres programas: `Media` y `Lenta` (los hijos) y `Central` (el padre).
+Vas a escribir tres programas: `Equipo` y `PartidoLento` (los hijos) y `Liga` (el padre).
 
-### Parte A · El hijo `Media`
+### Parte A · El hijo `Equipo`
 
-`Media` recibe por argumentos el **nombre de la estación** y sus **temperaturas**, y calcula la media:
+`Equipo` recibe por argumentos el **nombre del equipo** y sus **resultados**. Cada resultado se escribe `golesPropios-golesRival`:
 
 ```text
-java Media Cadiz 18.5 19.0 21.5 17.0
+java Equipo Cadiz 2-1 0-0 1-3 2-2
 ```
 
-1. Escribe en la **salida estándar** la estación y la media con un decimal: `Cadiz 19.0`. Usa `System.out.printf(Locale.ROOT, "%s %.1f%n", estacion, media)` para que el decimal salga con punto.
-2. Si alguna temperatura no es un número, escribe en la **salida de errores** `Jerez: dato no valido 'abc'` y termina con código **1**.
-3. Si no recibe al menos la estación y una temperatura, escribe en la salida de errores cómo se usa y termina con código **2**.
+1. Calcula los **puntos** (victoria 3, empate 1, derrota 0), los **goles a favor** y los **goles en contra**, y escríbelos en la **salida estándar**:
+    ```text
+    Cadiz 5 puntos, 5 goles a favor, 6 en contra
+    ```
+    Pista: `"2-1".split("-")` devuelve `{"2", "1"}`.
+2. Si algún resultado está mal escrito (`3:1`, `x-1`…), escribe en la **salida de errores** `Betis: resultado no valido '3:1'` y termina con código **1**.
+3. Si no recibe al menos el equipo y un resultado, escribe en la salida de errores cómo se usa y termina con código **2**.
 
 Pruébalo desde la terminal con los tres casos y comprueba el código de salida con `echo $?` (Linux y macOS) o `echo %errorlevel%` (Windows).
 
@@ -32,22 +36,22 @@ Pruébalo desde la terminal con los tres casos y comprueba el código de salida 
 1. ¿Para qué sirve el **código de salida**? ¿Qué significa, por convenio, el código 0?
 2. ¿Por qué el error va a la salida de errores y el resultado a la salida estándar?
 
-### Parte B · La central lanza tres estaciones a la vez
+### Parte B · La liga calcula tres equipos a la vez
 
-`Central` tiene estos datos (el primer elemento de cada fila es la estación):
+`Liga` tiene estos datos (el primer elemento de cada fila es el equipo):
 
 ```java
-String[][] estaciones = {
-    {"Cadiz", "18.5", "19.0", "21.5", "17.0"},
-    {"Jerez", "22.0", "abc", "25.5"},
-    {"Sevilla", "27.0", "29.5", "31.0"}
+String[][] equipos = {
+    {"Cadiz", "2-1", "0-0", "1-3", "2-2"},
+    {"Betis", "1-0", "3:1", "2-2"},
+    {"Sevilla", "3-0", "1-1", "2-0"}
 };
 ```
 
 1. Lanza **los tres** hijos **a la vez** y guarda los `Process` en un array. Para montar el comando de cada uno, usa una lista:
     ```java
-    List<String> comando = new ArrayList<>(List.of("java", "-cp", cp, "Media"));
-    for (String dato : estaciones[i]) {
+    List<String> comando = new ArrayList<>(List.of("java", "-cp", cp, "Equipo"));
+    for (String dato : equipos[i]) {
         comando.add(dato);
     }
     hijos[i] = new ProcessBuilder(comando).start();
@@ -60,10 +64,10 @@ String[][] estaciones = {
 Salida de ejemplo:
 
 ```text
-Media de Cadiz 19.0
-Error (código 1): Jerez: dato no valido 'abc'
-Media de Sevilla 29.2
-Tiempo: 186 ms
+Cadiz 5 puntos, 5 goles a favor, 6 en contra
+Error (código 1): Betis: resultado no valido '3:1'
+Sevilla 7 puntos, 6 goles a favor, 1 en contra
+Tiempo: 213 ms
 ```
 
 **Preguntas de la parte B**
@@ -72,16 +76,16 @@ Tiempo: 186 ms
 2. ¿Por qué hay que leer la salida del hijo **antes** de `waitFor()`?
 3. Cambia el programa para que espere a cada hijo **justo después** de lanzarlo. ¿Tarda más o menos? ¿Por qué?
 
-### Parte C · Una estación que no responde
+### Parte C · Un partido que no responde
 
-1. Crea `Lenta`: escribe `Lenta: empiezo a medir...`, duerme **10 segundos** y escribe `Lenta: he terminado`.
-2. Desde la central, lánzala con `inheritIO()` y espérala **como mucho 3 segundos** con `waitFor(3, TimeUnit.SECONDS)`.
-3. Si no ha terminado, termínala con `destroy()`, espera a que muera y muestra si sigue viva con `isAlive()`.
+1. Crea `PartidoLento`: escribe `Partido: conectando con el estadio...`, duerme **10 segundos** y escribe `Partido: datos recibidos`.
+2. Desde la liga, lánzalo con `inheritIO()` y espéralo **como mucho 3 segundos** con `waitFor(3, TimeUnit.SECONDS)`.
+3. Si no ha terminado, termínalo con `destroy()`, espera a que muera y muestra si sigue vivo con `isAlive()`.
 
 ```text
-Lenta: empiezo a medir...
-La estación lenta no responde: la termino
-¿Sigue viva? false
+Partido: conectando con el estadio...
+El servidor del partido no responde: lo termino
+¿Sigue vivo? false
 ```
 
 **Preguntas de la parte C**
@@ -91,13 +95,13 @@ La estación lenta no responde: la termino
 
 ### Parte D · El PID del padre y del hijo
 
-1. Lanza `Media` para `Huelva` con las temperaturas `20` y `24`, con `inheritIO()`.
-2. Muestra el PID de la central (`ProcessHandle.current().pid()`) y el del hijo (`hijo.pid()`).
+1. Lanza `Equipo` para `Xerez` con los resultados `4-0` y `1-2`, con `inheritIO()`.
+2. Muestra el PID de la liga (`ProcessHandle.current().pid()`) y el del hijo (`hijo.pid()`).
 3. Espera a que termine y muestra su código de salida.
 
 ```text
-Central: mi PID es 845 y el del hijo es 939
-Huelva 22.0
+Liga: mi PID es 194 y el del hijo es 288
+Xerez 3 puntos, 5 goles a favor, 2 en contra
 El hijo ha terminado con código 0
 ```
 
@@ -105,7 +109,7 @@ El hijo ha terminado con código 0
 
 1. En la parte B, el ordenador tiene 2 núcleos y hay 3 hijos más el padre. ¿Se ejecutan todos en **paralelo**? ¿Son **concurrentes**?
 2. Mientras el padre está en `waitFor()`, ¿en qué estado está? ¿Usa la CPU?
-3. Cuatro procesos llegan a la cola de listos: Cádiz (llega en 0, ráfaga 4 ms), Jerez (en 1, 6 ms), Sevilla (en 2, 2 ms) y Huelva (en 3, 1 ms). Dibuja el diagrama de Gantt con **SJF no expropiativo** y con **Round Robin de quantum 2 ms**, y calcula la espera media de cada uno.
+3. Cuatro procesos llegan a la cola de listos: Cádiz (llega en 0, ráfaga 4 ms), Betis (en 1, 6 ms), Sevilla (en 2, 2 ms) y Xerez (en 3, 1 ms). Dibuja el diagrama de Gantt con **SJF no expropiativo** y con **Round Robin de quantum 2 ms**, y calcula la espera media de cada uno.
 
 ## Ejercicio 2 · Hilos: el festival de música
 
@@ -216,44 +220,57 @@ Para la prueba de sonido, el técnico de **sonido** coge primero la **mesa de me
     **Parte A**
 
     ```java
-    import java.util.Locale;
-
-    public class Media {
+    public class Equipo {
         public static void main(String[] args) {
-            // A.3 Sin temperaturas: código 2
+            // A.3 Sin resultados: código 2
             if (args.length < 2) {
-                System.err.println("Uso: java Media <estacion> <temp1> <temp2> ...");
+                System.err.println("Uso: java Equipo <equipo> <resultado1> <resultado2> ...");
                 System.exit(2);
             }
-            String estacion = args[0];
-            double suma = 0;
+            String equipo = args[0];
+            int puntos = 0;
+            int aFavor = 0;
+            int enContra = 0;
+
             for (int i = 1; i < args.length; i++) {
+                String[] partes = args[i].split("-");          // "3-1" -> {"3", "1"}
                 try {
-                    suma += Double.parseDouble(args[i]);
+                    if (partes.length != 2) {
+                        throw new NumberFormatException();
+                    }
+                    int mios = Integer.parseInt(partes[0]);
+                    int suyos = Integer.parseInt(partes[1]);
+                    aFavor += mios;
+                    enContra += suyos;
+                    if (mios > suyos) {
+                        puntos += 3;                            // victoria
+                    } else if (mios == suyos) {
+                        puntos += 1;                            // empate
+                    }
                 } catch (NumberFormatException e) {
-                    // A.2 Dato no válido: aviso por la salida de errores y código 1
-                    System.err.println(estacion + ": dato no valido '" + args[i] + "'");
+                    // A.2 Resultado mal escrito: aviso por la salida de errores y código 1
+                    System.err.println(equipo + ": resultado no valido '" + args[i] + "'");
                     System.exit(1);
                 }
             }
             // A.1 El resultado, por la salida estándar
-            double media = suma / (args.length - 1);
-            System.out.printf(Locale.ROOT, "%s %.1f%n", estacion, media);
+            System.out.println(equipo + " " + puntos + " puntos, " + aFavor + " goles a favor, " + enContra + " en contra");
         }
     }
     ```
 
     **1.** Para que el padre sepa si el hijo ha ido bien sin tener que leer nada. Por convenio, **0** significa que todo ha ido bien y cualquier otro número, un error.
+
     **2.** Así el padre puede tratarlos por separado: lee el resultado con `inputReader()` y el error con `errorReader()`, sin mezclarlos.
 
     **Partes B, C y D**
 
     ```java
-    public class Lenta {
+    public class PartidoLento {
         public static void main(String[] args) throws InterruptedException {
-            System.out.println("Lenta: empiezo a medir...");
+            System.out.println("Partido: conectando con el estadio...");
             Thread.sleep(10_000);
-            System.out.println("Lenta: he terminado");
+            System.out.println("Partido: datos recibidos");
         }
     }
     ```
@@ -265,7 +282,7 @@ Para la prueba de sonido, el técnico de **sonido** coge primero la **mesa de me
     import java.util.List;
     import java.util.concurrent.TimeUnit;
 
-    public class Central {
+    public class Liga {
         static String cp = System.getProperty("java.class.path");
 
         public static void main(String[] args) throws IOException, InterruptedException {
@@ -274,21 +291,21 @@ Para la prueba de sonido, el técnico de **sonido** coge primero la **mesa de me
             parteD();
         }
 
-        // ---------- Parte B: tres estaciones a la vez ----------
+        // ---------- Parte B: tres equipos a la vez ----------
         static void parteB() throws IOException, InterruptedException {
-            String[][] estaciones = {
-                {"Cadiz", "18.5", "19.0", "21.5", "17.0"},
-                {"Jerez", "22.0", "abc", "25.5"},
-                {"Sevilla", "27.0", "29.5", "31.0"}
+            String[][] equipos = {
+                {"Cadiz", "2-1", "0-0", "1-3", "2-2"},
+                {"Betis", "1-0", "3:1", "2-2"},
+                {"Sevilla", "3-0", "1-1", "2-0"}
             };
             long inicio = System.nanoTime();
 
             // B.1 Lanzar los tres a la vez
-            Process[] hijos = new Process[estaciones.length];
-            for (int i = 0; i < estaciones.length; i++) {
-                List<String> comando = new ArrayList<>(List.of("java", "-cp", cp, "Media"));
-                for (String dato : estaciones[i]) {
-                    comando.add(dato);                              // la estación y sus temperaturas
+            Process[] hijos = new Process[equipos.length];
+            for (int i = 0; i < equipos.length; i++) {
+                List<String> comando = new ArrayList<>(List.of("java", "-cp", cp, "Equipo"));
+                for (String dato : equipos[i]) {
+                    comando.add(dato);                              // el equipo y sus resultados
                 }
                 hijos[i] = new ProcessBuilder(comando).start();
             }
@@ -305,7 +322,7 @@ Para la prueba de sonido, el técnico de **sonido** coge primero la **mesa de me
                 }
                 int codigo = hijos[i].waitFor();                    // después de leer
                 if (codigo == 0) {
-                    System.out.println("Media de " + resultado);
+                    System.out.println(resultado);
                 } else {
                     System.out.println("Error (código " + codigo + "): " + error);
                 }
@@ -315,26 +332,26 @@ Para la prueba de sonido, el técnico de **sonido** coge primero la **mesa de me
             System.out.println("Tiempo: " + (System.nanoTime() - inicio) / 1_000_000 + " ms");
         }
 
-        // ---------- Parte C: una estación que no responde ----------
+        // ---------- Parte C: un partido que no responde ----------
         static void parteC() throws IOException, InterruptedException {
-            Process lenta = new ProcessBuilder("java", "-cp", cp, "Lenta").inheritIO().start();
-            boolean terminada = lenta.waitFor(3, TimeUnit.SECONDS);
-            if (terminada) {
-                System.out.println("La estación lenta terminó con código " + lenta.exitValue());
+            Process lento = new ProcessBuilder("java", "-cp", cp, "PartidoLento").inheritIO().start();
+            boolean terminado = lento.waitFor(3, TimeUnit.SECONDS);
+            if (terminado) {
+                System.out.println("El partido terminó con código " + lento.exitValue());
             } else {
-                System.out.println("La estación lenta no responde: la termino");
-                lenta.destroy();
-                lenta.waitFor();
-                System.out.println("¿Sigue viva? " + lenta.isAlive());
+                System.out.println("El servidor del partido no responde: lo termino");
+                lento.destroy();
+                lento.waitFor();
+                System.out.println("¿Sigue vivo? " + lento.isAlive());
             }
         }
 
         // ---------- Parte D: ver la salida del hijo en la consola ----------
         static void parteD() throws IOException, InterruptedException {
-            Process hijo = new ProcessBuilder("java", "-cp", cp, "Media", "Huelva", "20", "24")
+            Process hijo = new ProcessBuilder("java", "-cp", cp, "Equipo", "Xerez", "4-0", "1-2")
                     .inheritIO()
                     .start();
-            System.out.println("Central: mi PID es " + ProcessHandle.current().pid()
+            System.out.println("Liga: mi PID es " + ProcessHandle.current().pid()
                     + " y el del hijo es " + hijo.pid());
             int codigo = hijo.waitFor();
             System.out.println("El hijo ha terminado con código " + codigo);
@@ -344,22 +361,27 @@ Para la prueba de sonido, el técnico de **sonido** coge primero la **mesa de me
 
     **Preguntas de la parte B**
 
-    **1.** Porque Java busca un programa con el nombre exacto del primer elemento. Con una sola cadena buscaría un programa llamado `java -cp . Media Cadiz…`, que no existe.
+    **1.** Porque Java busca un programa con el nombre exacto del primer elemento. Con una sola cadena buscaría un programa llamado `java -cp . Equipo Cadiz…`, que no existe.
+
     **2.** Porque la tubería entre padre e hijo tiene un tamaño limitado. Si el hijo escribe mucho y nadie lee, se bloquea; si a la vez el padre está en `waitFor()`, ninguno avanza.
+
     **3.** Tarda más: cada hijo empieza cuando ha terminado el anterior, así que los tiempos se suman. Lanzándolos todos a la vez, trabajan de forma concurrente.
 
     **Preguntas de la parte C**
 
     **1.** `waitFor(3, TimeUnit.SECONDS)` devuelve un `boolean`: `true` si el hijo terminó a tiempo y `false` si no. `waitFor()` espera lo que haga falta y devuelve el **código de salida**.
+
     **2.** Hace que el hijo use la misma consola que el padre: lo que escribe sale directamente en pantalla. No hay que leerlo porque no pasa por el padre.
 
     **Parte E**
 
     **1.** En **paralelo** solo pueden ejecutarse 2 a la vez, uno por núcleo. Pero todos son **concurrentes**: el sistema los va turnando y todos avanzan.
-    **2.** Está **bloqueado** (en espera): no usa la CPU hasta que el hijo termina. Entonces pasa a **listo**.
-    **3.** **SJF no expropiativo:** Cádiz 0–4, Huelva 4–5, Sevilla 5–7, Jerez 7–13. Esperas: Cádiz 0, Jerez 6, Sevilla 3, Huelva 1. **Media: 2,5 ms.**
 
-    **Round Robin (q = 2):** Cádiz 0–2, Jerez 2–4, Sevilla 4–6, Cádiz 6–8, Huelva 8–9, Jerez 9–13. Esperas: Cádiz 4, Jerez 6, Sevilla 2, Huelva 5. **Media: 4,25 ms.**
+    **2.** Está **bloqueado** (en espera): no usa la CPU hasta que el hijo termina. Entonces pasa a **listo**.
+
+    **3.** **SJF no expropiativo:** Cádiz 0–4, Xerez 4–5, Sevilla 5–7, Betis 7–13. Esperas: Cádiz 0, Betis 6, Sevilla 3, Xerez 1. **Media: 2,5 ms.**
+
+    **Round Robin (q = 2):** Cádiz 0–2, Betis 2–4, Sevilla 4–6, Cádiz 6–8, Xerez 8–9, Betis 9–13. Esperas: Cádiz 4, Betis 6, Sevilla 2, Xerez 5. **Media: 4,25 ms.**
 
 ??? quote "Ejercicio 2"
     **Parte 1 · La venta de entradas**
