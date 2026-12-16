@@ -23,6 +23,7 @@ Clase los **miércoles, 3 horas**. La prueba de la 1.ª evaluación es el **9 de
 | 25 nov | Tema 2 | `Lock`, productor-consumidor con `BlockingQueue` e interbloqueo. Comienzo del [taller 2](temas/tema-2/taller-2.md) y del [boletín 2](temas/tema-2/boletin-2.md). |
 | 2 dic | Temas 1 y 2 | Clase de repaso (2 h). Primera hora: Tema 2, patrones clave y trabajo en el boletín 2. Segunda hora: Tema 1, planificación y `ProcessBuilder`. Material: [repaso para la prueba](repaso/index.md). |
 | 9 dic | — | Prueba de la 1.ª evaluación: Temas 1 y 2. La parte práctica cuenta como práctica evaluable del Tema 2. **Entrega del boletín 2 completo antes de la prueba.** |
+| 16 dic | Tema 3 | Comienzo del Tema 3: [protocolos, capas y puertos](temas/tema-3/01-protocolos.md), [comunicación entre aplicaciones](temas/tema-3/02-cliente-servidor.md) y [direcciones IP en Java](temas/tema-3/03-direcciones-ip.md). |
 
 !!! info "Qué entra en la prueba"
     - **Tema 1** completo.
@@ -30,4 +31,4 @@ Clase los **miércoles, 3 horas**. La prueba de la 1.ª evaluación es el **9 de
     - El apartado 5 (ejecutores e hilos virtuales) **no entra**: se verá en la 2.ª evaluación con el Tema 3.
 
 !!! note
-    El Tema 3 completo (redes, sockets, servidor multihilo, UDP, servicios REST y cliente HTTP) y los semáforos se trabajan al comienzo de la 2.ª evaluación.
+    En enero se sigue con el Tema 3: sockets TCP, servidor multihilo (con hilos virtuales y semáforos), UDP y servicios web con HTTP.

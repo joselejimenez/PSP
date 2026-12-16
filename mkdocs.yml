@@ -40,7 +40,8 @@ extra:
     - temas/tema-2/practica.md     # Práctica evaluable del Tema 2
     - temas/tema-2/taller-2-soluciones.md # Soluciones del taller 2: publicar después de la clase
     - temas/tema-2/boletin-2-soluciones.md # Soluciones del boletín 2: publicar después de corregirlo
-    - temas/tema-3                 # Tema 3 completo
+    - temas/tema-3/boletin.md      # Boletín del Tema 3
+    - temas/tema-3/practica.md     # Práctica evaluable del Tema 3
 
 extra_css:
   - assets/stylesheets/psp.css
@@ -118,6 +119,9 @@ nav:
       - "Boletín 2: soluciones": temas/tema-2/boletin-2-soluciones.md
       - Práctica evaluable: temas/tema-2/practica.md
   - Tema 3. Comunicaciones en red:
-      - Contenidos: temas/tema-3/index.md
+      - Presentación: temas/tema-3/index.md
+      - 1. Protocolos, capas y puertos: temas/tema-3/01-protocolos.md
+      - 2. Comunicación entre aplicaciones: temas/tema-3/02-cliente-servidor.md
+      - 3. Direcciones IP e interfaces de red: temas/tema-3/03-direcciones-ip.md
       - Boletín de ejercicios: temas/tema-3/boletin.md
       - Práctica evaluable: temas/tema-3/practica.md
