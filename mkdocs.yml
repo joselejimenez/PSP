@@ -40,6 +40,7 @@ extra:
     - temas/tema-2/practica.md     # Práctica evaluable del Tema 2
     - temas/tema-2/taller-2-soluciones.md # Soluciones del taller 2: publicar después de la clase
     - temas/tema-2/boletin-2-soluciones.md # Soluciones del boletín 2: publicar después de corregirlo
+    - repaso/arregla-el-examen-solucion.md # Solución de la práctica guiada del examen
     - temas/tema-3/boletin.md      # Boletín del Tema 3
     - temas/tema-3/practica.md     # Práctica evaluable del Tema 3
 
@@ -71,6 +72,8 @@ nav:
   - Repaso para la prueba:
       - Preguntas y ejercicios: repaso/index.md
       - Ejercicios fundamentales de repaso: repaso/ejercicios-fundamentales.md
+      - "Práctica guiada: arregla el examen": repaso/arregla-el-examen.md
+      - "Arregla el examen: solución": repaso/arregla-el-examen-solucion.md
   - RA y criterios: ra-ce.md
   - Tema 0. Repaso de Java:
     - Presentación: temas/tema-0/index.md
