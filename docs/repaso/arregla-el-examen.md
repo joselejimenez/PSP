@@ -2,8 +2,13 @@
 
 Vamos a rehacer la parte práctica del examen del 9 de diciembre, pero de otra forma: **no empiezas de cero**. Te damos el examen ya resuelto… y **roto**. Tiene los errores que más se vieron en las entregas. Tu trabajo es de detective: ejecutar, observar qué falla, entender por qué y arreglarlo.
 
+!!! success "Descarga el código"
+    **[Descarga aquí todos los ficheros (arregla-el-examen.zip)](descargas/arregla-el-examen.zip)**. Descomprímelo y abre la carpeta `arregla-el-examen` en VS Code: dentro tienes `ejercicio1` y `ejercicio2`, cada uno con sus ficheros. Ejecuta `PrepararAsignaturas` y `Apuntes` desde la misma carpeta: en VS Code, la carpeta que tengas abierta. `Apuntes` muestra al empezar cuál es.
+
+    También puedes copiar cada fichero desde los desplegables de cada ejercicio, con el botón de copiar de la esquina.
+
 !!! info "Cómo trabajar"
-    - Crea una carpeta nueva (o un proyecto nuevo en VS Code) y copia ahí los ficheros de cada ejercicio. No llevan `package`: si los pones dentro de una carpeta de paquete, añade tú la línea `package`.
+    - Los ficheros no llevan `package`: si los pones dentro de una carpeta de paquete, añade tú la línea `package`.
     - Sigue los pasos **en orden**. En cada uno: ejecuta, mira el **síntoma**, intenta explicarlo y arréglalo. Si te atascas, abre la **pista**.
     - Cambia **solo** lo que haga falta para arreglar cada error. No reescribas el programa entero.
     - Ejecuta varias veces después de cada arreglo: con hilos, que salga bien una vez no basta.
