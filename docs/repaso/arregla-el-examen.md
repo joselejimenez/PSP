@@ -485,7 +485,235 @@ Ejecuta **cinco veces** y comprueba en todas:
 3. **Cada reponedor, lo suyo.** Cuenta cuántas cajas coloca cada reponedor con un `int[] porReponedor` y muéstralo en el resumen. ¿Hace falta sincronizar ese array? ¿Por qué?
 4. **Apuntes al día, en paralelo de verdad.** En el ejercicio 1, mide el tiempo si esperas a cada revisión justo después de lanzarla, en vez de lanzarlas todas antes. ¿Se nota? ¿Por qué con la copia de seguridad sí se nota tanto?
 
-<!-- si-visible: repaso/arregla-el-examen-solucion.md -->
-!!! success "Soluciones"
-    Las versiones arregladas, con la explicación de cada error, están en [Arregla el examen: solución](arregla-el-examen-solucion.md).
-<!-- fin -->
+## Soluciones
+
+Ábrelas solo cuando hayas terminado, para comparar.
+
+??? success "Ejercicio 1 · Mis apuntes"
+    | Paso | Síntoma | Error | Arreglo |
+    |---|---|---|---|
+    | 1 | `Stream closed` | El error se lee con `inputReader()` en vez de `errorReader()` | Leer el error con `errorReader()` |
+    | 2 | No se ve el listado | Falta `inheritIO()` | `new ProcessBuilder(listar("asignaturas")).inheritIO().start()` |
+    | 3 | `ad` sale al día con un solo PDF | Cuenta todas las líneas, no solo los `.pdf` | Contar solo las que terminan en `.pdf` |
+    | 4 | Tarda 8 segundos | La copia se lanza al final y se espera sin límite | Lanzarla antes de leer las revisiones y esperar con `waitFor(2, TimeUnit.SECONDS)` |
+    | 5 | `¿Sigue viva? true` | `destroy()` sin esperar a que muera | `waitFor` después de `destroy()` y, si no basta, `destroyForcibly()` |
+
+    El programa arreglado:
+
+    ```java
+    import java.io.BufferedReader;
+    import java.io.IOException;
+    import java.util.ArrayList;
+    import java.util.List;
+    import java.util.concurrent.TimeUnit;
+
+    public class Apuntes {
+        static final String[] ASIGNATURAS = {"psp", "ad", "di", "eie"};
+        static final boolean WINDOWS = System.getProperty("os.name").toLowerCase().contains("win");
+
+        // ----- Métodos de la plantilla (no hace falta tocarlos) -----
+
+        // Comando que lista una carpeta: dir /b en Windows, ls en Linux y macOS
+        static List<String> listar(String carpeta) {
+            List<String> comando = new ArrayList<>();
+            if (WINDOWS) {
+                comando.addAll(List.of("cmd", "/c", "dir", "/b", carpeta.replace("/", "\\")));
+            } else {
+                comando.addAll(List.of("ls", carpeta));
+            }
+            return comando;
+        }
+
+        // Comando que duerme unos segundos
+        static List<String> dormir(int segundos) {
+            if (WINDOWS) {
+                return List.of("powershell", "-Command", "Start-Sleep " + segundos);
+            }
+            return List.of("sleep", String.valueOf(segundos));
+        }
+
+        // ----- El programa -----
+
+        public static void main(String[] args) throws IOException, InterruptedException {
+            long inicio = System.nanoTime();
+
+            // 1. Carpeta de trabajo y contenido de asignaturas, tal como lo muestra el sistema
+            System.out.println("Carpeta de trabajo: " + System.getProperty("user.dir"));
+            Process lista = new ProcessBuilder(listar("asignaturas")).inheritIO().start();
+            System.out.println("(código " + lista.waitFor() + ")");
+
+            // 2. Lanzar TODO antes de leer nada: la copia y una revisión por asignatura
+            Process copia = new ProcessBuilder(dormir(8)).start();
+            System.out.println("PID del programa: " + ProcessHandle.current().pid() + " · PID de la copia: " + copia.pid());
+
+            Process[] revisiones = new Process[ASIGNATURAS.length];
+            for (int i = 0; i < ASIGNATURAS.length; i++) {
+                revisiones[i] = new ProcessBuilder(listar("asignaturas/" + ASIGNATURAS[i])).start();
+            }
+
+            // 3. Recoger cada revisión
+            int alDia = 0, atrasadas = 0, errores = 0;
+            for (int i = 0; i < revisiones.length; i++) {
+                int pdfs = 0;
+                try (BufferedReader br = revisiones[i].inputReader()) {
+                    String linea;
+                    while ((linea = br.readLine()) != null) {
+                        if (linea.toLowerCase().endsWith(".pdf")) {
+                            pdfs++;
+                        }
+                    }
+                }
+                String error;
+                try (BufferedReader br = revisiones[i].errorReader()) {
+                    error = br.readLine();
+                }
+                int codigo = revisiones[i].waitFor();
+                if (codigo != 0) {
+                    System.out.println(ASIGNATURAS[i] + ": ERROR (código " + codigo + ") " + error);
+                    errores++;
+                } else if (pdfs >= 2) {
+                    System.out.println(ASIGNATURAS[i] + ": al día (" + pdfs + " .pdf)");
+                    alDia++;
+                } else {
+                    System.out.println(ASIGNATURAS[i] + ": atrasada (" + pdfs + " .pdf)");
+                    atrasadas++;
+                }
+            }
+
+            // 4. La copia: 2 segundos más como máximo
+            if (copia.waitFor(2, TimeUnit.SECONDS)) {
+                System.out.println("La copia ha terminado con código " + copia.exitValue());
+            } else {
+                copia.destroy();
+                if (!copia.waitFor(2, TimeUnit.SECONDS)) {
+                    copia.destroyForcibly();
+                    copia.waitFor();
+                }
+                System.out.println("La copia tarda demasiado: la cancelo. ¿Sigue viva? " + copia.isAlive());
+            }
+
+            long ms = (System.nanoTime() - inicio) / 1_000_000;
+            System.out.println("Al día: " + alDia + " · Atrasadas: " + atrasadas + " · Errores: " + errores + " · Tiempo: " + ms + " ms");
+        }
+    }
+    ```
+
+??? success "Ejercicio 2 · El supermercado"
+    | Paso | Síntoma | Error | Arreglo |
+    |---|---|---|---|
+    | 1 | `NullPointerException` | `poll()` en vez de `take()` | `take()`, que espera si el almacén está vacío |
+    | 2 | No termina | Un solo `FIN` para tres reponedores | Un `FIN` por reponedor, después de los `join()` de los camiones |
+    | 3 | `Cajas repetidas` mayor que 0 | `get()` e `incrementAndGet()` por separado | `getAndIncrement()` |
+    | 4 | Casi todas las cajas suben por la escalera | `return` sin `unlock()` | `unlock()` en un `finally` |
+    | 5 | Nunca sale «[Pantalla] apagada» | La pantalla es un hilo demonio | Sin demonio; `interrupt()` y `join()` antes del resumen |
+
+    El programa arreglado (`Pantalla.java` y `Caja.java` no cambian):
+
+    ```java
+    import java.util.concurrent.ArrayBlockingQueue;
+    import java.util.concurrent.BlockingQueue;
+    import java.util.concurrent.TimeUnit;
+    import java.util.concurrent.atomic.AtomicInteger;
+    import java.util.concurrent.locks.ReentrantLock;
+
+    public class Supermercado {
+        static final int PESO_MAXIMO = 25;
+        static final int ESPERA_MAXIMA_MS = 60;
+        static final Caja FIN = new Caja(-1);                       // aviso de fin
+
+        static final BlockingQueue<Caja> almacen = new ArrayBlockingQueue<>(6);
+        static final AtomicInteger siguiente = new AtomicInteger(1);
+        static final AtomicInteger descargadas = new AtomicInteger();
+        static final AtomicInteger colocadas = new AtomicInteger();
+        static final AtomicInteger rechazadas = new AtomicInteger();
+        static final AtomicInteger kgColocados = new AtomicInteger();
+
+        static final ReentrantLock montacargas = new ReentrantLock();
+        static final AtomicInteger porMontacargas = new AtomicInteger();
+        static final AtomicInteger porEscalera = new AtomicInteger();
+
+        // ----- Apartado 1: camiones (productores) -----
+        static void descargar() {
+            try {
+                for (int i = 0; i < 15; i++) {
+                    Caja caja = new Caja(siguiente.getAndIncrement());   // número único en un solo paso
+                    almacen.put(caja);                                   // espera si el almacén está lleno
+                    descargadas.incrementAndGet();
+                    Thread.sleep(20);
+                }
+            } catch (InterruptedException e) {
+                return;
+            }
+        }
+
+        // ----- Apartado 1: reponedores (consumidores) -----
+        static void reponer() {
+            try {
+                while (true) {
+                    Caja caja = almacen.take();                          // espera si está vacío
+                    if (caja == FIN) {
+                        break;
+                    }
+                    if (caja.getPeso() > PESO_MAXIMO) {
+                        rechazadas.incrementAndGet();
+                    } else {
+                        subir(caja);                                     // apartado 2
+                        Thread.sleep(caja.isRefrigerada() ? 20 : 40);
+                        colocadas.incrementAndGet();
+                        kgColocados.addAndGet(caja.getPeso());
+                    }
+                }
+            } catch (InterruptedException e) {
+                return;
+            }
+        }
+
+        // ----- Apartado 2: el montacargas -----
+        static void subir(Caja caja) throws InterruptedException {
+            if (montacargas.tryLock(ESPERA_MAXIMA_MS, TimeUnit.MILLISECONDS)) {
+                try {
+                    Thread.sleep(30);
+                    porMontacargas.incrementAndGet();
+                } finally {
+                    montacargas.unlock();                                // SIEMPRE en el finally
+                }
+            } else {
+                Thread.sleep(50);                                        // por la escalera
+                porEscalera.incrementAndGet();
+            }
+        }
+
+        public static void main(String[] args) throws InterruptedException {
+            Thread[] camiones = new Thread[3];
+            Thread[] reponedores = new Thread[3];
+            for (int i = 0; i < 3; i++) {
+                camiones[i] = new Thread(Supermercado::descargar, "Camion-" + (i + 1));
+                reponedores[i] = new Thread(Supermercado::reponer, "Reponedor-" + (i + 1));
+            }
+
+            // ----- Apartado 3: la pantalla (no es demonio) -----
+            Thread pantalla = new Thread(new Pantalla(reponedores), "Pantalla");
+            pantalla.start();
+
+            for (Thread c : camiones) c.start();
+            for (Thread r : reponedores) r.start();
+
+            for (Thread c : camiones) c.join();                          // los camiones han terminado...
+            for (int i = 0; i < 3; i++) {
+                almacen.put(FIN);                                        // ...un FIN por reponedor
+            }
+            for (Thread r : reponedores) r.join();
+
+            pantalla.interrupt();                                        // apagar la pantalla
+            pantalla.join();
+
+            System.out.println("Descargadas " + descargadas.get() + " · Colocadas " + colocadas.get()
+                    + " · Rechazadas " + rechazadas.get() + " · Kg colocados " + kgColocados.get());
+            System.out.println("Cuadra: " + (descargadas.get() == colocadas.get() + rechazadas.get() ? "sí" : "no"));
+            System.out.println("Por montacargas: " + porMontacargas.get() + " · Por escalera: " + porEscalera.get());
+            System.out.println("Cajas repetidas: " + Caja.getRepetidas());
+        }
+    }
+    ```
+
+    **Retos.** (1) Con 10 ms muchas más cajas suben por la escalera; con 100 ms siempre da tiempo a que se libere el montacargas, que tarda 30 ms. (2) Un camión con el almacén lleno está en `WAITING`, dentro de `put()`. (3) No hace falta sincronizar `porReponedor`: cada reponedor solo escribe en su posición. (4) Con `ls`/`dir` apenas se nota; con la copia de 8 segundos, sí.
