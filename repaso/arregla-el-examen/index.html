@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://joselejimenez.github.io/PSP/repaso/arregla-el-examen/">
       
       
-        <link rel="prev" href="../ejercicios-fundamentales/">
+        <link rel="prev" href="../guia-examen/">
       
       
         <link rel="next" href="../../ra-ce/">
@@ -577,6 +577,34 @@
     
   
     Ejercicios fundamentales de repaso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guia-examen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía de resolución del examen
   
 
     
@@ -2579,6 +2607,10 @@
 
 <h1 id="practica-guiada-arregla-el-examen">Práctica guiada: arregla el examen<a class="headerlink" href="#practica-guiada-arregla-el-examen" title="Permanent link">&para;</a></h1>
 <p>Vamos a rehacer la parte práctica del examen del 9 de diciembre, pero de otra forma: <strong>no empiezas de cero</strong>. Te damos el examen ya resuelto… y <strong>roto</strong>. Tiene los errores que más se vieron en las entregas. Tu trabajo es de detective: ejecutar, observar qué falla, entender por qué y arreglarlo.</p>
+<div class="admonition tip">
+<p class="admonition-title">Antes de empezar</p>
+<p>Si no tienes clara la lógica del examen, lee primero la <a href="../guia-examen/">guía de resolución del examen</a>: explica paso a paso qué había que hacer y por qué.</p>
+</div>
 <div class="admonition success">
 <p class="admonition-title">Descarga el código</p>
 <p><strong><a href="../descargas/arregla-el-examen.zip">Descarga aquí todos los ficheros (arregla-el-examen.zip)</a></strong>. Descomprímelo y abre la carpeta <code>arregla-el-examen</code> en VS Code: dentro tienes <code>ejercicio1</code> y <code>ejercicio2</code>, cada uno con sus ficheros. Ejecuta <code>PrepararAsignaturas</code> y <code>Apuntes</code> desde la misma carpeta: en VS Code, la carpeta que tengas abierta. <code>Apuntes</code> muestra al empezar cuál es.</p>
@@ -2785,10 +2817,10 @@
 </details>
 <h3 id="paso-6-comprueba">Paso 6 · Comprueba<a class="headerlink" href="#paso-6-comprueba" title="Permanent link">&para;</a></h3>
 <p>Compara tu salida con la del paso 0, línea a línea. Comprueba también los tres requisitos:</p>
-<ul>
-<li>[ ] Todos los procesos (revisiones y copia) se lanzan antes de leer ninguno.</li>
-<li>[ ] Funciona en Windows, Linux y macOS (solo usa los métodos <code>listar</code> y <code>dormir</code>).</li>
-<li>[ ] No queda ningún hijo vivo al terminar.</li>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Todos los procesos (revisiones y copia) se lanzan antes de leer ninguno.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Funciona en Windows, Linux y macOS (solo usa los métodos <code>listar</code> y <code>dormir</code>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> No queda ningún hijo vivo al terminar.</li>
 </ul>
 <h2 id="ejercicio-2-hilos-el-supermercado">Ejercicio 2 · Hilos: el supermercado<a class="headerlink" href="#ejercicio-2-hilos-el-supermercado" title="Permanent link">&para;</a></h2>
 <p>Recuerda el enunciado: 3 camiones descargan 15 cajas cada uno (numeradas de forma única y seguida desde 1) en un almacén donde caben 6; 3 reponedores las sacan, rechazan las de más de <code>PESO_MAXIMO</code> y colocan las demás. Para colocarlas hay que subirlas: por el <strong>montacargas</strong> (uno a la vez, 30 ms), o por la <strong>escalera</strong> (50 ms) si llevan más de <code>ESPERA_MAXIMA_MS</code> esperando. Una <strong>pantalla</strong>, que no es demonio, muestra cada 100 ms el almacén y el estado de cada reponedor, y al final se apaga de forma ordenada.</p>
@@ -3016,12 +3048,12 @@
 </details>
 <h3 id="paso-6-comprueba_1">Paso 6 · Comprueba<a class="headerlink" href="#paso-6-comprueba_1" title="Permanent link">&para;</a></h3>
 <p>Ejecuta <strong>cinco veces</strong> y comprueba en todas:</p>
-<ul>
-<li>[ ] Termina solo.</li>
-<li>[ ] <code>Descargadas 45 · Colocadas 38 · Rechazadas 7 · Kg colocados 494</code> y <code>Cuadra: sí</code>.</li>
-<li>[ ] <code>Cajas repetidas: 0</code>.</li>
-<li>[ ] Casi todas las cajas suben por el montacargas, y X + Y = 38.</li>
-<li>[ ] Sale <code>[Pantalla] apagada</code> <strong>antes</strong> del resumen.</li>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Termina solo.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>Descargadas 45 · Colocadas 38 · Rechazadas 7 · Kg colocados 494</code> y <code>Cuadra: sí</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>Cajas repetidas: 0</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Casi todas las cajas suben por el montacargas, y X + Y = 38.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Sale <code>[Pantalla] apagada</code> <strong>antes</strong> del resumen.</li>
 </ul>
 <h2 id="retos-para-quien-aprobo-o-termina-antes">Retos (para quien aprobó o termina antes)<a class="headerlink" href="#retos-para-quien-aprobo-o-termina-antes" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3361,7 +3393,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Pie" >
         
           
-          <a href="../ejercicios-fundamentales/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Ejercicios fundamentales de repaso">
+          <a href="../guia-examen/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Guía de resolución del examen">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -3371,7 +3403,7 @@
                 Anterior
               </span>
               <div class="md-ellipsis">
-                Ejercicios fundamentales de repaso
+                Guía de resolución del examen
               </div>
             </div>
           </a>
