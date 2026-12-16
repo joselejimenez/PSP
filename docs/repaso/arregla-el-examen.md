@@ -2,6 +2,9 @@
 
 Vamos a rehacer la parte práctica del examen del 9 de diciembre, pero de otra forma: **no empiezas de cero**. Te damos el examen ya resuelto… y **roto**. Tiene los errores que más se vieron en las entregas. Tu trabajo es de detective: ejecutar, observar qué falla, entender por qué y arreglarlo.
 
+!!! tip "Antes de empezar"
+    Si no tienes clara la lógica del examen, lee primero la [guía de resolución del examen](guia-examen.md): explica paso a paso qué había que hacer y por qué.
+
 !!! success "Descarga el código"
     **[Descarga aquí todos los ficheros (arregla-el-examen.zip)](descargas/arregla-el-examen.zip)**. Descomprímelo y abre la carpeta `arregla-el-examen` en VS Code: dentro tienes `ejercicio1` y `ejercicio2`, cada uno con sus ficheros. Ejecuta `PrepararAsignaturas` y `Apuntes` desde la misma carpeta: en VS Code, la carpeta que tengas abierta. `Apuntes` muestra al empezar cuál es.
 

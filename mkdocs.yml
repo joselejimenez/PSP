@@ -47,6 +47,8 @@ extra_css:
   - assets/stylesheets/psp.css
 
 markdown_extensions:
+  - pymdownx.tasklist:
+      custom_checkbox: true
   - admonition
   - pymdownx.details
   - pymdownx.superfences:
@@ -71,6 +73,7 @@ nav:
   - Repaso para la prueba:
       - Preguntas y ejercicios: repaso/index.md
       - Ejercicios fundamentales de repaso: repaso/ejercicios-fundamentales.md
+      - Guía de resolución del examen: repaso/guia-examen.md
       - "Práctica guiada: arregla el examen": repaso/arregla-el-examen.md
   - RA y criterios: ra-ce.md
   - Tema 0. Repaso de Java:
