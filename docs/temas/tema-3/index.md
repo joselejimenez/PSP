@@ -20,6 +20,16 @@ Todo lo que aprendiste de hilos lo vas a volver a usar: un servidor tiene que at
 | [1. Protocolos, capas y puertos](01-protocolos.md) | Qué es un protocolo, los modelos OSI y TCP/IP, TCP frente a UDP, y para qué sirven los puertos. |
 | [2. Comunicación entre aplicaciones](02-cliente-servidor.md) | Sockets, REST y WebSocket; la arquitectura cliente-servidor y la P2P. |
 | [3. Direcciones IP e interfaces de red en Java](03-direcciones-ip.md) | `InetAddress` y `NetworkInterface`: tu IP, la de cualquier dominio y las tarjetas de red de tu equipo. |
+| [4. Sockets TCP: cliente y servidor](04-sockets-tcp.md) | `ServerSocket` y `Socket`, el servidor de eco y cómo diseñar un protocolo. |
+| [5. Servidor multihilo, hilos virtuales y semáforos](05-servidor-multihilo.md) | Un hilo por cliente, hilos virtuales, datos compartidos y `Semaphore` para limitar clientes. |
+| [6. Sockets UDP](06-udp.md) | `DatagramSocket` y `DatagramPacket`, tiempos de espera y cuándo usar UDP. |
+| [7. HTTP: clientes y servicios REST](07-http.md) | Métodos y códigos HTTP, `URI`, una API REST con el JDK y `HttpClient`. |
+| [8. Servicios REST con Spring Boot](08-spring-boot.md) | La misma API con Spring Boot: controlador, servicio, repositorio, DTO y errores. |
+| [9. Desplegar el servicio](09-despliegue.md) | GitHub, Docker y Render, y qué hacer cuando algo no funciona. |
 
-!!! info "Lo que viene después"
-    Sockets TCP (cliente y servidor), servidor multihilo, UDP y servicios web con HTTP.
+## Ejercicios
+
+| Página | Qué hay |
+|---|---|
+| [Boletín](boletin.md) | Ocho ejercicios básicos, dos por bloque: sockets TCP, servidor multihilo, UDP y HTTP. |
+| [Ejercicios tipo examen](ejercicios-examen.md) | Cuatro ejercicios largos, sin pasos, como los del examen: tú decides el planteamiento. |
