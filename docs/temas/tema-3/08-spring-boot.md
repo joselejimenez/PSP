@@ -17,13 +17,13 @@ En el apartado 7 hicimos una API **a mano**: separar la ruta, mirar el método, 
 
 ## 8.2 Crear el proyecto
 
-1. Entra en **start.spring.io** y elige: *Project* **Maven**, *Language* **Java**, *Spring Boot* la última 3.x estable, *Java* **21**.
-2. *Group* `es.iesrafaelalberti`, *Artifact* `tareas-api`.
+1. Entra en **start.spring.io** y elige: *Project* **Maven**, *Language* **Java**, *Spring Boot* la versión estable que salga marcada por defecto, *Java* **21** (o la que tengas instalada, si es más nueva).
+2. *Group* `es.iesrafaelalberti`, *Artifact* `tareas`. El *Package name* queda `es.iesrafaelalberti.tareas`: los paquetes del código de abajo cuelgan de ahí.
 3. *Dependencies*: **Spring Web**, **Spring Data JPA**, **H2 Database**, **Validation** y **Spring Boot Actuator**.
 4. **Generate**, descomprime el zip y abre la carpeta con VS Code (con el *Extension Pack for Java* y *Spring Boot Extension Pack*) o con IntelliJ.
 5. Arranca la clase `...Application` y abre `http://localhost:8080/actuator/health`: debe responder `{"status":"UP"}`.
 
-El `pom.xml` queda así:
+El `pom.xml` que genera se parece a este (el número de versión de Spring Boot será el que hayas elegido):
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>

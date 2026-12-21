@@ -2,7 +2,281 @@
 
 Soluciones de los [ejercicios tipo examen](ejercicios-examen.md), probadas con JDK 21. Cada una empieza por **el planteamiento**: es lo más importante.
 
-## E1 · El banco de la clase
+## Bloque A · Sockets TCP
+
+### E1 · El servidor de ficheros
+
+**Planteamiento.**
+
+- Servidor TCP iterativo (lo permite el enunciado) y un método `atender` con el bucle de órdenes.
+- **Protocolo:** `LISTA`, `DESCARGA nombre`, `SUBE nombre n` seguido de n líneas, `ADIOS`.
+- **¿Cuántas líneas?** Quien envía un fichero dice primero cuántas líneas van: el servidor responde `OK 3` y después las 3 líneas; el cliente envía `SUBE apuntes.txt 2` y después las 2. Así el otro sabe cuántas veces llamar a `readLine()`.
+- Al subir, las n líneas se leen **siempre**, aunque luego haya error. Si no, se quedarían en el socket y se tomarían como órdenes.
+- **Seguridad:** un nombre con `/`, `\` o `..` se rechaza antes de tocar el disco.
+
+```java
+import java.io.*;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.nio.file.*;
+import java.util.List;
+import java.util.stream.Stream;
+
+// Servidor de ficheros de texto: LISTA, DESCARGA, SUBE y ADIOS. Atiende a un cliente detrás de otro.
+public class ServidorFicheros {
+    static final Path CARPETA = Path.of("compartida");
+
+    public static void main(String[] args) throws IOException {
+        Files.createDirectories(CARPETA);
+        try (ServerSocket servidor = new ServerSocket(6300)) {
+            System.out.println("Servidor de ficheros en el puerto 6300, carpeta " + CARPETA.toAbsolutePath());
+            while (true) {
+                try (Socket cliente = servidor.accept();
+                     BufferedReader entrada = new BufferedReader(new InputStreamReader(cliente.getInputStream()));
+                     PrintWriter salida = new PrintWriter(cliente.getOutputStream(), true)) {
+                    atender(entrada, salida);
+                } catch (IOException e) {
+                    System.out.println("Cliente desconectado: " + e.getMessage());
+                }
+            }
+        }
+    }
+
+    static void atender(BufferedReader entrada, PrintWriter salida) throws IOException {
+        salida.println("OK servidor de ficheros");
+        String linea;
+        while ((linea = entrada.readLine()) != null) {
+            String[] p = linea.trim().split(" ");
+            String orden = p[0].toUpperCase();
+            if (orden.equals("ADIOS")) {
+                salida.println("OK adios");
+                return;
+            } else if (orden.equals("LISTA") && p.length == 1) {
+                List<Path> ficheros;
+                try (Stream<Path> s = Files.list(CARPETA)) {
+                    ficheros = s.filter(Files::isRegularFile).sorted().toList();
+                }
+                salida.println("OK " + ficheros.size());
+                for (Path f : ficheros) salida.println(f.getFileName() + " " + Files.size(f));
+            } else if (orden.equals("DESCARGA") && p.length == 2) {
+                if (!nombreValido(p[1])) { salida.println("ERROR nombre no permitido"); continue; }
+                Path f = CARPETA.resolve(p[1]);
+                if (!Files.isRegularFile(f)) { salida.println("ERROR no existe"); continue; }
+                List<String> lineas = Files.readAllLines(f);
+                salida.println("OK " + lineas.size());               // primero cuántas líneas vienen
+                for (String l : lineas) salida.println(l);
+            } else if (orden.equals("SUBE") && p.length == 3) {
+                int n;
+                try { n = Integer.parseInt(p[2]); } catch (NumberFormatException e) { n = -1; }
+                if (n < 0) { salida.println("ERROR formato incorrecto"); continue; }
+                // las n líneas se leen SIEMPRE, aunque luego haya error: si no, se tomarían como órdenes
+                StringBuilder contenido = new StringBuilder();
+                for (int i = 0; i < n; i++) {
+                    String l = entrada.readLine();
+                    if (l == null) return;
+                    contenido.append(l).append('\n');
+                }
+                if (!nombreValido(p[1])) { salida.println("ERROR nombre no permitido"); continue; }
+                Path f = CARPETA.resolve(p[1]);
+                if (Files.exists(f)) { salida.println("ERROR ya existe"); continue; }
+                Files.writeString(f, contenido.toString());
+                salida.println("OK guardado " + n + " lineas");
+            } else {
+                salida.println("ERROR orden desconocida");
+            }
+        }
+    }
+
+    // Nada de rutas: ni barras ni "..", para que no se pueda salir de la carpeta
+    static boolean nombreValido(String nombre) {
+        return !nombre.isBlank() && !nombre.contains("/") && !nombre.contains("\\") && !nombre.contains("..");
+    }
+}
+```
+
+```java
+import java.io.*;
+import java.net.Socket;
+import java.nio.file.*;
+import java.util.ArrayList;
+import java.util.List;
+
+// Prueba el servidor de ficheros: lista, descarga, sube y comprueba los errores
+public class ClienteFicheros {
+    static BufferedReader entrada;
+    static PrintWriter salida;
+
+    public static void main(String[] args) throws IOException {
+        try (Socket socket = new Socket("localhost", 6300)) {
+            entrada = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+            salida = new PrintWriter(socket.getOutputStream(), true);
+            System.out.println("Servidor: " + entrada.readLine());
+
+            System.out.println("Ficheros del servidor:");
+            for (String f : pedirVarias("LISTA")) System.out.println("  " + f);
+
+            List<String> notas = pedirVarias("DESCARGA notas.txt");
+            Files.createDirectories(Path.of("descargas"));
+            Files.write(Path.of("descargas", "notas.txt"), notas);
+            System.out.println("Descargado notas.txt: " + notas.size() + " lineas en descargas/");
+
+            String nombre = "apuntes.txt";           // la segunda vez que lo ejecutes dirá "ya existe"
+            List<String> apuntes = List.of("TCP: fiable y en orden", "UDP: rapido, se puede perder");
+            salida.println("SUBE " + nombre + " " + apuntes.size());
+            for (String l : apuntes) salida.println(l);
+            System.out.println("SUBE " + nombre + " -> " + entrada.readLine());
+
+            System.out.println("DESCARGA no-esta.txt -> " + pedir("DESCARGA no-esta.txt"));
+            System.out.println("DESCARGA ../secreto.txt -> " + pedir("DESCARGA ../secreto.txt"));
+            salida.println("SUBE notas.txt 1");
+            salida.println("esto no se debe guardar");
+            System.out.println("SUBE notas.txt -> " + entrada.readLine());
+            System.out.println("BORRA notas.txt -> " + pedir("BORRA notas.txt"));
+            System.out.println("ADIOS -> " + pedir("ADIOS"));
+        }
+    }
+
+    static String pedir(String orden) throws IOException {
+        salida.println(orden);
+        return entrada.readLine();
+    }
+
+    // Para las respuestas "OK n" seguidas de n líneas
+    static List<String> pedirVarias(String orden) throws IOException {
+        String cabecera = pedir(orden);
+        List<String> lineas = new ArrayList<>();
+        if (!cabecera.startsWith("OK ")) {
+            System.out.println(orden + " -> " + cabecera);
+            return lineas;
+        }
+        int n = Integer.parseInt(cabecera.substring(3));
+        for (int i = 0; i < n; i++) lineas.add(entrada.readLine());
+        return lineas;
+    }
+}
+```
+
+### E2 · El examen con tiempo
+
+**Planteamiento.**
+
+- Servidor TCP iterativo; para cada alumno, un bucle con las 5 preguntas.
+- **Tiempo:** `socket.setSoTimeout(ms)`. Si se acaba, `readLine()` lanza `SocketTimeoutException`; se captura, se responde `TIEMPO` y se sigue: la conexión no se cierra.
+- **La trampa:** la respuesta tardía de la pregunta 3 se queda en el socket y se leería como respuesta a la 4. Solución en el **protocolo**: el alumno contesta `RESPUESTA n texto` y el servidor descarta las que no son de la pregunta actual.
+- Al descartar una y volver a leer, solo puede esperar **lo que le queda** a esa pregunta: se calcula un instante límite y antes de cada `readLine()` se pone `setSoTimeout(límite - ahora)`.
+
+```java
+import java.io.*;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.net.SocketTimeoutException;
+
+// Servidor de preguntas: 5 preguntas, 3 segundos para cada una. Atiende a un alumno detrás de otro.
+public class ServidorQuiz {
+    static final String[][] PREGUNTAS = {
+            {"¿Qué protocolo de transporte usa HTTP?", "TCP"},
+            {"¿Qué clase espera conexiones en el servidor?", "ServerSocket"},
+            {"¿Qué método del servidor espera a un cliente?", "accept"},
+            {"¿Qué clase envía datagramas?", "DatagramSocket"},
+            {"¿Qué código HTTP significa 'no existe'?", "404"}};
+    static final int SEGUNDOS = 3;
+
+    public static void main(String[] args) throws IOException {
+        try (ServerSocket servidor = new ServerSocket(6400)) {
+            System.out.println("Servidor de preguntas en el puerto 6400");
+            while (true) {
+                try (Socket alumno = servidor.accept()) {
+                    examinar(alumno);
+                } catch (IOException e) {
+                    System.out.println("Alumno desconectado: " + e.getMessage());
+                }
+            }
+        }
+    }
+
+    static final String FIN = "\u0000fin";
+
+    // Espera "RESPUESTA n texto" de la pregunta n. Descarta las respuestas tardías de preguntas anteriores.
+    // Devuelve el texto, null si se acaba el tiempo, o FIN si el alumno cierra la conexión.
+    static String esperarRespuesta(Socket alumno, BufferedReader entrada, int n) throws IOException {
+        long limite = System.currentTimeMillis() + SEGUNDOS * 1000;
+        while (true) {
+            long queda = limite - System.currentTimeMillis();
+            if (queda <= 0) return null;
+            alumno.setSoTimeout((int) queda);                // solo el tiempo que le queda a ESTA pregunta
+            String linea;
+            try {
+                linea = entrada.readLine();
+            } catch (SocketTimeoutException e) {
+                return null;
+            }
+            if (linea == null) return FIN;
+            String[] p = linea.split(" ", 3);                // RESPUESTA, número, texto
+            if (p.length == 3 && p[0].equals("RESPUESTA") && p[1].equals(String.valueOf(n))) return p[2];
+            System.out.println("Descartada: " + linea);      // tardía o mal formada
+        }
+    }
+
+    static void examinar(Socket alumno) throws IOException {
+        BufferedReader entrada = new BufferedReader(new InputStreamReader(alumno.getInputStream()));
+        PrintWriter salida = new PrintWriter(alumno.getOutputStream(), true);
+        salida.println("BIENVENIDO " + PREGUNTAS.length + " preguntas, " + SEGUNDOS + " s para cada una");
+        int aciertos = 0;
+        for (int i = 0; i < PREGUNTAS.length; i++) {
+            salida.println("PREGUNTA " + (i + 1) + " " + PREGUNTAS[i][0]);   // el alumno contesta RESPUESTA n texto
+            String respuesta = esperarRespuesta(alumno, entrada, i + 1);
+            if (respuesta == null) {
+                salida.println("TIEMPO la respuesta era " + PREGUNTAS[i][1]);
+                continue;                                    // la conexión sigue abierta: siguiente pregunta
+            }
+            if (respuesta.equals(FIN)) return;               // el alumno se ha ido
+            if (respuesta.trim().equalsIgnoreCase(PREGUNTAS[i][1])) {
+                aciertos++;
+                salida.println("BIEN");
+            } else {
+                salida.println("MAL la respuesta era " + PREGUNTAS[i][1]);
+            }
+        }
+        salida.println("NOTA " + aciertos + "/" + PREGUNTAS.length);
+        System.out.println("Examen terminado: " + aciertos + "/" + PREGUNTAS.length);
+    }
+}
+```
+
+```java
+import java.io.*;
+import java.net.Socket;
+
+// Un alumno automático: sus respuestas están en un array. null = se queda callado en esa pregunta.
+public class AlumnoQuiz {
+    public static void main(String[] args) throws Exception {
+        String[] respuestas = {"tcp", "Socket", null, " DatagramSocket ", "404"};
+        try (Socket socket = new Socket("localhost", 6400);
+             BufferedReader entrada = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+             PrintWriter salida = new PrintWriter(socket.getOutputStream(), true)) {
+            System.out.println(entrada.readLine());
+            for (int i = 0; i < respuestas.length; i++) {
+                String r = respuestas[i];
+                System.out.println(entrada.readLine());                 // PREGUNTA ...
+                if (r == null) {
+                    System.out.println("  (me quedo pensando...)");
+                    Thread.sleep(4000);                                  // más de los 3 s
+                    salida.println("RESPUESTA " + (i + 1) + " accept");  // llega tarde: no debe contar para la 4
+                } else {
+                    System.out.println("  > " + r);
+                    salida.println("RESPUESTA " + (i + 1) + " " + r);
+                }
+                System.out.println(entrada.readLine());                 // BIEN / MAL / TIEMPO
+            }
+            System.out.println(entrada.readLine());                     // NOTA
+        }
+    }
+}
+```
+
+## Bloque B · Servidor multihilo
+
+### E3 · El banco de la clase
 
 **Planteamiento.**
 
@@ -203,7 +477,209 @@ public class PruebaBanco {
 }
 ```
 
-## E2 · La estación meteorológica
+### E4 · La sala de chat
+
+**Planteamiento.**
+
+- Servidor TCP con un hilo virtual por cliente.
+- **Dato compartido:** un mapa nombre → `PrintWriter` de cada cliente. Lo leen y cambian todos los hilos, así que se usa siempre dentro de `synchronized (sala)`. Un `TreeMap` deja los nombres en orden alfabético para `/quien`.
+- **Nombre:** comprobar que está libre y apuntarlo van en el **mismo** `synchronized`. Si fueran por separado, dos usuarios podrían comprobar a la vez, ver que está libre y quedarse los dos con él (condición de carrera).
+- **Salir:** quitar de la sala y avisar va en el `finally`, así se hace igual con `/salir` que si se corta la conexión.
+- **Cliente:** dos hilos. Uno escucha al servidor y muestra lo que llega; el principal lee el teclado y envía. El que escucha es demonio para que no impida terminar.
+
+```java
+import java.io.*;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+// Sala de chat: cada mensaje le llega a todos los demás. Un hilo virtual por cliente.
+public class ServidorChat {
+    // nombre -> canal para escribirle. Compartido por todos los hilos: siempre dentro de synchronized (sala)
+    static final Map<String, PrintWriter> sala = new TreeMap<>();
+
+    public static void main(String[] args) throws IOException {
+        try (ServerSocket servidor = new ServerSocket(6500);
+             ExecutorService ejecutor = Executors.newVirtualThreadPerTaskExecutor()) {
+            System.out.println("Sala de chat en el puerto 6500");
+            while (true) {
+                Socket cliente = servidor.accept();
+                ejecutor.submit(() -> atender(cliente));
+            }
+        }
+    }
+
+    static void atender(Socket cliente) {
+        String nombre = null;
+        try (cliente;
+             BufferedReader entrada = new BufferedReader(new InputStreamReader(cliente.getInputStream()));
+             PrintWriter salida = new PrintWriter(cliente.getOutputStream(), true)) {
+
+            // 1. Pedir un nombre válido y libre (comprobar y apuntar, todo junto)
+            while (nombre == null) {
+                salida.println("NOMBRE?");
+                String propuesto = entrada.readLine();
+                if (propuesto == null) return;
+                propuesto = propuesto.trim();
+                if (propuesto.isEmpty() || propuesto.contains(" ") || propuesto.startsWith("/")) {
+                    salida.println("ERROR nombre no valido");
+                    continue;
+                }
+                synchronized (sala) {
+                    if (sala.containsKey(propuesto)) {
+                        salida.println("ERROR nombre ocupado");
+                    } else {
+                        sala.put(propuesto, salida);
+                        nombre = propuesto;
+                    }
+                }
+            }
+            salida.println("BIENVENIDO " + nombre);
+            aTodos("* " + nombre + " entra en la sala", nombre);
+
+            // 2. Mensajes y órdenes
+            String linea;
+            while ((linea = entrada.readLine()) != null) {
+                if (linea.equals("/salir")) {
+                    salida.println("ADIOS");
+                    break;
+                } else if (linea.equals("/quien")) {
+                    synchronized (sala) {
+                        salida.println("EN LA SALA: " + String.join(", ", sala.keySet()));
+                    }
+                } else if (linea.startsWith("/privado ")) {
+                    String[] p = linea.split(" ", 3);
+                    if (p.length < 3) { salida.println("ERROR formato: /privado nombre texto"); continue; }
+                    synchronized (sala) {
+                        PrintWriter destino = sala.get(p[1]);
+                        if (destino == null) salida.println("ERROR " + p[1] + " no esta en la sala");
+                        else destino.println("(privado de " + nombre + ") " + p[2]);
+                    }
+                } else if (linea.startsWith("/")) {
+                    salida.println("ERROR orden desconocida");
+                } else if (!linea.isBlank()) {
+                    aTodos("[" + nombre + "] " + linea, nombre);
+                }
+            }
+        } catch (IOException e) {
+            // se ha cortado la conexión: se trata igual que /salir
+        } finally {
+            if (nombre != null) {                         // haya salido bien o mal, sale de la sala
+                synchronized (sala) { sala.remove(nombre); }
+                aTodos("* " + nombre + " sale de la sala", nombre);
+            }
+        }
+    }
+
+    // A todos menos a quien lo envía
+    static void aTodos(String mensaje, String menos) {
+        synchronized (sala) {
+            for (Map.Entry<String, PrintWriter> e : sala.entrySet()) {
+                if (!e.getKey().equals(menos)) e.getValue().println(mensaje);
+            }
+        }
+    }
+}
+```
+
+```java
+import java.io.*;
+import java.net.Socket;
+import java.util.Scanner;
+
+// Cliente de chat de verdad: un hilo escucha al servidor y el principal lee el teclado.
+public class ClienteChat {
+    public static void main(String[] args) throws IOException {
+        try (Socket socket = new Socket("localhost", 6500);
+             BufferedReader entrada = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+             PrintWriter salida = new PrintWriter(socket.getOutputStream(), true)) {
+
+            Thread oyente = new Thread(() -> {              // muestra lo que llega, cuando llegue
+                try {
+                    String linea;
+                    while ((linea = entrada.readLine()) != null) System.out.println(linea);
+                } catch (IOException e) {
+                    // socket cerrado
+                }
+                System.out.println("(conexión cerrada)");
+            });
+            oyente.setDaemon(true);                         // que no impida terminar el programa
+            oyente.start();
+
+            Scanner teclado = new Scanner(System.in);
+            while (teclado.hasNextLine()) {
+                String linea = teclado.nextLine();
+                salida.println(linea);
+                if (linea.equals("/salir")) break;
+            }
+        }
+    }
+}
+```
+
+??? note "PruebaChat.java (los tres usuarios automáticos)"
+    ```java
+    import java.io.*;
+    import java.net.Socket;
+    import java.util.List;
+
+    // Tres usuarios automáticos. Cada uno guarda lo que recibe y al final se muestra todo.
+    public class PruebaChat {
+        record Bot(String nombre, List<String> envia) {}
+
+        public static void main(String[] args) throws Exception {
+            List<Bot> bots = List.of(
+                    new Bot("ana", List.of("hola a todos", "/privado luis ¿has hecho el E3?", "/quien")),
+                    new Bot("luis", List.of("luis", "hola ana", "/privado pepe ¿estás?")),
+                    new Bot("marta", List.of("buenas", "/borrar", "/salir")));
+            Thread[] hilos = new Thread[bots.size()];
+            StringBuilder[] recibido = new StringBuilder[bots.size()];
+            for (int i = 0; i < bots.size(); i++) {
+                Bot b = bots.get(i);
+                StringBuilder r = recibido[i] = new StringBuilder();
+                long espera = i * 300L;                                    // entran uno detrás de otro
+                hilos[i] = new Thread(() -> conversar(b, r, espera));
+                hilos[i].start();
+            }
+            for (Thread h : hilos) h.join();
+            for (int i = 0; i < bots.size(); i++) System.out.println("--- Lo que ha visto " + bots.get(i).nombre() + ":\n" + recibido[i]);
+        }
+
+        static void conversar(Bot b, StringBuilder r, long espera) {
+            try {
+                Thread.sleep(espera);
+                try (Socket s = new Socket("localhost", 6500);
+                     BufferedReader entrada = new BufferedReader(new InputStreamReader(s.getInputStream()));
+                     PrintWriter salida = new PrintWriter(s.getOutputStream(), true)) {
+                    Thread oyente = new Thread(() -> {
+                        try {
+                            String l;
+                            while ((l = entrada.readLine()) != null) synchronized (r) { r.append("  ").append(l).append('\n'); }
+                        } catch (IOException e) { /* cerrado */ }
+                    });
+                    oyente.start();
+                    salida.println(b.nombre().equals("luis") ? "ana" : b.nombre());   // luis prueba primero un nombre ocupado y luego el suyo
+                    for (String m : b.envia()) {
+                        Thread.sleep(1000);
+                        salida.println(m);
+                    }
+                    Thread.sleep(1500);
+                    if (!b.envia().contains("/salir")) salida.println("/salir");
+                    oyente.join(2000);
+                }
+            } catch (Exception e) {
+                synchronized (r) { r.append("  ERROR ").append(e).append('\n'); }
+            }
+        }
+    }
+    ```
+
+## Bloque C · UDP
+
+### E5 · La estación meteorológica
 
 **Planteamiento.**
 
@@ -372,7 +848,76 @@ public class ConsultaCentral {
 }
 ```
 
-## E3 · El monitor de servicios
+### E6 · El ping
+
+**Planteamiento.**
+
+- Cliente UDP con un bucle de 10 pings. Para cada uno: enviar, apuntar la hora y esperar.
+- **La trampa:** la respuesta tardía `PONG 5` llega mientras se espera el ping 6. Si no se mira el número, el 6 se daría por recibido con un tiempo falso. Se compara con `"PONG " + n` y lo demás se descarta.
+- Al descartar y volver a esperar, el tiempo de espera es **lo que queda** hasta el límite (inicio + 500 ms), no otros 500 ms. Es la misma idea que en el E2.
+- Estadísticas: contador de recibidos, suma, mínimo y máximo. No hay hilos: no hace falta sincronizar nada.
+
+```java
+import java.io.IOException;
+import java.net.*;
+
+// 10 pings numerados, 500 ms de espera para cada uno. Las respuestas tardías se descartan.
+public class Ping {
+    public static void main(String[] args) throws IOException {
+        final int TOTAL = 10, ESPERA = 500;
+        int recibidos = 0;
+        long minimo = Long.MAX_VALUE, maximo = 0, suma = 0;
+        InetAddress servidor = InetAddress.getByName("localhost");
+        try (DatagramSocket socket = new DatagramSocket()) {
+            for (int n = 1; n <= TOTAL; n++) {
+                byte[] datos = ("PING " + n).getBytes();
+                long inicio = System.currentTimeMillis();
+                socket.send(new DatagramPacket(datos, datos.length, servidor, 7400));
+
+                long tiempo = esperarPong(socket, n, inicio + ESPERA);
+                if (tiempo < 0) {
+                    System.out.println("PING " + n + ": perdido");
+                } else {
+                    long ms = tiempo - inicio;
+                    System.out.println("PING " + n + ": " + ms + " ms");
+                    recibidos++;
+                    suma += ms;
+                    minimo = Math.min(minimo, ms);
+                    maximo = Math.max(maximo, ms);
+                }
+            }
+        }
+        int perdidos = TOTAL - recibidos;
+        System.out.println("Enviados " + TOTAL + " · recibidos " + recibidos + " · perdidos " + perdidos
+                + " (" + perdidos * 100 / TOTAL + " %)");
+        if (recibidos > 0)
+            System.out.println("Tiempo: mínimo " + minimo + " ms · medio " + suma / recibidos + " ms · máximo " + maximo + " ms");
+    }
+
+    // Espera el PONG del ping n hasta el instante límite. Devuelve cuándo llegó, o -1 si no llegó a tiempo.
+    static long esperarPong(DatagramSocket socket, int n, long limite) throws IOException {
+        while (true) {
+            long queda = limite - System.currentTimeMillis();
+            if (queda <= 0) return -1;
+            socket.setSoTimeout((int) queda);                // solo lo que le queda a ESTE ping
+            byte[] buffer = new byte[100];
+            DatagramPacket p = new DatagramPacket(buffer, buffer.length);
+            try {
+                socket.receive(p);
+            } catch (SocketTimeoutException e) {
+                return -1;
+            }
+            String respuesta = new String(p.getData(), 0, p.getLength());
+            if (respuesta.equals("PONG " + n)) return System.currentTimeMillis();
+            System.out.println("  descartada respuesta tardía: " + respuesta);   // es de un ping anterior
+        }
+    }
+}
+```
+
+## Bloque D · HTTP
+
+### E7 · El monitor de servicios
 
 **Planteamiento.**
 
@@ -435,7 +980,7 @@ public class Monitor {
 }
 ```
 
-## E4 · El acortador de URLs
+### E8 · El acortador de URLs
 
 **Planteamiento.**
 

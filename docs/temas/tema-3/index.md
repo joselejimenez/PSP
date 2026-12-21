@@ -32,4 +32,4 @@ Todo lo que aprendiste de hilos lo vas a volver a usar: un servidor tiene que at
 | Página | Qué hay |
 |---|---|
 | [Boletín](boletin.md) | Ocho ejercicios básicos, dos por bloque: sockets TCP, servidor multihilo, UDP y HTTP. |
-| [Ejercicios tipo examen](ejercicios-examen.md) | Cuatro ejercicios largos, sin pasos, como los del examen: tú decides el planteamiento. |
+| [Ejercicios tipo examen](ejercicios-examen.md) | Ocho ejercicios largos, dos por bloque, sin pasos, como los del examen: tú decides el planteamiento. |
