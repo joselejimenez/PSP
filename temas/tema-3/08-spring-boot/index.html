@@ -2581,13 +2581,13 @@
 </table>
 <h2 id="82-crear-el-proyecto">8.2 Crear el proyecto<a class="headerlink" href="#82-crear-el-proyecto" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Entra en <strong>start.spring.io</strong> y elige: <em>Project</em> <strong>Maven</strong>, <em>Language</em> <strong>Java</strong>, <em>Spring Boot</em> la última 3.x estable, <em>Java</em> <strong>21</strong>.</li>
-<li><em>Group</em> <code>es.iesrafaelalberti</code>, <em>Artifact</em> <code>tareas-api</code>.</li>
+<li>Entra en <strong>start.spring.io</strong> y elige: <em>Project</em> <strong>Maven</strong>, <em>Language</em> <strong>Java</strong>, <em>Spring Boot</em> la versión estable que salga marcada por defecto, <em>Java</em> <strong>21</strong> (o la que tengas instalada, si es más nueva).</li>
+<li><em>Group</em> <code>es.iesrafaelalberti</code>, <em>Artifact</em> <code>tareas</code>. El <em>Package name</em> queda <code>es.iesrafaelalberti.tareas</code>: los paquetes del código de abajo cuelgan de ahí.</li>
 <li><em>Dependencies</em>: <strong>Spring Web</strong>, <strong>Spring Data JPA</strong>, <strong>H2 Database</strong>, <strong>Validation</strong> y <strong>Spring Boot Actuator</strong>.</li>
 <li><strong>Generate</strong>, descomprime el zip y abre la carpeta con VS Code (con el <em>Extension Pack for Java</em> y <em>Spring Boot Extension Pack</em>) o con IntelliJ.</li>
 <li>Arranca la clase <code>...Application</code> y abre <code>http://localhost:8080/actuator/health</code>: debe responder <code>{"status":"UP"}</code>.</li>
 </ol>
-<p>El <code>pom.xml</code> queda así:</p>
+<p>El <code>pom.xml</code> que genera se parece a este (el número de versión de Spring Boot será el que hayas elegido):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">&lt;project</span><span class="w"> </span><span class="na">xmlns=</span><span class="s">"http://maven.apache.org/POM/4.0.0"</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">         </span><span class="na">xmlns:xsi=</span><span class="s">"http://www.w3.org/2001/XMLSchema-instance"</span>
