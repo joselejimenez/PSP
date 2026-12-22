@@ -77,7 +77,6 @@ nav:
       - Ejercicios fundamentales de repaso: repaso/ejercicios-fundamentales.md
       - Guía de resolución del examen: repaso/guia-examen.md
       - "Práctica guiada: arregla el examen": repaso/arregla-el-examen.md
-      - Ejercicios de repaso y mejora: repaso/ejercicios-mejora.md
       - "Repaso y mejora: soluciones": repaso/ejercicios-mejora-soluciones.md
   - RA y criterios: ra-ce.md
   - Tema 0. Repaso de Java:
@@ -142,3 +141,4 @@ nav:
       - Ejercicios tipo examen: temas/tema-3/ejercicios-examen.md
       - "Ejercicios tipo examen: soluciones": temas/tema-3/ejercicios-examen-soluciones.md
       - Práctica evaluable: temas/tema-3/practica.md
+  - "Ejercicios de repaso y mejora": repaso/ejercicios-mejora.md

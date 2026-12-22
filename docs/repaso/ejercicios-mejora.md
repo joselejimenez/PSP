@@ -1,5 +1,11 @@
 # Ejercicios de repaso y mejora · Temas 1 y 2
 
+!!! abstract "Datos de la tarea"
+    - **Individual**, en casa. **Entrega:** lunes 11 de enero de 2027, 23:59. No se califica: sirve para repasar y para el plan de mejora.
+    - **Acepta la tarea en Classroom50:** [t1t2-repaso-mejora](https://classroom50.org/IES-Rafael-Alberti/psp/assignments/t1t2-repaso-mejora/accept). Se crea tu repositorio con una carpeta para cada ejercicio, los ficheros que te damos y el enunciado de cada uno.
+    - **En Moodle** entrega la URL de tu repositorio (tarea «Temas 1 y 2 · Ejercicios de repaso y mejora»).
+    - Las respuestas a las preguntas de todos los ejercicios van en `RESPUESTAS.md`. Haz commit cada vez que termines una parte y push a menudo.
+
 Diez ejercicios largos, **como los del examen o más difíciles**: cuatro de procesos y seis de hilos. Sirven para repasar y para el plan de mejora de nota.
 
 El enunciado dice **qué** tiene que hacer el programa y **qué debe salir**. **El cómo es tuyo:** no hay pistas ni pasos. Antes de programar, haz un esquema: qué procesos o hilos hay, qué comparten, quién espera a quién y qué puede salir mal.
