@@ -43,6 +43,7 @@ extra:
     - temas/tema-3/boletin-soluciones.md # Soluciones del boletín del Tema 3
     - temas/tema-3/ejercicios-examen-soluciones.md # Soluciones de los ejercicios tipo examen
     - temas/tema-3/practica.md     # Práctica evaluable del Tema 3
+    - repaso/ejercicios-mejora-soluciones.md # Soluciones de los ejercicios de repaso y mejora
 
 extra_css:
   - assets/stylesheets/psp.css
@@ -76,6 +77,8 @@ nav:
       - Ejercicios fundamentales de repaso: repaso/ejercicios-fundamentales.md
       - Guía de resolución del examen: repaso/guia-examen.md
       - "Práctica guiada: arregla el examen": repaso/arregla-el-examen.md
+      - Ejercicios de repaso y mejora: repaso/ejercicios-mejora.md
+      - "Repaso y mejora: soluciones": repaso/ejercicios-mejora-soluciones.md
   - RA y criterios: ra-ce.md
   - Tema 0. Repaso de Java:
     - Presentación: temas/tema-0/index.md
